@@ -21,7 +21,16 @@ img { max-width: 100%; }
 [hidden] { display: none !important; }
 .authbtn { position: absolute; top: 10px; left: max(16px, env(safe-area-inset-left, 0px)); border: 1px solid rgba(205, 167, 94, .35); background: rgba(0, 0, 0, .2); color: #CDA75E; border-radius: 999px; padding: 5px 12px; font: 500 11.5px/1.2 "Jost", Arial, sans-serif; letter-spacing: .04em; cursor: pointer; }
 .authbtn:hover { background: rgba(205, 167, 94, .12); }
-.loginmsg { font-size: 13px; color: #C7A9A3; }
+.loginmsg { font-size: 13px; color: #C7A9A3; min-height: 18px; margin: 0; }
+.loginmsg.bad { color: #F4A6B2; }
+.loginforgot { border: 0; background: none; padding: 6px; color: #CDA75E; font: 500 14px/1.3 "Jost", Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+html.locked body > *:not(.splash):not(#login):not(script):not(style):not(link) { display: none !important; }
+html.locked, html.locked body { height: 100%; overflow: hidden; }
+#login { z-index: 60; background: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+#login .dlg-card { gap: 16px; text-align: center; }
+#login h3 { font-size: 30px; } #login label { display: block; text-align: left; margin-bottom: 5px; }
+#login input { width: 100%; border-radius: 12px; border: 1px solid rgba(205, 167, 94, .35); background: rgba(0, 0, 0, .25); color: #EFDCC6; padding: 13px 12px; font: 16px/1.3 "Jost", Arial, sans-serif; }
+#login .btn { width: 100%; justify-content: center; padding: 13px; }
 .dlg-card input[type="email"] { width: 100%; border-radius: 12px; border: 1px solid rgba(205, 167, 94, .3); background: rgba(0, 0, 0, .25); color: #EFDCC6; padding: 12px; font: 15px/1.4 "Jost", Arial, sans-serif; }
 </style>
 <script>
@@ -44,6 +53,11 @@ window.DT_setTheme = function (id) {
   return T;
 };
 try { window.DT_setTheme(localStorage.getItem("diario-fundo") || "bordeaux"); } catch (_) {}
+/* only who is signed in sees the site: without a session on this device, nothing of the Diário is shown */
+window.DT_SESSION_KEY = "sb-nexskfugwtmtwsexlhos-auth-token";
+/* the link of the "create password" email opens the site here */
+window.DT_RECOVERY = /[#&]type=recovery/.test(location.hash); window.DT_LINK_ERROR = /[#&]error(_code)?=/.test(location.hash);
+try { if (window.DT_RECOVERY || !localStorage.getItem(window.DT_SESSION_KEY)) document.documentElement.classList.add("locked"); } catch (_) { document.documentElement.classList.add("locked"); }
 </script>
 </head>
 <body class="loading">
@@ -2821,20 +2835,22 @@ html.th-light .ses { background: radial-gradient(120% 70% at 50% 0%, color-mix(i
 </div>
 
 <div class="dlg" id="login" hidden>
-  <form class="dlg-card" id="loginForm" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <form class="dlg-card" id="loginForm" aria-labelledby="loginTitle">
     <div>
-      <div class="sub">Só para a dona</div>
-      <h3 id="loginTitle">Entrar para editar</h3>
+      <div class="sub">Diário de Trading</div>
+      <h3 id="loginTitle">Entrar</h3>
+    </div>
+    <div id="loginMailW">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" autocomplete="username" required>
     </div>
     <div>
-      <label for="loginEmail">O teu email</label>
-      <input type="email" id="loginEmail" autocomplete="email" required placeholder="nome@exemplo.com">
+      <label for="loginPass" id="loginPassL">Palavra-passe</label>
+      <input type="password" id="loginPass" autocomplete="current-password" required>
     </div>
-    <p class="loginmsg" id="loginMsg">Vais receber um email com um link. Abre-o neste mesmo telemóvel ou computador e ficas com sessão iniciada.</p>
-    <div class="dlg-actions">
-      <button type="button" class="btn" id="loginCancel">Cancelar</button>
-      <button type="submit" class="btn primary" id="loginSend">Enviar link</button>
-    </div>
+    <p class="loginmsg" id="loginMsg" role="status"></p>
+    <button type="submit" class="btn primary" id="loginSend">Entrar</button>
+    <button type="button" class="loginforgot" id="loginForgot">Criar ou recuperar a palavra-passe</button>
   </form>
 </div>
 
@@ -3613,13 +3629,25 @@ html.th-light .ses { background: radial-gradient(120% 70% at 50% 0%, color-mix(i
     const typing = document.activeElement && document.activeElement.matches && document.activeElement.matches("input, textarea");
     if (dlg.hidden && document.getElementById("calc").hidden && document.getElementById("acdlg").hidden && !typing) render();
   }
-  function setAuth(session) {
-    ro = false; // anyone with the link may edit (no sign-in needed)
-    document.body.classList.toggle("ro", ro);
-    const b = document.getElementById("authBtn"); b.hidden = true; b.textContent = session ? "Sair" : "Entrar";
-    idleStatus(); render();
+  // ---------- access: only who is signed in; the database only answers to the emails allowed there ----------
+  const hasSession = () => { try { return !!localStorage.getItem(window.DT_SESSION_KEY); } catch (_) { return false; } };
+  function wipeDevice() {
+    // nothing of the Diário stays on a device without a session (changes not sent yet are kept, hidden, until the next sign-in)
+    try {
+      const p = JSON.parse(localStorage.getItem("diario-trading-pendentes") || "{}"), py = localStorage.getItem("diario-trading-pagamentos-v1") || "";
+      if ((p.d || []).length || (p.c || []).length || (p.m || []).length || py.includes('"pending":true')) return;
+    } catch (_) {}
+    try { ["diario-trading-v1", "diario-trading-contas-v1", "diario-trading-humor-v1", "diario-trading-pagamentos-v1", "diario-trading-props-v1", "diario-trading-config", "diario-trading-pendentes"].forEach(k => localStorage.removeItem(k)); } catch (_) {}
   }
-  // phone: open the Diário straight on today's line
+  function lockSite() {
+    document.documentElement.classList.add("locked"); wipeDevice();
+    document.getElementById("login").hidden = false;
+  }
+  function setAuth() {
+    ro = false; document.body.classList.toggle("ro", ro);
+    document.getElementById("authBtn").hidden = true;
+    idleStatus(); render();
+  }  // phone: open the Diário straight on today's line
   let wentToday = false;
   function goTodayOnce() {
     if (wentToday || tab !== "diario" || location.hash) return;
@@ -3635,6 +3663,24 @@ html.th-light .ses { background: radial-gradient(120% 70% at 50% 0%, color-mix(i
       document.body.classList.remove("loading"); render(); goTodayOnce(); return;
     }
     sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    if (window.DT_RECOVERY) {
+      document.body.classList.remove("loading"); document.getElementById("login").hidden = false;
+      let ok = false; try { const { data } = await sb.auth.getSession(); ok = !!(data && data.session); } catch (_) {}
+      if (ok) {
+        document.getElementById("loginTitle").textContent = "Nova palavra-passe"; document.getElementById("loginMailW").hidden = true; document.getElementById("loginEmail").required = false;
+        document.getElementById("loginPassL").textContent = "Escolhe uma, com pelo menos 8 letras ou números";
+        const f = document.getElementById("loginPass"); f.autocomplete = "new-password"; f.minLength = 8;
+        document.getElementById("loginSend").textContent = "Guardar e entrar"; document.getElementById("loginForgot").hidden = true; return;
+      }
+      window.DT_RECOVERY = false; window.DT_LINK_ERROR = true;
+    }
+    if (!hasSession()) {
+      document.body.classList.remove("loading"); lockSite();
+      if (window.DT_LINK_ERROR) { const m = document.getElementById("loginMsg"); m.textContent = "Esse link já não serve. Pede outro em baixo."; m.classList.add("bad"); }
+      return;
+    }
+    // signed out here or from another device, or access removed: close the site at once
+    sb.auth.onAuthStateChange((ev, s) => { if (ev === "SIGNED_OUT" || (!s && !hasSession())) { lockSite(); setTimeout(() => location.reload(), 50); } });
     mode = "db"; ro = false; document.body.classList.remove("ro");
     // show at once what was saved on this device last time (also works without internet)
     loadLocal(); loadPend();
@@ -3642,7 +3688,9 @@ html.th-light .ses { background: radial-gradient(120% 70% at 50% 0%, color-mix(i
     if (SERIES.some(x => store[x.key].size > 0)) document.body.classList.remove("loading");   // already saved on this phone: show it at once
     render();
     setStatus("load", "A carregar…");
-    try { const { data } = await sb.auth.getSession(); setAuth(data && data.session); sb.auth.onAuthStateChange((_ev, session) => setAuth(session)); } catch (_) { setAuth(null); }
+    try { await sb.auth.getSession(); } catch (_) {}
+    if (!hasSession()) return;
+    setAuth();
     try { await loadRemote(); cacheAll(); idleStatus(); await syncPending(); } catch (_) { offlineStatus(); }
     if (document.body.classList.contains("loading")) { document.body.classList.remove("loading"); render(); }
     goTodayOnce();
@@ -3650,28 +3698,29 @@ html.th-light .ses { background: radial-gradient(120% 70% at 50% 0%, color-mix(i
     document.addEventListener("visibilitychange", refresh);
     setInterval(refresh, 60000);
   }
-  // sign in with a one-time email link; sign out
-  (function () {
-    const login = document.getElementById("login");
-    document.getElementById("authBtn").addEventListener("click", async () => {
-      if (!sb) return;
-      if (!ro) { await sb.auth.signOut(); return; }
-      document.getElementById("loginMsg").textContent = "Vais receber um email com um link. Abre-o neste mesmo telemóvel ou computador e ficas com sessão iniciada.";
-      document.getElementById("loginSend").disabled = false;
-      login.hidden = false; setTimeout(() => document.getElementById("loginEmail").focus(), 30);
-    });
-    document.getElementById("loginCancel").addEventListener("click", () => { login.hidden = true; });
-    login.addEventListener("click", e => { if (e.target === login) login.hidden = true; });
-    document.getElementById("loginForm").addEventListener("submit", async ev => {
-      ev.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim(), msg = document.getElementById("loginMsg");
-      document.getElementById("loginSend").disabled = true; msg.textContent = "A enviar…";
-      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
-      if (error) { msg.textContent = "Não foi possível enviar: " + error.message; document.getElementById("loginSend").disabled = false; }
-      else msg.textContent = "Enviado. Abre o email e carrega no link para entrar.";
-    });
-  })();
-
+  // an email with a link to create (or change) the password
+  document.getElementById("loginForgot").addEventListener("click", async () => {
+    const f = document.getElementById("loginEmail"), msg = document.getElementById("loginMsg"), b = document.getElementById("loginForgot"); if (!sb || !f.reportValidity()) return;
+    b.disabled = true; msg.classList.remove("bad"); msg.textContent = "A enviar…";
+    let error; try { ({ error } = await sb.auth.resetPasswordForEmail(f.value.trim(), { redirectTo: location.origin + location.pathname })); } catch (e) { error = e; }
+    b.disabled = false; msg.classList.toggle("bad", !!error);
+    msg.textContent = error ? (error.status === 429 ? "Já foi pedido há pouco. Espera uns minutos e tenta outra vez." : "Não deu para enviar. Tenta outra vez.") : "Se este email tiver acesso, recebes um link para criar a palavra-passe.";
+  });
+  // sign in with email and password
+  document.getElementById("loginForm").addEventListener("submit", async ev => {
+    ev.preventDefault(); if (!sb) return;
+    const msg = document.getElementById("loginMsg"), b = document.getElementById("loginSend"), say = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
+    if (window.DT_RECOVERY) {
+      b.disabled = true; say("A guardar…");
+      let er; try { ({ error: er } = await sb.auth.updateUser({ password: document.getElementById("loginPass").value })); } catch (e) { er = e; }
+      if (!er || er.code === "same_password") { location.replace(location.pathname); return; }
+      b.disabled = false; say(isNet(er) ? "Sem internet. Tenta outra vez." : er.code === "weak_password" ? "Escolhe uma palavra-passe mais forte." : "Não ficou guardada. Tenta outra vez.", true); return;
+    }
+    b.disabled = true; say("A entrar…");
+    let error; try { ({ error } = await sb.auth.signInWithPassword({ email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPass").value })); } catch (e) { error = e; }
+    if (!error) { location.reload(); return; }
+    b.disabled = false; say(isNet(error) ? "Sem internet. Tenta outra vez." : /credentials/i.test(error.message || "") ? "Email ou palavra-passe errados." : "Não deu para entrar. Tenta outra vez daqui a pouco.", true);
+  });
   // ---------- diário ----------
   const $ = id => document.getElementById(id);
   function stepper(s, id, field, val, emp) {
@@ -5701,6 +5750,7 @@ html.th-light .ses { background: radial-gradient(120% 70% at 50% 0%, color-mix(i
             '<p class="cfg-sub">No telemóvel, mostrar</p><div class="cfg-chips">' + [["ambas", "As duas tabelas"], ["estr", "Só a Estratégia"], ["conta", "Só a Fusion / Prop"]].map(([k, l]) => '<button type="button" data-cfgone="' + k + '" aria-pressed="' + (P.one === k) + '">' + l + '</button>').join("") + '</div>' +
             '<small class="cfg-mini">A bolinha BE liga-se em Técnicas.</small></div>'; })() +
           '<div class="cfg-sec"><label class="cfg-sw"><input type="checkbox" id="cfgSom"' + (cfg.som ? " checked" : "") + '><span class="sw" aria-hidden="true"></span><span><b>Som de sino ao abrir</b><small>Um toque suave quando abres o site. Fica só neste telemóvel ou computador. No iPhone toca quando tocas no ecrã pela primeira vez.</small></span></label></div>' +
+          '<div class="cfg-sec"><b class="cfg-h">Acesso</b><small>Só entra no site quem tem sessão iniciada.</small><div class="cfg-chips"><button type="button" data-cfgout="local">Sair deste aparelho</button><button type="button" data-cfgout="others">Sair de todos os outros</button></div></div>' +
           '<div class="dlg-actions"><button type="button" class="btn primary" data-cfg="site-ok">Fechar</button></div></div>'
         : '<p class="cfg-note">A Fusion e a Prop podem ter valores diferentes. A Estratégia de cada uma usa o mesmo valor da sua conta. Ao mudar, os resultados são recalculados.</p>' +
           cfgAcc("f", "Fusion", cfg.tpF, cfg.parF, cfg.horF) + cfgAcc("p", "Prop", cfg.tpP, cfg.parP, cfg.horP) +
@@ -5724,6 +5774,12 @@ html.th-light .ses { background: radial-gradient(120% 70% at 50% 0%, color-mix(i
     const tb = e.target.closest("[data-cfgtab]"); if (tb) { cfgRead(); cfg.tab = tb.dataset.cfgtab; drawCfg(); cfgDlg.querySelector(".dlg-card").scrollTop = 0; return; }
     const bg = e.target.closest("[data-cfgbg]");
     if (bg) { const sc = cfgDlg.querySelector(".dlg-card").scrollTop; cfgRead(); window.DT_setTheme(bg.dataset.cfgbg); try { localStorage.setItem("diario-fundo", bg.dataset.cfgbg); } catch (_) {} drawCfg(); cfgDlg.querySelector(".dlg-card").scrollTop = sc; return; }
+    const ot = e.target.closest("[data-cfgout]");
+    if (ot) {
+      ot.disabled = true; let error; try { ({ error } = await sb.auth.signOut({ scope: ot.dataset.cfgout })); } catch (x) { error = x; }
+      if (ot.dataset.cfgout === "others") { ot.disabled = false; ot.textContent = error ? "Não deu, tenta outra vez" : "✓ Feito"; }
+      return;
+    }
     const cc = e.target.closest("[data-cfgcol]"), co = e.target.closest("[data-cfgone]");
     if (cc || co) {
       const sc = cfgDlg.querySelector(".dlg-card").scrollTop, P = layoutPrefs(); cfgRead();
