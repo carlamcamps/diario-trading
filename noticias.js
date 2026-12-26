@@ -393,7 +393,8 @@
       // the next one, big and highlighted; then the ones after it
       const soon = e0.d - now > 0 && e0.d - now < 30 * 60000;
       h += '<button type="button" class="nw-first' + (soon ? " soon" : "") + '" data-ev="' + e0.i + '"' + kc(e0.k) + '><i class="nw-wax" aria-hidden="true"><b>Alto<br>impacto</b></i><span class="nf-tag">A próxima</span><span class="nf-row"><span class="bubble">' + icon(e0.k) + '</span><span class="nf-t"><b>' + esc(e0.title) + '</b><small>' + esc(explain(e0).name || "") + '</small></span></span><span class="nf-when">' + (e0.d - now > 0 ? '<span class="nf-time">' + hourglass(e0.d) + flipHtml(e0.d) + wallClock(e0) + '</span>' : '<b>' + esc(until(e0.d)) + '</b>') + '<small>' + CLOCK + esc(cap(fmtShort.format(e0.d))) + ', ' + esc(timeOf(e0)) + '</small></span></button>';
-      if (next.length > 1) h += '<div class="nf-after">Depois</div><div class="nw-next">' + next.slice(1).map(e => '<button type="button" class="nw-card" data-ev="' + e.i + '"' + kc(e.k) + '><span class="top"><span class="bubble">' + icon(e.k) + '</span><span class="when">' + esc(until(e.d)) + '</span></span><b>' + esc(e.title) + '</b><small>' + CLOCK + esc(cap(fmtShort.format(e.d))) + ', ' + esc(timeOf(e)) + '</small></button>').join("") + '</div>';
+      if (next.length > 1) { const gd = new Map(); for (const e of next.slice(1)) { if (!gd.has(e.day)) gd.set(e.day, []); gd.get(e.day).push(e); }
+        h += '<div class="nf-after">A seguir</div><div class="ag">' + [...gd].map(([k, l]) => '<div class="ag-g"><div class="ag-d"><b>' + (+k.slice(8)) + '</b><span>' + ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][new Date(k + "T12:00Z").getUTCDay()] + '</span></div><div class="ag-l">' + l.map(e => '<button type="button" data-ev="' + e.i + '"' + kc(e.k) + '><time>' + esc(timeOf(e)) + '</time><span><b>' + esc(e.title) + '</b><small>' + esc(explain(e).name || "") + '</small></span></button>').join("") + '</div></div>').join("") + '</div>'; }
     } else h += '<p style="margin-top:12px">Não há notícias fortes marcadas para os próximos dias.</p>';
     h += '</section>';
     const heroH = h.slice('<div class="nw">'.length); h = '<div class="nw">';
@@ -421,7 +422,7 @@
       if (list.length) { const hi = hol ? holidayInfo(list[0]) : null; h += '<span class="lbl">' + esc(hol ? (hi ? hi.en : "Holiday") : strong[0].title) + '</span>'; }
       h += '</button>';
     }
-    h += '</div><div class="nw-legend">' + ["infl", "jobs", "bank", "talk", "shop", "gdp", "pmi"].map(kk => '<span><span class="chip">' + icon(kk) + '</span>' + KIND_NAME[kk] + '</span>').join("") + '<span>' + US_FLAG + 'Feriado</span></div></section>';
+    h += '</div><details class="nw-lgd"><summary>O que quer dizer cada símbolo</summary><div class="nw-legend">' + ["infl", "jobs", "bank", "talk", "shop", "gdp", "pmi"].map(kk => '<span><span class="chip">' + icon(kk) + '</span>' + KIND_NAME[kk] + '</span>').join("") + '<span>' + US_FLAG + 'Feriado</span></div></details></section>';
     const pmD = new Date(Date.UTC(vy, vm - 1, 1, 12)), nmD = new Date(Date.UTC(vy, vm + 1, 1, 12));
     const turnH = '<div class="turnbar" role="group" aria-label="Mudar de mês"><button type="button" class="turn prev" data-nwturn="-1"><i aria-hidden="true">‹</i><span><small>Mês anterior</small>' + cap(MONTHS[pmD.getUTCMonth()]) + ' ' + pmD.getUTCFullYear() + '</span></button><button type="button" class="turn next" data-nwturn="1"><span><small>Mês seguinte</small>' + cap(MONTHS[nmD.getUTCMonth()]) + ' ' + nmD.getUTCFullYear() + '</span><i aria-hidden="true">›</i></button></div>';
     h = '<div class="nw">' + heroH + h.slice('<div class="nw">'.length) + srchH + turnH + '</div>';

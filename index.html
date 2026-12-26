@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="intro-nota1.webp"><link rel="preload" as="image" href="intro-nota2.webp"><link rel="preload" as="image" href="intro-nota3.webp">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="noticias.js?v=4"></script>
+<script src="noticias.js?v=5"></script>
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); }
 body { margin: 0; }
@@ -358,6 +358,32 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 .view-stats .story { margin-top: 8px; } .rk .medal { display: none; } .rank ol { counter-reset: rk; } .rank li { counter-increment: rk; } .rk:has(.medal)::before { content: counter(rk) "º"; color: var(--ti); font-weight: 600; } .cd .hand { display: none; } .acc-card.tudo .achips { display: block; background: var(--sf); border-radius: 14px; padding: 2px 16px; } .tudo .achip { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; background: none; border-radius: 0; padding: 12px 0; min-height: 60px; } .tudo .achip + .achip { border-top: 1px solid var(--ln); } .tudo .achip > span { grid-column: 1; color: var(--tx); font-size: 14.5px; font-weight: 500; } .tudo .achip > small { grid-column: 1; } .tudo .achip > b { grid-column: 2; grid-row: 1 / span 2; font: 400 20px/1.2 var(--serif); letter-spacing: 0; white-space: nowrap; } .tudo .ac-now b { font: 400 40px/1.2 var(--serif); } @media (max-width: 360px) { .cmp table { font-size: 12px; } .cmp td, .cmp th { padding: 9px 2px; } .stnav button { font-size: 13px; } } .ytabs .ftab[data-show="cy"][aria-selected="true"] { visibility: hidden; } .cal-lg { margin: 14px 0 4px; } .view-cal .cwks { margin-top: 14px; }
 @media (min-width: 861px) { .view-stats .tiles, .acx .tiles, .acx .achips { column-count: 2; column-gap: 40px; } .view-stats .tiles .st, .acx .st, .acx .achip { break-inside: avoid; } .stnav, .view-stats .st-hr { max-width: 640px; } .payh, .pf-d { max-width: 640px; } }
 
+/* ---- clean top outside the Diário: title, table, month ---- */
+.ptitle, .psel { display: none; }
+@media (max-width: 860px) {
+  body:not(.view-diario) .ticker, body:not(.view-diario) #wkTop, body:not(.view-diario) .mast h1, body:not(.view-diario) .seg3, body:not(.view-diario) .segsub, body:not(.view-diario) .pairs, body:not(.view-diario) #today, body:not(.view-diario) .turnbar, body.ac-conta .ptitle, body.ac-home .ptitle { display: none !important; }
+  body:not(.view-diario) .ptitle { display: block; font: 400 34px/44px var(--serif); color: var(--ti); margin: 18px 0 4px; }
+  body:not(.view-diario) .content { padding-top: env(safe-area-inset-top); }
+  body.view-stats .controls, body.view-cal .controls { justify-content: space-between; flex-wrap: nowrap; margin: 8px 0 6px; gap: 0; } body.view-stats .srchbtn, body.view-cal .srchbtn { top: -50px; right: -8px; }
+  body:not(.view-diario) .psel { position: relative; order: -1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 15px/1 var(--sans); color: var(--tx); min-width: 0; } .psel span { white-space: nowrap; border-bottom: 1px solid var(--ac2); padding-bottom: 4px; } .psel svg { width: 12px; height: 12px; fill: none; stroke: var(--ac2); stroke-width: 1.6; } .psel select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; } .psel select option { color: #111; background: #fff; } .psel:focus-within { outline: 2px solid var(--ac2); outline-offset: 2px; border-radius: 6px; }
+  body.view-stats .mlbtn, body.view-cal .mlbtn { font: 500 15px/1 var(--sans); color: var(--tx); min-height: 44px; margin: 0 0 0 auto; padding: 0; white-space: nowrap; letter-spacing: 0; } body.view-stats .circ, body.view-cal .circ { background: none; width: 34px; height: 44px; color: var(--ac2); font-size: 21px; } body.view-stats #prev, body.view-cal #prev { margin-left: auto; } body.view-stats .mlbtn, body.view-cal .mlbtn { margin-left: 0; } body.per-all .circ { visibility: hidden; width: 0 !important; }
+  .view-stats .st-head > div:first-child { display: none; } .view-stats .st-head { margin-bottom: 4px; } .view-stats .per button { min-height: 32px; font-size: 13.5px; }
+  body.ac-pag .tabrow { margin-top: 4px; }
+}
+.view-stats .hint { display: none; } .view-stats .hero { display: block; }
+.sh > span, .sh-3 span { font-size: 13px; color: var(--mu); display: block; } .sh > b { display: block; font: 400 68px/1.05 var(--serif); letter-spacing: -.015em; font-variant-numeric: tabular-nums; margin-top: 2px; } .sh > em { font-style: normal; font-size: 15px; color: var(--mu); } .sh-g { display: block; width: calc(100% + 36px); margin: 6px -18px 0; height: 120px; } .sh-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ln); border-bottom: 1px solid var(--ln); } .sh-3 > div { padding: 14px 0 14px 14px; min-width: 0; } .sh-3 > div:first-child { padding-left: 0; } .sh-3 > div + div { border-left: 1px solid var(--ln); } .sh-3 > div:not(:last-child) { padding-right: 14px; } .sh-3 b { display: block; font: 400 24px/1.35 var(--serif); white-space: nowrap; } .sh-3 small { font: 400 13px/1.3 var(--sans); color: var(--mu); } .sbar { display: block; height: 4px; border-radius: 2px; background: var(--sf2); margin-top: 7px; overflow: hidden; } .sbar i { display: block; height: 100%; border-radius: 2px; background: var(--gr); } .sh-n { font-size: 13px; color: var(--mu); margin-top: 12px; }
+.bw { margin-top: 26px; table-layout: fixed; } .bw thead th { font-size: 13px; padding-bottom: 6px; text-align: right; } .bw tbody th { color: var(--tx); font-size: 14.5px; } .bw td { padding: 12px 0; } .bw th { padding-left: 0; } .bw b { display: block; font: 400 21px/1.2 var(--serif); } .bw small { color: var(--mu); font-size: 12.5px; } .view-stats .story { background: none; padding: 0; margin-top: 26px; }
+.cal3 { margin: 4px 0 18px; } @media (min-width: 861px) { .view-cal .cal-hr { padding-right: 116px; } .view-cal .cal-hr:has(.calback) { padding-right: 0; } }
+@media (min-width: 861px) { .sh-g { width: 100%; margin: 6px 0 0; height: 160px; } .sh, .bw { max-width: 760px; } }
+
+@media (max-width: 860px) {
+  body.view-stats .psel, body.view-cal .psel { order: 0 !important; margin-right: auto; } body.view-stats #prev, body.view-cal #prev { order: 1; margin: 0 !important; } body.view-stats .mlbtn, body.view-cal .mlbtn { order: 2; min-width: 0; } body.view-stats #next, body.view-cal #next { order: 3; margin-right: -10px; }
+  body.view-cal .cal-hr { padding-right: 104px; justify-content: flex-start; } body.view-cal .cal-hr .big { margin-left: 0; font-size: 50px; } body.view-cal .cal-hr .biglb { display: none; } .ytabs:has([aria-selected="true"]) { display: none !important; } @media (max-width: 350px) { body:not(.view-diario) .psel, body.view-stats .mlbtn, body.view-cal .mlbtn { font-size: 13.5px !important; } body.view-stats .circ, body.view-cal .circ { width: 26px !important; } .sh > b { font-size: 56px; } .sh-3 b { font-size: 20px; } .sh-3 > div { padding-left: 9px; } .sh-3 > div:not(:last-child) { padding-right: 9px; } } body.view-cal .cal-hr:has(.calback) { padding-right: 0; }
+  body.ac-home .achome { min-height: calc(100dvh - 100px - env(safe-area-inset-top)); }
+  .view-news .nw-hero .k, .view-news .nw-hero h2, .view-news .nw-hero p:not(.nw-curnote), .view-news .nw-curnote:empty { display: none; } .view-news .nw-hero .nw-cur { flex-wrap: nowrap; overflow-x: auto; margin: 8px -18px 0; padding: 2px 18px; scrollbar-width: none; } .nw-cur::-webkit-scrollbar { display: none; } .view-news .nw-cur button { flex: none; }
+}
+.nf-after { margin: 26px 0 0; font: 400 21px/1.3 var(--serif) !important; color: var(--ti); } .ag-g { display: grid; grid-template-columns: 52px 1fr; padding: 14px 0; border-bottom: 1px solid var(--ln); } .ag-d b { display: block; font: 400 27px/1.1 var(--serif); } .ag-d span { font-size: 13px; color: var(--mu); } .ag-l button { display: grid; grid-template-columns: 52px 1fr; width: 100%; min-height: 48px; text-align: left; align-items: baseline; padding: 4px 0; } .ag-l time { font-size: 14px; color: var(--mu); font-variant-numeric: tabular-nums; } .ag-l b { display: block; font: 600 15px/1.35 var(--sans); } .ag-l small { display: block; font-size: 13px; line-height: 1.35; color: var(--mu); }
+.nw-lgd { margin-top: 12px; font-size: 13px; color: var(--mu); } .nw-lgd summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; } .nw-lgd summary::-webkit-details-marker { display: none; } .nw-lgd .nw-legend { margin-top: 4px; }
 /* ================= opening screen: notes that part and leave the gold DT ================= */
 .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: grid; place-items: center; background: radial-gradient(75% 48% at 50% 44%, #123525, #071a11 58%, #030b07); cursor: pointer; }
 .in-notes { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .intro.ready .in-notes { opacity: 1; }
@@ -398,6 +424,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     <span class="status" id="status" data-s="load"><i></i><span>A ligar…</span></span>
     <header class="mast gut">
       <h1><svg class="mono" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E0A4"/><stop offset=".5" stop-color="#CDA75E"/><stop offset="1" stop-color="#9C7330"/></linearGradient></defs><circle cx="32" cy="32" r="29.5" fill="rgba(20,4,9,.55)" stroke="url(#mng)" stroke-width="2"/><circle cx="32" cy="32" r="25" fill="none" stroke="url(#mng)" stroke-width=".8" stroke-dasharray="1.5 2.5"/><text x="32" y="41.5" text-anchor="middle" font-family="DM Serif Display, Didot, serif" font-size="26" fill="url(#mng)">DT</text></svg>Diário <em>de</em> Trading</h1>
+      <h2 class="ptitle" id="ptitle"></h2>
       <p class="motto">Trust the process</p>
       
       <div class="orn-rule" aria-hidden="true"><span></span><i></i><span></span></div>
@@ -1611,6 +1638,8 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
       '</div>' +
       '<div class="cal-hr">' + calModeBtns() + '<span class="biglb">Total do mês</span><div class="big ' + cls(t.pct) + '">' + fmt(t.pct) + '</div></div></div>';
     let wl = "";
+    { let g = 0, v = 0, bd = null; for (const id of ids) if (traded(s.key, id)) { const x = pctOf(entry(s.key, id)); if (x > 0) g++; else if (x < 0) v++; if (!bd || x > bd.x) bd = { x, id }; }
+      h += '<div class="sh-3 cal3"><div><span>Dias verdes</span><b class="pos">' + g + '</b></div><div><span>Dias vermelhos</span><b class="' + (v ? "neg" : "") + '">' + v + '</b></div><div><span>Melhor dia</span><b class="' + (bd ? cls(bd.x) : "") + '">' + (bd ? fmt(bd.x) : "—") + '</b></div></div>'; }
     h += '<div class="cal-grid">';
     ["Seg", "Ter", "Qua", "Qui", "Sex"].forEach(n => h += '<div class="cg-h">' + n + '</div>');
     h += '<div class="cg-h we">Sáb</div><div class="cg-h we">Dom</div>';
@@ -1840,25 +1869,20 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     if (!r.n) { const d0 = days[0] || new Date(view.y, view.m, 1); r.best = r.worst = { p: 0, d: d0 }; r.win = 0; r.curve = days.length > 1 ? days.map(d => ({ l: d.getDate() + " " + MON3[d.getMonth()], v: 0 })) : [{ l: "", v: 0 }, { l: "", v: 0 }]; r.daily = days.map(d => ({ l: String(d.getDate()), v: 0, n: 0, tip: dShort(d) + ": sem registo" })); }
     // headline: the result, the green / red days ring and the hit rate
     const pd = r.n ? r.pos / r.n * 100 : 0;
-    h += '<div class="hero"><div class="hero-main"><span class="sl">Resultado</span><b class="' + cls(r.pct) + '">' + fmt(r.pct) + '</b><small>' + r.tp + ' TP, ' + r.sl + ' SL em ' + r.n + (r.n === 1 ? ' dia' : ' dias') + (s.acct && r.eurN ? ' · ' + eur(r.eur) : '') + '</small></div>' +
-      donut([{ v: r.pos, c: "var(--gr)", l: "positivos" }, { v: r.zero, c: "var(--ye)", l: "a 0%" }, { v: r.neg, c: "var(--rd)", l: "negativos" }], Math.round(pd) + "%", "dias verdes") +
-      gauge(r.win, r.tp, r.sl) + '</div>';
+    const bar = v => '<i class="sbar"><i style="width:' + Math.max(0, Math.min(100, v)).toFixed(1) + '%"></i></i>';
+    { const c = r.curve, vs = c.map(x => x.v), lo = Math.min(0, ...vs), hi = Math.max(0, ...vs), X = i => (i / Math.max(1, c.length - 1) * 340).toFixed(1), Y = v => (hi === lo ? 84 : 84 - (v - lo) / (hi - lo) * 76).toFixed(1), ln = c.map((x, i) => X(i) + "," + Y(x.v)).join(" ");
+      h += '<div class="hero"><div class="sh"><span>Resultado</span><b class="' + cls(r.pct) + '">' + fmt(r.pct) + '</b>' + (s.acct && r.eurN ? '<em>' + eur(r.eur) + '</em>' : '') +
+        '<svg class="sh-g" viewBox="0 0 340 90" preserveAspectRatio="none" role="img" aria-label="Resultado acumulado"><defs><linearGradient id="shg' + s.key + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac2)" stop-opacity=".34"/><stop offset="1" stop-color="var(--ac2)" stop-opacity="0"/></linearGradient></defs><polygon points="0,90 ' + ln + ' 340,90" fill="url(#shg' + s.key + ')"/><polyline points="' + ln + '" fill="none" stroke="var(--ac2)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>' +
+        '<div class="sh-3"><div><span>Dias verdes</span><b>' + r.pos + '<small> de ' + r.n + '</small></b>' + bar(pd) + '</div><div><span>Acerto</span><b>' + Math.round(r.win || 0) + '%</b>' + bar(r.win || 0) + '</div><div><span>Média por dia</span><b class="' + cls(r.avg || 0) + '">' + fmt1(r.avg || 0) + '</b>' + (s.acct && r.eurN ? '<small>' + eur(r.eur / r.eurN) + '</small>' : '') + '</div></div>' +
+        '<p class="sh-n">' + r.tp + ' TP e ' + r.sl + ' SL em ' + r.n + (r.n === 1 ? ' dia' : ' dias') + (r.zero ? ', ' + r.zero + ' a 0%' : '') + (r.off ? ', ' + r.off + ' sem operar' : '') + '</p></div></div>'; }
     const MK = "\u0001", sec = (t, sub) => (t === "Notícias" ? "" : MK) + '<div class="sec' + (t === "Notícias" ? "" : " sec0") + '"><span>' + t + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
     h = h.replace('<div class="hero">', sec("Resumo", "o essencial deste período") + '<div class="hero">');
-    h += '<div class="tiles">';
-    // Fusion / Prop: the tiles turn over to show the same numbers in euros
-    const eDay = d => { if (!s.acct || !r.n) return null; const e = entry(s.key, iso(d)); return e.risk ? euroOf(e) : null; };
-    const bk = (v, sub) => v == null ? null : { v: eur(v), c: cls(v), sub };
-    const bAvg = s.acct && r.eurN ? bk(r.eur / r.eurN, "média dos " + r.eurN + (r.eurN === 1 ? " dia" : " dias") + " com risco escrito") : null;
-    h += tile("Média por dia", fmt1(r.avg), "nos dias em que operaste", cls(r.avg), bAvg);
-    h += tile("Melhor dia", fmt(r.best.p), dShort(r.best.d), cls(r.best.p), bk(eDay(r.best.d), dShort(r.best.d) + ", depois da comissão"));
-    h += tile("Pior dia", fmt(r.worst.p), dShort(r.worst.d), cls(r.worst.p), bk(eDay(r.worst.d), dShort(r.worst.d) + ", depois da comissão"));
-    h += tile("Maior queda", r.dd ? "−" + NUM1.format(r.dd) + "%" : "0%", "o máximo que desceste desde o ponto mais alto", r.dd ? "neg" : "");
-    if (r.bw && per !== "m") { h += tile("Melhor semana", fmt(r.bw.v), "semana " + r.bw.w, cls(r.bw.v)); h += tile("Pior semana", fmt(r.ww.v), "semana " + r.ww.w, cls(r.ww.v)); }
-    h += tile("Dias seguidos a ganhar", String(r.streakP), "o máximo seguido");
-    h += tile("Dias seguidos a perder", String(r.streakN), "o máximo seguido");
-    if (r.off) h += tile("Dias sem operar", String(r.off), "feriados, férias…");
-    h += '</div>' + storyHtml(r);
+    // best against worst, side by side
+    const eDay = d => { if (!s.acct || !r.n) return ""; const e = entry(s.key, iso(d)); return e.risk ? ", " + eur(euroOf(e)) : ""; };
+    const cell = (v, sub, c) => '<td><b class="' + (c || "") + '">' + v + '</b><small>' + sub + '</small></td>';
+    h += '<table class="bw"><thead><tr><th></th><th>Melhor</th><th>Pior</th></tr></thead><tbody><tr><th>Dia</th>' + cell(fmt(r.best.p), dShort(r.best.d) + eDay(r.best.d), cls(r.best.p)) + cell(fmt(r.worst.p), dShort(r.worst.d) + eDay(r.worst.d), cls(r.worst.p)) + '</tr>' +
+      (r.bw && per !== "m" ? '<tr><th>Semana</th>' + cell(fmt(r.bw.v), "semana " + r.bw.w, cls(r.bw.v)) + cell(fmt(r.ww.v), "semana " + r.ww.w, cls(r.ww.v)) + '</tr>' : '') +
+      '<tr><th>Dias seguidos</th>' + cell(r.streakP || 0, "a ganhar") + cell(r.streakN || 0, "a perder") + '</tr><tr><th>Maior queda</th><td></td>' + cell(r.dd ? "−" + NUM1.format(r.dd) + "%" : "0%", "desde o ponto alto", r.dd ? "neg" : "") + '</tr></tbody></table>' + storyHtml(r);
     h += sec("Evolução", "como o resultado foi mudando") + '<div class="charts"><div class="chc wide"><div class="cht">Como foi crescendo <small>resultado acumulado, dia a dia</small></div>' + lineChart(r.curve, { f: (v, ax) => ax ? fmt(Math.round(v)) : fmt(Math.round(v * 10) / 10), labels: true, aria: "Resultado acumulado" }) + hint("Se a linha sobe, estás a ganhar; se desce, estás a perder. Quanto mais inclinada, mais forte foi o dia.") + '</div>';
     if (per === "m") { const bi = r.daily.reduce((b, x, i) => x.v > (b < 0 ? -Infinity : r.daily[b].v) ? i : b, -1); h += '<div class="chc wide"><div class="cht">Resultado de cada dia</div>' + barChart(r.daily.map((x, i) => x), { aria: "Resultado de cada dia", f: fmt }) + hint("Cada barra é um dia: verde para cima é dia positivo, vermelho para baixo é dia negativo.") + '</div>'; }
     else h += '<div class="chc wide"><div class="cht">Resultado de cada semana</div>' + barChart([...r.weeks.values()].slice(-26).map(W => ({ l: String(W.w), v: W.v, n: 1, tip: "Semana " + W.w + " (" + dShort(W.d) + "): " + fmt(W.v) })), { aria: "Resultado de cada semana", f: fmt }) + '</div>';
@@ -3123,6 +3147,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     d.el.addEventListener("click", stop, { capture: true, once: true }); setTimeout(() => d.el.removeEventListener("click", stop, { capture: true }), 60);
   });
   let slideCtl = null;
+  const yearMode = () => tab === "stats" && per === "y" || tab === "cal" && calMode === "y";
   function markSwitch() {
     document.querySelectorAll(".ftab[data-show]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.show === "cy" ? calMode === "y" : b.dataset.show === String(side))));
     document.querySelectorAll(".ftab[data-ac]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.ac === acView)));
@@ -3153,13 +3178,17 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
   seg.innerHTML = '<button type="button" data-s3="e">Estratégia</button><button type="button" data-s3="fusion">Fusion</button><button type="button" data-s3="prop">Prop</button>';
   const segSub = document.createElement("div"); segSub.className = "segsub"; segSub.setAttribute("role", "group"); segSub.setAttribute("aria-label", "Estratégia de que conta");
   segSub.innerHTML = '<span>Estratégia da</span><button type="button" data-sg3="fusion">Fusion</button><button type="button" data-sg3="prop">Prop</button>';
-  document.querySelector(".controls").append(seg, segSub);
+  const psel = document.createElement("label"); psel.className = "psel";
+  psel.innerHTML = '<span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg><select aria-label="Escolher a tabela"><option value="fusion|0">Estratégia da Fusion</option><option value="fusion|1">Fusion</option><option value="prop|0">Estratégia da Prop</option><option value="prop|1">Prop</option></select>';
+  psel.querySelector("select").addEventListener("change", e => { const [g, i] = e.target.value.split("|"); segGo(g, +i); });
+  document.querySelector(".controls").append(psel, seg, segSub);
   // on the computer the Diário shows both tables side by side, so there only the account is chosen
   const grpOnly = () => tab === "diario" && (window.matchMedia("(min-width: 861px)").matches || document.body.classList.contains("one-estr") || document.body.classList.contains("one-conta"));
   function updSeg() {
     const go = grpOnly(); document.body.classList.toggle("grponly", go);
     seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s3 === "e" ? !go && side === 0 : b.dataset.s3 === grp && (go || side !== 0))));
     segSub.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sg3 === grp)));
+    { const x = psel.querySelector("select"); x.value = grp + "|" + side; psel.querySelector("span").textContent = x.options[x.selectedIndex] ? x.options[x.selectedIndex].text : ""; }
     segSub.hidden = side !== 0; document.body.classList.toggle("grp-prop", grp === "prop");
   }
   const segGo = (g, i) => { const same = g === grp; side = i; grp = g; saveShown(); updGbar(); try { haptic(); } catch (_) {} if (same && slideCtl) { slideCtl.go(i, true); markSwitch(); updSeg(); } else render(); };
@@ -3182,7 +3211,8 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     const fcin = ae && ae.dataset && ae.dataset.cin ? ae.dataset.cin : null;
     const days = weekdays(view.y, view.m);
     CHARTS = []; PENDING = []; slideCtl = null; hideTip();
-    $("mlabel").textContent = cap(MONTHS[view.m]) + " " + view.y;
+    { const Y = yearMode(), A = tab === "stats" && per === "all"; $("mlabel").textContent = A ? "Desde o início" : Y ? String(view.y) : cap(MONTHS[view.m]) + " " + view.y; document.body.classList.toggle("per-all", A);
+      $("ptitle").textContent = tab === "stats" ? "Estatísticas" : tab === "cal" ? "Calendário" : tab === "news" ? "Notícias" : tab === "acct" ? (acMode === "pag" ? "Pagamentos" : "Conta") : ""; }
     if (typeof drawIdx === "function") try { drawIdx(); } catch (_) {}
     { const pb = $("pairsBar"); if (pb) { pb.hidden = !(PAR_F || PAR_P); pb.innerHTML = '<button type="button" data-paredit="f" aria-label="Par da Fusion: ' + esc(PAR_F || "por escrever") + '"><small>Fusion</small><b>' + esc(PAR_F || "—") + '</b></button><i aria-hidden="true"></i><button type="button" data-paredit="p" aria-label="Par da Prop: ' + esc(PAR_P || "por escrever") + '"><small>Prop</small><b>' + esc(PAR_P || "—") + '</b></button>'; } }
     ["cal", "news", "stats", "acct", "diario"].forEach(v => document.body.classList.toggle("view-" + v, tab === v));
@@ -3197,7 +3227,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
       const items = GS().map((s, i) => [String(i), s.label]);
       const yearTab = false; stab = "s";
       // the year tabs sit apart, on the right, next to the two small buttons
-      const yItems = tab === "cal" ? [["cy", String(view.y)]] : [];
+      const yItems = tab === "cal" ? [["cy", "Ver " + view.y]] : [];
       const wide = window.matchMedia && window.matchMedia("(min-width: 861px)").matches;
       const gTabs = g => ftabs(SERIES.filter(x => x.grp === g).map((x, i) => [g + "|" + i, x.label]), grp + "|" + side, "data-gshow", g === "prop" ? "Tabelas da Prop" : "Tabelas da Fusion");
       const tabsH = '<div class="tabrow' + (wide ? " both" : "") + '">' + (wide ? gTabs("fusion") : ftabs(items, yearTab ? stab : String(side), "data-show", "Escolher tabela")) +
@@ -4124,8 +4154,8 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
   });
   document.addEventListener("click", () => { mpick.hidden = true; });
   document.addEventListener("keydown", e => { if (e.key === "Escape") mpick.hidden = true; });
-  $("prev").addEventListener("click", () => { view.m--; if (view.m < 0) { view.m = 11; view.y--; } render(); });
-  $("next").addEventListener("click", () => { view.m++; if (view.m > 11) { view.m = 0; view.y++; } render(); });
+  $("prev").addEventListener("click", () => { if (yearMode()) { view.y--; render(); return; } view.m--; if (view.m < 0) { view.m = 11; view.y--; } render(); });
+  $("next").addEventListener("click", () => { if (yearMode()) { view.y++; render(); return; } view.m++; if (view.m > 11) { view.m = 0; view.y++; } render(); });
   $("today").addEventListener("click", () => {
     acMon = null; view.y = now.getFullYear(); view.m = now.getMonth(); render();
     const t = document.querySelector('.panel[data-key="' + cur().role + '"] .tdc, .slide[data-role="' + cur().role + '"] .cd.today, .slide[data-ac="' + acView + '"] .actd'); if (t) t.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
