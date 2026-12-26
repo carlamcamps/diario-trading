@@ -275,6 +275,8 @@ html.locked body > *:not(#splash):not(#login):not(script):not(style):not(link) {
 @media (min-width: 861px) { .seg3 { order: 5; margin: 0 0 0 10px; } .view-news #view { margin-top: 30px; } .bank { max-width: 340px; } }
 .spark svg path[fill="none"] { stroke: var(--ac2); } .spark svg stop { stop-color: var(--ac2); }
 @media (min-width: 861px) { body:not(.view-diario):not(.grp-prop) .pairs [data-paredit="p"], body:not(.view-diario).grp-prop .pairs [data-paredit="f"], body:not(.view-diario) .pairs i { display: none; } }
+#wkTop { padding-top: 12px; } #wkTop .wkline { padding: 0; } .content { padding-top: 10px; } .status { top: 10px; } .phead > div:first-child, .cal-head > div:first-child:empty { display: none; } .phead { padding: 8px 0 12px; } .phead .big { font-size: 40px; }
+@media (min-width: 861px) { #wkTop { padding-top: 18px; } .content { padding-top: 16px; } .status { top: 18px; } }
 /* ================= opening screen: notes that part and leave the gold DT ================= */
 .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: grid; place-items: center; background: radial-gradient(75% 48% at 50% 44%, #123525, #071a11 58%, #030b07); cursor: pointer; }
 .in-notes { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .intro.ready .in-notes { opacity: 1; }
@@ -308,7 +310,8 @@ html.locked body > *:not(#splash):not(#login):not(script):not(style):not(link) {
   <div class="deco" id="back" aria-hidden="true"></div>
   <div class="deco" id="front" aria-hidden="true"></div>
 
-  <div class="content">
+  <div class="gut" id="wkTop"></div>
+<div class="content">
     <div class="ticker" aria-live="off"><div class="tk-run" id="tkRun"></div></div>
     <button type="button" class="authbtn" id="authBtn" hidden>Entrar</button>
     <span class="status" id="status" data-s="load"><i></i><span>A ligar…</span></span>
@@ -347,12 +350,7 @@ html.locked body > *:not(#splash):not(#login):not(script):not(style):not(link) {
         <button type="button" id="nightBtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.4A5.6 5.6 0 0 1 5.6 2.8a5.6 5.6 0 1 0 7.6 7.6z"/></svg>Modo noite: automático</button>
       </div>
       <p class="quote" id="quote"></p>
-<div class="sign">
-        <div class="orn-rule" aria-hidden="true"><span></span><i></i><span></span></div>
-        <p class="sg-m">Trust the process</p>
-        <p class="sg-n">Carla Campos<span class="sg-bar" aria-hidden="true"></span>Miguel Marques</p>
-      </div>
-      <div class="endcar" aria-hidden="true"><img class="ec-l" src="pin-stacks.png" alt=""><img class="ec-r" src="pin-car.png" alt=""></div>
+<div class="endcar" aria-hidden="true"><img class="ec-l" src="pin-stacks.png" alt=""><img class="ec-r" src="pin-car.png" alt=""></div>
       <p class="foot" id="foot"></p>
     </main>
   </div>
@@ -1469,7 +1467,7 @@ html.locked body > *:not(#splash):not(#login):not(script):not(style):not(link) {
     const wkNow = isoWeek(now);
     const isCur = view.y === now.getFullYear() && view.m === now.getMonth();
     h += '<div class="phead"><div><h2' + (isCur ? ' class="cur"' : '') + '>' + cap(MONTHS[view.m]) + ' <em>' + view.y + '</em></h2>' +
-      '<div class="stats"><b>' + t.tp + '</b> TP, <b>' + t.sl + '</b> SL</div>' + horChip(s.key) + '</div>' +
+      '</div>' +
       '<div class="big ' + cls(t.pct) + '">' + fmt(t.pct) + '</div></div>';
     h += '<div class="spark"><div class="sv" data-spark="' + s.key + '"></div></div><div class="ledger">';
     const groups = [];
@@ -1517,7 +1515,7 @@ html.locked body > *:not(#splash):not(#login):not(script):not(style):not(link) {
     const tradedDays = ids.filter(id => traded(s.key, id)).length;
     let h = '<div class="cal glass g-' + s.role + '"><i class="consts" aria-hidden="true"></i><i class="fili" aria-hidden="true"></i>', ci = 0;
     h += '<div class="cal-head"><div><div class="kind">Calendário</div><h2>' + cap(MONTHS[view.m]) + ' <em>' + view.y + '</em></h2>' +
-      '<div class="stats"><b>' + tradedDays + '</b> dias registados, <b>' + t.tp + '</b> TP, <b>' + t.sl + '</b> SL</div></div>' +
+      '</div>' +
       '<div class="cal-hr">' + calModeBtns() + '<div class="big ' + cls(t.pct) + '">' + fmt(t.pct) + '</div></div></div>';
     h += '<div class="cal-grid">';
     ["Seg", "Ter", "Qua", "Qui", "Sex"].forEach(n => h += '<div class="cg-h">' + n + '</div>');
@@ -2585,7 +2583,7 @@ html.locked body > *:not(#splash):not(#login):not(script):not(style):not(link) {
       // the next strong news of the day, with its own countdown, runs in the same strip
       const N = window.Noticias && window.Noticias.nextToday ? window.Noticias.nextToday() : null;
       const nn = N ? '<span><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H6.5A1.5 1.5 0 0 1 5 17.5z"/><path d="M16 9h3v8.5a1.5 1.5 0 0 1-3 0"/><path d="M8 9h5M8 12.5h5M8 16h3"/></svg>Notícia forte às <b>' + esc(N.time) + '</b>: ' + esc(N.title) + (N.pt ? ' (' + esc(N.pt) + ')' : '') + ' · faltam <b>' + hms(N.d - Date.now()) + '</b></span>' : "";
-      const one = '<span>' + c.txt + '</span>' + nn + '<span>Trust the process ✦</span>';
+      const one = '<span>' + c.txt + '</span>' + nn;
       run.innerHTML = one + one;   // twice, so the strip loops without a gap
       const sc = document.getElementById("sesClock"); if (sc) sc.textContent = c.short;
       const sn = document.getElementById("sesNews"); if (sn) { const t = sesNewsTxt(); sn.hidden = !t; if (t) sn.innerHTML = t; }
@@ -3065,7 +3063,7 @@ html.locked body > *:not(#splash):not(#login):not(script):not(style):not(link) {
     { const pb = $("pairsBar"); if (pb) { pb.hidden = !(PAR_F || PAR_P); pb.innerHTML = '<button type="button" data-paredit="f" aria-label="Par da Fusion: ' + esc(PAR_F || "por escrever") + '"><small>Fusion</small><b>' + esc(PAR_F || "—") + '</b></button><i aria-hidden="true"></i><button type="button" data-paredit="p" aria-label="Par da Prop: ' + esc(PAR_P || "por escrever") + '"><small>Prop</small><b>' + esc(PAR_P || "—") + '</b></button>'; } }
     ["cal", "news", "stats", "acct", "diario"].forEach(v => document.body.classList.toggle("view-" + v, tab === v));
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === tab)));
-    markSwitch(); updSeg();
+    markSwitch(); updSeg(); $("wkTop").innerHTML = weekLineHtml();
     const sy = window.scrollY;
     if (tab === "news") {
       if (!$("view").querySelector(".nw-root")) { $("view").innerHTML = '<div class="nw-root"></div>'; if (window.Noticias) window.Noticias.mount($("view").firstChild); }
@@ -3092,7 +3090,7 @@ html.locked body > *:not(#splash):not(#login):not(script):not(style):not(link) {
       slideCtl = slider($("view").querySelector(".slides"), Math.max(0, AC_VIEWS.indexOf(acView)), i => { acView = AC_VIEWS[i] || "fusion"; try { localStorage.setItem(LS_AC, acView); } catch (_) {} markSwitch(); });
     } else {
       const nn = nextNewsHtml();
-      $("view").innerHTML = moodBarHtml() + weekLineHtml() + '<div class="nextnews" id="nextnews"' + (nn ? '' : ' hidden') + ' role="status">' + nn + '</div><div class="dots" aria-hidden="true"><i></i><i></i></div><div class="panels">' + GS().map(s => '<section class="panel" data-key="' + s.role + '" aria-label="' + s.full + '">' + panelHtml(s, days) + '</section>').join("") + '</div>' + turnBarHtml();
+      $("view").innerHTML = moodBarHtml() + '<div class="nextnews" id="nextnews"' + (nn ? '' : ' hidden') + ' role="status">' + nn + '</div><div class="dots" aria-hidden="true"><i></i><i></i></div><div class="panels">' + GS().map(s => '<section class="panel" data-key="' + s.role + '" aria-label="' + s.full + '">' + panelHtml(s, days) + '</section>').join("") + '</div>' + turnBarHtml();
       setupSwipe();
       drawSparks(days);
     }
