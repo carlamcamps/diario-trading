@@ -1,7 +1,7 @@
 /* Diário de Trading: keeps a copy of the site so it opens without internet.
    Pages and scripts: always try the internet first (so updates arrive), the saved copy only when offline.
    Images, fonts and libraries: the saved copy first (faster). The data itself (Supabase) is never touched here. */
-const CACHE = "diario-trading-v4";
+const CACHE = "diario-trading-v5";
 const CORE = ["./", "./index.html", "./noticias.js", "./noticias-arquivo.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
