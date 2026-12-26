@@ -371,7 +371,7 @@
     const on = c => c === "ALL" ? isAll() : !isAll() && curSet.includes(c);
     const b = (c, label) => '<button type="button" data-cur="' + c + '" aria-pressed="' + on(c) + '">' + (c === "ALL" ? "" : flag(c)) + esc(label) + (on(c) && c !== "ALL" ? ' <i aria-hidden="true">✓</i>' : '') + '</button>';
     return '<div class="nw-cur" role="group" aria-label="Filtrar por moeda: toca em uma ou em várias">' + b("USD", "EUA") + cs.map(c => b(c, CUR_NAME[c] || c)).join("") + b("ALL", "Todas") + '</div>' +
-      '<p class="nw-curnote">Toca em uma ou em várias para as juntar.' + (curSet.join() !== "USD" ? ' As outras moedas só ficam guardadas desde 16 de novembro de 2026. Os avisos, o Diário e as Estatísticas continuam a usar só as notícias dos EUA.' : '') + '</p>';
+      '<p class="nw-curnote">' + (curSet.join() !== "USD" ? 'As outras moedas só ficam guardadas desde 16 de novembro de 2026. Os avisos, o Diário e as Estatísticas continuam a usar só as notícias dos EUA.' : '') + '</p>';
   }
 
   // ---------- styles ----------
@@ -387,7 +387,7 @@
     let h = '<div class="nw">';
     // hero with the next strong news as cards (names as on Forex Factory)
     h += '<section class="nw-hero"><div class="nw-mast" aria-hidden="true"><span>' + esc(cap(fmtLong.format(new Date()))) + '</span><b>Notícias do Dia</b><span>' + esc(where) + ' · alto impacto · horas de Portugal</span></div><svg class="bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6">' + IC.talk + '</svg>' +
-      '<div class="k"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2S9.4 5.4 12 2.8z"/><path d="M4.4 7.2h15.2M4.4 16.8h15.2"/></svg>Notícias</div><h2>O que vem aí</h2><p>As notícias de alto impacto ' + (curSet.join() === "USD" ? "dos Estados Unidos" : isAll() ? "de todas as moedas" : "de " + esc(curWhere())) + ', com os nomes do Forex Factory e em horas de Portugal. Toca numa para veres a explicação e o resultado.</p>' + cb;
+      '<div class="k"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2S9.4 5.4 12 2.8z"/><path d="M4.4 7.2h15.2M4.4 16.8h15.2"/></svg>Notícias</div><h2>O que vem aí</h2><p>As notícias de alto impacto ' + (curSet.join() === "USD" ? "dos Estados Unidos" : isAll() ? "de todas as moedas" : "de " + esc(curWhere())) + ', em horas de Portugal. Toca numa para saberes mais.</p>' + cb;
     if (next.length) {
       const e0 = next[0];
       // the next one, big and highlighted; then the ones after it

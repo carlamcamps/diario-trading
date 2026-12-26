@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="intro-nota1.webp"><link rel="preload" as="image" href="intro-nota2.webp"><link rel="preload" as="image" href="intro-nota3.webp">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="noticias.js?v=3"></script>
+<script src="noticias.js?v=4"></script>
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); }
 body { margin: 0; }
@@ -322,6 +322,42 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
 .cwk-v { font: 400 18px/1 var(--serif); } .view-cal .mtotal .mp { font-family: var(--serif); font-weight: 400; } .ymh > span { font: 400 16px/1.1 var(--serif); }
 .ymg .yd:not(.yw):not(.out) { background: var(--cvz); color: #10150f; } .ymg .yd.d-pos:not(.yw) { background: #2f8f58; color: #fff; } .ymg .yd.d-neg:not(.yw) { background: #b8434f; color: #fff; } .ymg .yd.d-zero:not(.yw) { background: #c79a2e; color: #1b1504; } .ymg .yd.off:not(.yw) { background: var(--coff); color: var(--mu); border: 0; }
 @media (min-width: 861px) { .cal-grid .cr, .cal-grid .cr.long { font-size: 23px; } }
+/* Conta: Dias / Resumo, today's card, one week at a time */
+.acc-card .tiles > .st:last-child:nth-child(odd) { grid-column: 1 / -1; } .st-head { margin-bottom: 12px; } .acx .achips > .achip:last-child:nth-child(odd) { grid-column: 1 / -1; } .acmore { display: block; width: 100%; min-height: 48px; margin: 4px 0; text-align: center; font-size: 14px; color: var(--ac2); text-decoration: underline; text-underline-offset: 4px; }
+body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-pag .turnbar { display: none; } body.ac-pag .tabrow { margin-top: 18px; } .payy { display: flex; align-items: center; justify-content: space-between; } .payy-n { display: flex; align-items: center; font-weight: 600; } .payy-n button { width: 40px; height: 40px; font-size: 20px; color: var(--ac2); } body:not(.view-diario) .tools, body.ac-home .quote, body.ac-home .sign { display: none; } .achome { --cw: max(min(286px, 82vw), min(300px, 82vw, (100dvh - 284px) / 1.89)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; min-height: calc(100dvh - 236px); } .ccd-w { position: relative; flex: none; width: var(--cw); height: calc(var(--cw) * .63); text-align: left; transition: transform .18s; } .ccd-w:has(.nbk:active), .ccd-w:has(.ccd:active) { transform: scale(.975); }
+.nbk { position: absolute; inset: 0; text-align: left; display: flex; flex-direction: column; justify-content: space-between; padding: 22px 52px 18px 38px; border-radius: 5px 15px 15px 5px; color: #f3ecd9; background: linear-gradient(90deg, rgba(0, 0, 0, .22) 0 17px, rgba(0, 0, 0, .42) 17px 18px, rgba(255, 255, 255, .07) 18px 19px, transparent 19px), linear-gradient(155deg, #20573d, #143c29 55%, #0f3021); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05), .6px .6px 0 0 #0a2015, 1.5px 1.5px 0 0 #fffdf6, 2px 2.3px 0 0 #b9ae92, 3.3px 3.6px 0 0 #fffdf6, 3.8px 4.4px 0 0 #b9ae92, 5.1px 5.7px 0 0 #fffdf6, 5.6px 6.5px 0 0 #b9ae92, 6.9px 7.8px 0 0 #fffdf6, 8.4px 9.6px 0 0 #174631, 4px 20px 30px rgba(0, 0, 0, .34); }
+.nbk-e { position: absolute; top: 0; bottom: 0; right: 26px; width: 3.5px; background: linear-gradient(90deg, #a87c2c, #dcb863 45%, #a87c2c); box-shadow: 1px 0 3px rgba(0, 0, 0, .35); }
+.nbk-t, .ccd-t { white-space: nowrap; font: 400 calc(var(--cw) * .08)/1 var(--serif); letter-spacing: .005em; } .nbk-t { color: #e6c477; } .nbk-b, .ccd-b { display: block; } .nbk-b b, .ccd-b b { display: block; height: 34px; font: 400 28px/34px var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; } .nbk-b small, .ccd-b small { display: block; font-size: 12.5px; line-height: 1.45; opacity: .8; }
+.ccd { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 19px 22px 15px; border-radius: 15px; text-align: left; color: #1e1503; background: radial-gradient(120% 90% at 12% 0, rgba(255, 246, 214, .6), transparent 55%), linear-gradient(116deg, #a8741f, #d8a744 20%, #f6dc95 37%, #dba944 52%, #b27c22 70%, #e2b75a 88%, #a06c1c); box-shadow: inset 0 1.5px 0 rgba(255, 249, 226, .85), inset 0 -1.5px 0 rgba(96, 62, 10, .45), 0 0 0 1px #f3d68b, 0 0 34px rgba(230, 180, 80, .34), 0 18px 34px rgba(0, 0, 0, .34); } .ccd::after { content: ""; position: absolute !important; inset: 7px; border: 1px solid rgba(255, 246, 214, .5); border-radius: 10px; pointer-events: none; } .ccd-t, .ccd-b b { text-shadow: 0 1px 0 rgba(255, 246, 214, .6); }
+.ccd > * { position: relative; } .ccd > .ccd-l { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #fff6da; stroke-width: .8; opacity: .42; } .ccd-h { display: flex; justify-content: space-between; align-items: center; } .ccd-h svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; opacity: .75; } .ccd-c { width: 36px; height: 27px; fill: #fbf0cd; stroke: #6d4d13; stroke-width: .9; filter: drop-shadow(0 1px 1px rgba(80, 50, 5, .4)); } .ccd-b b { width: max-content; } .ccd-x { font-size: 24px; letter-spacing: .12em; }
+.ccd-o { position: absolute; right: 30px; bottom: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #1e1503; } .ccd-o svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .ccd-n { white-space: nowrap; display: flex; justify-content: space-between; align-items: baseline; font: 500 14px/1 var(--sans); letter-spacing: .09em; font-variant-numeric: tabular-nums; text-shadow: 0 1px 0 rgba(255, 246, 214, .6); } .ccd-n span + span { font-size: 12px; letter-spacing: .04em; } .ccd-n em { font-style: normal; font-size: 11px; letter-spacing: 0; }
+.ccd-w .ccd-m.l { left: -27px; right: auto; bottom: -13px; width: 47px; height: 35px; } .ccd-m { position: absolute; right: -36px; bottom: -16px; width: 76px; height: 64px; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .4)); } .achome.still .ccd-s { display: none; } .nbk ~ .ccd-o { right: 34px; bottom: 8px; color: #e6c477; }
+.nbk-prop .nbk { color: #1b3a29; background: linear-gradient(90deg, rgba(92, 74, 36, .16) 0 17px, rgba(92, 74, 36, .34) 17px 18px, rgba(255, 255, 255, .5) 18px 19px, transparent 19px), linear-gradient(155deg, #efe5cd, #dfd1af 60%, #cfbe95); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25), .7px .7px 0 0 #8d7440, 1.5px 1.5px 0 0 #fffdf6, 2px 2.3px 0 0 #b9ae92, 3.3px 3.6px 0 0 #fffdf6, 3.8px 4.4px 0 0 #b9ae92, 5.1px 5.7px 0 0 #fffdf6, 5.6px 6.5px 0 0 #b9ae92, 6.9px 7.8px 0 0 #fffdf6, 8.4px 9.6px 0 0 #c3b084, 4px 20px 30px rgba(0, 0, 0, .34); } .nbk-prop .nbk-t, .nbk-prop .ccd-o { color: #1b4a33; }
+.ccd > .ccd-s { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .5) 50%, transparent 60%); transform: translateX(-100%); animation: ccdl 7s .5s ease-in-out infinite; } @keyframes ccdl { 0% { transform: translateX(-100%); } 22%, 100% { transform: translateX(100%); } } @media (prefers-reduced-motion: reduce) { .ccd > .ccd-s { animation: none; } .ccd-w { transition: none; } }
+.actd-r { display: grid; grid-template-columns: 1.9fr 1fr; gap: 8px; align-items: end; } .actd .af > span { display: block; font-size: 12px; margin-bottom: 3px; } .actd .af input { height: 54px; padding: 0 14px; background: var(--sf2); border-radius: 12px; font: 400 27px/1 var(--serif); } .actd .af + .af input { font-size: 19px; } .actd-p { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--mu); } .actd-p b { margin-left: auto; font: 400 19px/1 var(--serif); }
+.pinfo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--mu); } .pinfo .nb { flex: 0 0 36px; } 
+.cov { position: relative; overflow: hidden; height: 158px; margin: 14px 0 14px; padding: 14px 60px 18px 34px; border-radius: 5px 16px 16px 5px; display: flex; flex-direction: column; justify-content: space-between; color: #f3ecd9; background: linear-gradient(90deg, rgba(0, 0, 0, .22) 0 17px, rgba(0, 0, 0, .42) 17px 18px, rgba(255, 255, 255, .07) 18px 19px, transparent 19px), linear-gradient(155deg, #20573d, #143c29 55%, #0f3021); box-shadow: 0 12px 26px rgba(0, 0, 0, .25); } .cov-prop { color: #1b3a29; background: linear-gradient(90deg, rgba(92, 74, 36, .16) 0 17px, rgba(92, 74, 36, .34) 17px 18px, rgba(255, 255, 255, .5) 18px 19px, transparent 19px), linear-gradient(155deg, #efe5cd, #dfd1af 60%, #cfbe95); }
+.cov-b { align-self: flex-start; display: flex; align-items: center; gap: 4px; min-height: 44px; margin-left: -8px; font: 400 25px/1 var(--serif); color: #e6c477; } .cov-b svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .cov-prop .cov-b, .cov-prop .ccd-o { color: #1b4a33 !important; } 
+.cov-r { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; } .cov small { display: block; font-size: 12.5px; opacity: .8; } .cov-r b { display: block; font: 400 32px/1.15 var(--serif); font-variant-numeric: tabular-nums; white-space: nowrap; } .cov-l { flex: 0 1 92px; min-width: 0; height: 36px; margin-bottom: 4px; overflow: visible; fill: none; stroke: #e6c477; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .cov-l circle { fill: #e6c477; stroke: none; } .cov-prop .cov-l { stroke: #1b4a33; } .cov-prop .cov-l circle { fill: #1b4a33; }
+
+.acnow { display: block; margin: -4px auto 6px; min-height: 36px; padding: 0 12px; font-size: 13px; color: var(--ac2); text-decoration: underline; text-underline-offset: 3px; } .acd-s b, .acd-p b { font: 400 17.5px/1.2 var(--serif); letter-spacing: 0; } .acd-p b { display: block; } .view-acct .mtotal .mp { font-family: var(--serif); font-weight: 400; }
+.pgf, .pgb { transform-origin: left center; animation: pgt .42s cubic-bezier(.2, .7, .3, 1); } .pgb { transform-origin: right center; animation-name: pgtb; } @keyframes pgt { from { transform: perspective(1100px) rotateY(-38deg) translateX(26px); opacity: .15; } } @keyframes pgtb { from { transform: perspective(1100px) rotateY(38deg) translateX(-26px); opacity: .15; } } @media (prefers-reduced-motion: reduce) { .pgf, .pgb { animation: none; } }
+.acwk { background: var(--sf); border-radius: 14px; padding: 4px 14px; margin-bottom: 8px; font-variant-numeric: tabular-nums; } .acwk-h { display: flex; align-items: center; justify-content: space-between; min-height: 54px; text-align: center; } .acwk-h button { width: 44px; height: 44px; font-size: 22px; color: var(--ac2); border-radius: 10px; } .acwk-h button:first-child { margin-left: -12px; } .acwk-h button:last-child { margin-right: -12px; } .acwk-h b { font-weight: 600; font-size: 15px; } .acwk-h span { margin-left: 7px; font-size: 13px; color: var(--mu); }
+.acd { width: 100%; display: grid; grid-template-columns: 58px 1fr auto; gap: 8px; align-items: center; height: 52px; border-top: 1px solid var(--ln); text-align: left; font-size: 15px; border-radius: 0; } .acd.future { opacity: .6; } .acd-d { font-size: 13px; color: var(--mu); } .acd-d b { display: inline-block; min-width: 20px; font-weight: 600; font-size: 15.5px; color: var(--tx); } .acd.today .acd-d, .acd.today .acd-d b { color: var(--ac2); } .acd-s { min-width: 0; line-height: 1.25; } .acd-s i { font-style: normal; font-size: 13px; color: var(--mu); } .acd small, .acwk-t small { display: block; font-weight: 400; font-size: 12px; color: var(--mu); white-space: nowrap; } .acd-s small { overflow: hidden; text-overflow: ellipsis; } .acd-p { text-align: right; font-weight: 600; line-height: 1.25; white-space: nowrap; } .acd.flash { animation: rflash 1.8s ease; }
+.acwk-t { display: flex; justify-content: space-between; align-items: center; min-height: 54px; border-top: 1px solid var(--ln); } .acwk-t b { font-weight: 600; font-size: 14.5px; } .aclive { font-size: 14px; line-height: 1.5; margin: 0; } .aclive:empty { display: none; } .aclive b { font-weight: 600; }
+@media (min-width: 861px) { .achome { --cw: 310px; flex-direction: row; flex-wrap: wrap; align-content: center; gap: 30px; min-height: calc(100vh - 300px); } .ccd-w:hover { transform: translateY(-3px); } .acx .achips { grid-template-columns: repeat(3, 1fr); } .acx .achips > .achip:last-child:nth-child(odd) { grid-column: auto; } .acx .tiles { grid-template-columns: repeat(3, 1fr); }  .acd { grid-template-columns: 90px 1fr auto; } }
+/* ---- statistics, payments and summaries: one ledger look ---- */
+.stnav { display: grid; grid-template-columns: repeat(4, 1fr); margin: 4px 0 18px; border-bottom: 1px solid var(--ln); } .stnav button { min-height: 46px; font: 500 14.5px/1 var(--sans); color: var(--mu); border-bottom: 2px solid transparent; margin-bottom: -1px; } .stnav button[aria-pressed="true"] { color: var(--ti); border-bottom-color: var(--ac2); font-weight: 600; } .stpg { min-height: 50vh; } .sec0 { display: none; } .stpg > .charts:first-of-type, .stpg > .cmp-w { margin-top: 0; }
+.view-stats .st-hr, .view-stats .st-hr .per { width: 100%; } .view-stats .per button { flex: 1; } .st-foot { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-main b { font: 400 46px/1.1 var(--serif); letter-spacing: -.01em; } .cmp td, .rank b, .nt em { font-variant-numeric: tabular-nums; }
+.view-stats .tiles, .acx .tiles, .acx .achips { display: block; background: var(--sf); border-radius: 14px; padding: 2px 16px; } .view-stats .tiles .st, .acx .tiles .st, .acx .achip { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; background: none; border-radius: 0; padding: 12px 0; min-height: 60px; } .view-stats .tiles .st + .st, .acx .st + .st, .acx .achip + .achip { border-top: 1px solid var(--ln); }
+.tiles .st > .sl, .acx .achip > span { grid-column: 1; color: var(--tx); font-size: 14.5px; font-weight: 500; } .tiles .st > small, .acx .achip > small { grid-column: 1; line-height: 1.35; } .tiles .st > b, .acx .achip > b { grid-column: 2; grid-row: 1 / span 2; font: 400 20px/1.2 var(--serif); letter-spacing: 0; text-align: right; white-space: nowrap; } .tiles .st.back { display: block; } .st-back b { font: 400 20px/1.3 var(--serif); }
+.nt { table-layout: fixed; } .nt th:first-child { width: 48px; } .nt td, .nt thead th:not(:first-child) { text-align: center; } .nt-c b { display: block; font-weight: 500; font-size: 12px; color: var(--mu); } .nt-c em, .nt tfoot em { font-style: normal; font-weight: 600; font-size: 14.5px; } .nt-c i { font-style: normal; color: var(--mu); } .nt thead th { color: var(--tx); font-weight: 600; }
+.payh { background: var(--sf); border-radius: 16px; padding: 20px 18px; } .payh small, .payh span { font-size: 13px; color: var(--mu); display: block; } .payh-t b { display: block; font: 400 42px/1.2 var(--serif); font-variant-numeric: tabular-nums; } .payh-b { display: flex; gap: 3px; height: 7px; margin: 18px 0 4px; } .payh-b i { border-radius: 4px; min-width: 6px; } .pb0 { background: var(--ac2); } .pb1 { background: var(--gr); } .payh-p { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; } .payh-p span { display: flex; align-items: center; gap: 7px; color: var(--tx); font-weight: 500; } .payh-p span i { width: 8px; height: 8px; border-radius: 50%; } .payh-p b { font: 400 21px/1.35 var(--serif); }
+.pf-d { margin: 10px 0 24px; } .pf-d summary { display: grid; place-items: center; min-height: 50px; border-radius: 14px; background: var(--acg); color: var(--on); font: 600 15px/1 var(--sans); cursor: pointer; list-style: none; } .pf-d summary::-webkit-details-marker { display: none; } .pf-d[open] summary { background: var(--sf2); color: var(--tx); } .pf-d .payform { margin-top: 8px; } .paylist { background: var(--sf); border-radius: 16px; padding: 0 14px 4px; margin: 12px 0; } .paylist .pay-y { margin-top: 0; padding-top: 16px; } .paylist .pay-y ~ .pay-y { padding-top: 26px; } .pay-m b, .pay-d b { font: 400 19px/1.2 var(--serif); } .payrow { min-height: 68px; } .pay-tools .pay-csv { min-height: 44px; font-size: 14px; }
+.view-stats .story { margin-top: 8px; } .rk .medal { display: none; } .rank ol { counter-reset: rk; } .rank li { counter-increment: rk; } .rk:has(.medal)::before { content: counter(rk) "º"; color: var(--ti); font-weight: 600; } .cd .hand { display: none; } .acc-card.tudo .achips { display: block; background: var(--sf); border-radius: 14px; padding: 2px 16px; } .tudo .achip { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; background: none; border-radius: 0; padding: 12px 0; min-height: 60px; } .tudo .achip + .achip { border-top: 1px solid var(--ln); } .tudo .achip > span { grid-column: 1; color: var(--tx); font-size: 14.5px; font-weight: 500; } .tudo .achip > small { grid-column: 1; } .tudo .achip > b { grid-column: 2; grid-row: 1 / span 2; font: 400 20px/1.2 var(--serif); letter-spacing: 0; white-space: nowrap; } .tudo .ac-now b { font: 400 40px/1.2 var(--serif); } @media (max-width: 360px) { .cmp table { font-size: 12px; } .cmp td, .cmp th { padding: 9px 2px; } .stnav button { font-size: 13px; } } .cal-lg { margin: 14px 0 4px; } .view-cal .cwks { margin-top: 14px; }
+@media (min-width: 861px) { .view-stats .tiles, .acx .tiles, .acx .achips { column-count: 2; column-gap: 40px; } .view-stats .tiles .st, .acx .st, .acx .achip { break-inside: avoid; } .stnav, .view-stats .st-hr { max-width: 640px; } .payh, .pf-d { max-width: 640px; } }
+
 /* ================= opening screen: notes that part and leave the gold DT ================= */
 .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: grid; place-items: center; background: radial-gradient(75% 48% at 50% 44%, #123525, #071a11 58%, #030b07); cursor: pointer; }
 .in-notes { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .intro.ready .in-notes { opacity: 1; }
@@ -437,15 +473,34 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     </div>
     <div class="ac2">
       <div>
-        <label for="acDep">Depósito (entrou na conta)</label>
+        <label for="acIni">Saldo inicial</label>
+        <div class="calc-in"><input id="acIni" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
+      </div>
+      <div>
+        <label for="acFim">Saldo final</label>
+        <div class="calc-in"><input id="acFim" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
+      </div>
+      <div>
+        <label for="acRisk">Risco por trade</label>
+        <div class="calc-in"><input id="acRisk" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
+      </div>
+      <div>
+        <label for="acCom">Comissão</label>
+        <div class="calc-in"><input id="acCom" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
+      </div>
+    </div>
+    <p class="aclive" id="acLive" aria-live="polite"></p>
+    <div class="ac2">
+      <div>
+        <label for="acDep">Depósito</label>
         <div class="calc-in"><input id="acDep" type="text" inputmode="decimal" placeholder="0"><span>€</span></div>
       </div>
       <div>
-        <label for="acLev">Levantamento (saiu da conta)</label>
+        <label for="acLev">Levantamento</label>
         <div class="calc-in"><input id="acLev" type="text" inputmode="decimal" placeholder="0"><span>€</span></div>
       </div>
     </div>
-    <p class="achelp">Os depósitos e levantamentos não contam como lucro nem como perda. O levantamento sai no fim do dia: o dia seguinte começa já sem esse valor.</p>
+    <p class="achelp">Saldo inicial vazio = saldo final do dia anterior. A comissão fica só registada, não é descontada do lucro. Depósitos e levantamentos não contam como lucro.</p>
     <div>
       <label for="acNote">Nota do dia</label>
       <textarea id="acNote" placeholder="Como correu o dia na conta…"></textarea>
@@ -1587,8 +1642,8 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
       if (d.getMonth() !== view.m) break;
     }
     h += '</div>';
-    h += '<div class="cwks">' + wl + '</div>';
-    h += '<div class="cal-foot"><div><div class="legend"><span><i style="background:var(--d-pos)"></i>Positivo</span><span><i style="background:var(--d-neg)"></i>Negativo</span><span><i style="background:var(--d-zero)"></i>0%</span><span><i style="background:var(--coff)"></i>Sem operar</span></div></div>' + monthTotal(s, t, days) + '</div>';
+    const lg = '<div class="legend"><span><i style="background:var(--d-pos)"></i>Positivo</span><span><i style="background:var(--d-neg)"></i>Negativo</span><span><i style="background:var(--d-zero)"></i>0%</span><span><i style="background:var(--coff)"></i>Sem operar</span></div>';
+    h += '<div class="cal-lg">' + lg + '</div><div class="cwks">' + wl + '</div><div class="cal-foot"><div></div>' + monthTotal(s, t, days) + '</div>';
     h += '</div>';
     return h;
   }
@@ -1693,7 +1748,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
 
   // ---------- estatísticas ----------
   const LS_PER = "diario-trading-periodo";
-  let per = "m";
+  let per = "m", stS = 0;
   try { const p = localStorage.getItem(LS_PER); if (p === "m" || p === "y" || p === "all") per = p; } catch (_) {}
   function periodDays(s) {
     if (per === "m") return weekdays(view.y, view.m);
@@ -1778,7 +1833,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     const plabel = per === "m" ? cap(MONTHS[view.m]) + " " + view.y : per === "y" ? "Ano " + view.y : "Desde o início";
     let h = '<div class="stw"><section class="stp-card glass g-' + s.role + '"><svg class="wm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6M9 11h4"/></svg>';
     h += '<div class="st-head"><div><div class="kind">Estatísticas</div><h2>' + plabel + '</h2></div>' +
-      '<div class="st-hr"><button type="button" class="sumbtn" data-sum="' + s.role + '">Resumo de ' + MONTHS[view.m] + '</button><div class="per pslide" role="group" data-pi="' + ["m", "y", "all"].indexOf(perPrev) + '|' + ["m", "y", "all"].indexOf(per) + '" aria-label="Período">' + [["m", "Mês"], ["y", "Ano"], ["all", "Tudo"]].map(([k, l]) => '<button type="button" data-per="' + k + '" aria-pressed="' + (per === k) + '">' + l + '</button>').join("") + '</div></div></div>';
+      '<div class="st-hr"><div class="per pslide" role="group" data-pi="' + ["m", "y", "all"].indexOf(perPrev) + '|' + ["m", "y", "all"].indexOf(per) + '" aria-label="Período">' + [["m", "Mês"], ["y", "Ano"], ["all", "Tudo"]].map(([k, l]) => '<button type="button" data-per="' + k + '" aria-pressed="' + (per === k) + '">' + l + '</button>').join("") + '</div></div></div>';
     setTimeout(() => { perPrev = per; }, 0);
     // no days yet: still show the NFP / CPI / FOMC table of the year (handy for backtesting)
     // no days yet: show everything at 0 (same layout as with data)
@@ -1788,9 +1843,8 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     h += '<div class="hero"><div class="hero-main"><span class="sl">Resultado</span><b class="' + cls(r.pct) + '">' + fmt(r.pct) + '</b><small>' + r.tp + ' TP, ' + r.sl + ' SL em ' + r.n + (r.n === 1 ? ' dia' : ' dias') + (s.acct && r.eurN ? ' · ' + eur(r.eur) : '') + '</small></div>' +
       donut([{ v: r.pos, c: "var(--gr)", l: "positivos" }, { v: r.zero, c: "var(--ye)", l: "a 0%" }, { v: r.neg, c: "var(--rd)", l: "negativos" }], Math.round(pd) + "%", "dias verdes") +
       gauge(r.win, r.tp, r.sl) + '</div>';
-    const sec = (t, sub) => '<div class="sec"><span>' + t + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+    const MK = "\u0001", sec = (t, sub) => (t === "Notícias" ? "" : MK) + '<div class="sec' + (t === "Notícias" ? "" : " sec0") + '"><span>' + t + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
     h = h.replace('<div class="hero">', sec("Resumo", "o essencial deste período") + '<div class="hero">');
-    h += storyHtml(r);
     h += '<div class="tiles">';
     // Fusion / Prop: the tiles turn over to show the same numbers in euros
     const eDay = d => { if (!s.acct || !r.n) return null; const e = entry(s.key, iso(d)); return e.risk ? euroOf(e) : null; };
@@ -1804,7 +1858,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     h += tile("Dias seguidos a ganhar", String(r.streakP), "o máximo seguido");
     h += tile("Dias seguidos a perder", String(r.streakN), "o máximo seguido");
     if (r.off) h += tile("Dias sem operar", String(r.off), "feriados, férias…");
-    h += '</div>';
+    h += '</div>' + storyHtml(r);
     h += sec("Evolução", "como o resultado foi mudando") + '<div class="charts"><div class="chc wide"><div class="cht">Como foi crescendo <small>resultado acumulado, dia a dia</small></div>' + lineChart(r.curve, { f: (v, ax) => ax ? fmt(Math.round(v)) : fmt(Math.round(v * 10) / 10), labels: true, aria: "Resultado acumulado" }) + hint("Se a linha sobe, estás a ganhar; se desce, estás a perder. Quanto mais inclinada, mais forte foi o dia.") + '</div>';
     if (per === "m") { const bi = r.daily.reduce((b, x, i) => x.v > (b < 0 ? -Infinity : r.daily[b].v) ? i : b, -1); h += '<div class="chc wide"><div class="cht">Resultado de cada dia</div>' + barChart(r.daily.map((x, i) => i === bi && x.v > 0 ? Object.assign({}, x, { crown: 1 }) : x), { aria: "Resultado de cada dia", f: fmt }) + hint("Cada barra é um dia: verde para cima é dia positivo, vermelho para baixo é dia negativo. A coroa marca o melhor dia.") + '</div>' + heatHtml(s, days); }
     else h += '<div class="chc wide"><div class="cht">Resultado de cada semana</div>' + barChart([...r.weeks.values()].slice(-26).map(W => ({ l: String(W.w), v: W.v, n: 1, tip: "Semana " + W.w + " (" + dShort(W.d) + "): " + fmt(W.v) })), { aria: "Resultado de cada semana", f: fmt }) + '</div>';
@@ -1820,7 +1874,9 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     h += sec("Comparação", "as quatro tabelas e os meses") + '<div class="cmp-w"><div class="cmp"><div class="cht">Comparar no mesmo período</div><table><thead><tr><th></th><th>Resultado</th><th>Acerto</th><th>Dias</th><th>Melhor dia</th></tr></thead><tbody>' +
       SERIES.map(x => { const q = statsOf(x, periodDays(x)); return '<tr' + (x.role === s.role ? ' class="me"' : '') + '><th>' + x.full + '</th><td class="' + cls(q.pct) + '">' + fmt(q.pct) + '</td><td>' + (q.win == null ? "—" : NUM1.format(q.win) + "%") + '</td><td>' + q.n + '</td><td>' + (q.best ? fmt(q.best.p) : "—") + '</td></tr>'; }).join("") + '</tbody></table></div>';
     h += rankCard(s) + '</div>';
-    h += '<div class="st-foot"><button type="button" class="sumbtn xlsbtn" data-csv="1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6.2h11M2.5 9.8h11M6.2 2.5v11"/></svg>Exportar para Excel</button></div>';
+    { const [top, ...pg] = h.split(MK);
+      h = top + '<div class="stnav" role="group" aria-label="O que queres ver">' + ["Resumo", "Evolução", "Padrões", "Comparar"].map((l, i) => '<button type="button" data-sts="' + i + '" aria-pressed="' + (stS === i) + '">' + l + '</button>').join("") + '</div><div class="stpg">' + (pg[stS] || pg[0]) + '</div>'; }
+    h += '<div class="st-foot"><button type="button" class="sumbtn" data-sum="' + s.role + '">Resumo de ' + MONTHS[view.m] + '</button><button type="button" class="sumbtn xlsbtn" data-csv="1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6.2h11M2.5 9.8h11M6.2 2.5v11"/></svg>Exportar para Excel</button></div>';
     h += '</section></div>';
     return h;
   }
@@ -1829,7 +1885,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     const N = window.Noticias;
     let h = '<div class="chc wide nwst"><div class="cht">Dias de notícias em ' + view.y + ' <small>NFP, CPI e FOMC: como correram esses dias</small></div>';
     if (!N || !N.dayEvents || !N.ready()) return h + '<div class="ch-empty">A carregar as notícias…</div></div>';
-    const CATS = [["NFP", "Empregos (Non-Farm Payrolls)", /^(?!.*\bADP\b).*non-farm/i], ["CPI", "Inflação", /\bCPI\b/], ["FOMC", "Decisão de juros da Fed", /federal funds rate|fomc statement|fomc press/i]];
+    const CATS = [["NFP", "Empregos", /^(?!.*\bADP\b).*non-farm/i], ["CPI", "Inflação", /\bCPI\b/], ["FOMC", "Juros da Fed", /federal funds rate|fomc statement|fomc press/i]];
     // one simple table: a row per month, a column for NFP, CPI and FOMC (the day + how that day went here)
     {
       const tdy0 = iso(new Date()), cols = CATS.map(c => ({ c, n: 0, op: 0, tot: 0 }));
@@ -1841,14 +1897,14 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
           return '<td>' + hits.map(d => {
             const id = iso(d), e = entry(s.key, id), tr = traded(s.key, id), p = tr ? pctOf(e) : 0;
             col.n++; if (tr) { col.op++; col.tot += p; }
-            const res = id > tdy0 ? '<i>por vir</i>' : e.off ? '<i>sem operar</i>' : tr ? '<em class="' + cls(p) + '">' + fmt(p) + '</em>' : '<i>—</i>';
+            const res = id > tdy0 ? '<i>por vir</i>' : e.off ? '<i>sem operar</i>' : tr ? '<em class="' + cls(p) + '">' + fmt(p) + '</em>' : '';
             return '<div class="nt-c' + (id === tdy0 ? " hoje" : "") + '" data-nwday="' + id + '" role="button" tabindex="0" aria-label="Ver as notícias de ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + '"><b>' + DOW[d.getDay()] + ' ' + d.getDate() + '</b>' + res + '</div>';
           }).join("") + '</td>';
         });
         rowsH += '<tr><th>' + cap(MON3[m]) + '</th>' + cells.join("") + '</tr>';
       }
       h += '<div class="nt-wrap"><table class="nt"><thead><tr><th></th>' + CATS.map(c => '<th>' + c[0] + '<small>' + c[1] + '</small></th>').join("") + '</tr></thead><tbody>' + rowsH + '</tbody>' +
-        '<tfoot><tr><th>Média</th>' + cols.map(x => '<td>' + (x.op ? '<em class="' + cls(x.tot) + '">' + fmt1(x.tot / x.op) + '</em><small>' + x.op + ' de ' + x.n + ' operados</small>' : '<small>' + x.n + ' dias, nenhum operado</small>') + '</td>').join("") + '</tr></tfoot></table></div>';
+        '<tfoot><tr><th>Média</th>' + cols.map(x => '<td>' + (x.op ? '<em class="' + cls(x.tot) + '">' + fmt1(x.tot / x.op) + '</em><small>em ' + x.op + (x.op === 1 ? ' dia' : ' dias') + '</small>' : '<small>—</small>') + '</td>').join("") + '</tr></tfoot></table></div>';
       if (!known) h += '<p class="ch-note">Não há arquivo de notícias para ' + view.y + ' (começa em janeiro de 2024).</p>';
       return h + '</div>';
     }
@@ -1946,11 +2002,12 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
   const AC_VIEWS = ["fusion", "prop", "tudo"];
   try { const v = localStorage.getItem(LS_AC); if (AC_VIEWS.includes(v)) acView = v; } catch (_) {}
   let cstore = accBag(() => new Map());
-  const CEMPTY = { inicio: null, fim: null, risco: null, dep: 0, lev: 0, nota: "" };
+  const CEMPTY = { inicio: null, fim: null, risco: null, dep: 0, lev: 0, com: 0, nota: "" };
   const centry = (a, id) => cstore[a].get(id) || CEMPTY;
-  const cIsEmpty = e => e.inicio == null && e.fim == null && e.risco == null && !e.dep && !e.lev && !e.nota;
+  const cIsEmpty = e => e.inicio == null && e.fim == null && e.risco == null && !e.dep && !e.lev && !e.com && !e.nota;
   const numOrNull = v => (v === null || v === undefined || v === "" || !isFinite(+v)) ? null : +v;
-  const cnorm = v => ({ inicio: numOrNull(v.inicio), fim: numOrNull(v.fim), risco: numOrNull(v.risco), dep: Math.max(0, +v.dep || 0), lev: Math.max(0, +v.lev || 0), nota: typeof v.nota === "string" ? v.nota.slice(0, 4000) : "" });
+  const COMRE = /\s*\[comissao:([\d.]+)\]\s*$/, notaDb = e => (e.nota || "") + (e.com ? "\n[comissao:" + e.com + "]" : "");
+  const cnorm = v => ({ com: Math.max(0, +v.com || +((COMRE.exec(v.nota || "") || [])[1]) || 0), inicio: numOrNull(v.inicio), fim: numOrNull(v.fim), risco: numOrNull(v.risco), dep: Math.max(0, +v.dep || 0), lev: Math.max(0, +v.lev || 0), nota: typeof v.nota === "string" ? v.nota.replace(COMRE, "").slice(0, 4000) : "" });
   function parseNum(s) {
     s = String(s || "").trim().replace(/[€\s  ]/g, ""); if (!s) return null;
     if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
@@ -1971,7 +2028,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     const k = a + "/" + id; ctimers.delete(k);
     const e = cstore[a].get(id), chk = r => { if (r.error) throw r.error; };
     try {
-      if (mode === "db") await (e ? sb.from("contas").upsert({ conta: a, dia: id, inicio: e.inicio, fim: e.fim, risco: e.risco, deposito: e.dep || 0, levantamento: e.lev || 0, nota: e.nota || "" }).then(chk) : sb.from("contas").delete().eq("conta", a).eq("dia", id).then(chk));
+      if (mode === "db") await (e ? sb.from("contas").upsert({ conta: a, dia: id, inicio: e.inicio, fim: e.fim, risco: e.risco, deposito: e.dep || 0, levantamento: e.lev || 0, nota: notaDb(e) }).then(chk) : sb.from("contas").delete().eq("conta", a).eq("dia", id).then(chk));
       else saveLocal();
       if (!ctimers.has(k)) cdirty.delete(k);
       if (pend.c.delete(k)) savePend();
@@ -1990,7 +2047,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
       // a withdrawal leaves the account after the day closes: the day's "fim" is before it, the next day starts with fim − withdrawal
       const profit = e.fim != null && start != null ? e.fim - start - (e.dep || 0) : null;
       const after = e.fim != null ? e.fim - (e.lev || 0) : null;
-      rows.set(id, { start, auto: e.inicio == null && start != null, fim: e.fim, after, profit, pct: profit != null && start ? profit / start * 100 : null, risk: e.risco, rpct: e.risco != null && start ? e.risco / start * 100 : null, dep: e.dep || 0, lev: e.lev || 0, nota: e.nota || "" });
+      rows.set(id, { start, auto: e.inicio == null && start != null, fim: e.fim, after, profit, pct: profit != null && start ? profit / start * 100 : null, risk: e.risco, rpct: e.risco != null && start ? e.risco / start * 100 : null, dep: e.dep || 0, lev: e.lev || 0, com: e.com || 0, nota: e.nota || "" });
       if (first == null && start != null) first = start;
       dep += e.dep || 0; lev += e.lev || 0; if (e.lev) nlev++;
       if (e.fim != null) { peak = peak == null ? e.fim : Math.max(peak, e.fim); maxDD = Math.max(maxDD, peak ? (peak - e.fim) / peak * 100 : 0); last = after; if (e.lev) peak -= e.lev; }
@@ -2001,40 +2058,46 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
   function lastBefore(a, id, C) { let v = null; for (const k of C.ids) { if (k >= id) break; const r = C.rows.get(k); if (r.fim != null) v = r.after; else if (r.lev && v != null) v -= r.lev; } return v; }
   const eurS = v => v == null ? "—" : eur(v);
   const pctS = v => v == null ? "" : fmt1(v);
+  // Conta: the days come one week at a time; charts and totals open at the end of the page
+  let acMore = false, acMon = null;
+  const lastWeekday = () => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() - 1); return d; };
+  // the week on screen: the one chosen with the arrows, else this week, else the last week of the month with something written
+  function acWeek(a, days) {
+    const mons = [...new Set(days.map(d => iso(fullWeek(d)[0])))];
+    if (acMon && mons.includes(acMon)) return acMon;
+    const cur = lastWeekday();
+    if (cur.getFullYear() === view.y && cur.getMonth() === view.m) return iso(fullWeek(cur)[0]);
+    const w = days.filter(d => cstore[a].has(iso(d))).pop();
+    return w ? iso(fullWeek(w)[0]) : mons[0];
+  }
   function acHtml(a) {
     const C = acCompute(a), days = weekdays(view.y, view.m), ids = days.map(iso), dk = acDk(a);
     // month numbers
-    let mp = 0, mStart = null, best = null, worst = null, green = 0, red = 0, rs = 0, rn = 0, mDep = 0, mLev = 0;
+    let mp = 0, mStart = null, best = null, worst = null, green = 0, red = 0, rs = 0, rn = 0, mDep = 0, mLev = 0, mCom = 0;
     const pts = [];
     for (const d of days) {
       const id = iso(d), r = C.rows.get(id); if (!r) continue;
       if (mStart == null && r.start != null) mStart = r.start;
       if (r.profit != null) { mp += r.profit; if (r.profit > 0) green++; else if (r.profit < 0) red++; if (!best || r.profit > best.v) best = { v: r.profit, d }; if (!worst || r.profit < worst.v) worst = { v: r.profit, d }; }
       if (r.rpct != null) { rs += r.rpct; rn++; }
-      mDep += r.dep; mLev += r.lev;
+      mDep += r.dep; mLev += r.lev; mCom += r.com;
       if (r.fim != null) pts.push({ l: dShort(d), v: r.fim });
     }
     const growth = C.first != null && C.last != null ? C.last - C.first - C.dep + C.lev : null;
     const curDD = C.peak && C.last != null ? (C.peak - C.last) / C.peak * 100 : 0;
+    
     let h = '<section class="acc-card glass g-' + (isProp(a) ? "prop" : "conta") + '">';
-    h += '<div class="st-head"><div><div class="kind">Conta</div><h2>' + cap(MONTHS[view.m]) + ' <em>' + view.y + '</em></h2></div>' +
-      '<div class="bank ' + (isProp(a) ? "b-prop" : "b-fusion") + '" aria-label="Saldo atual: ' + (C.last != null ? EUR.format(C.last) : "sem registo") + '"><span class="bk-n">' + esc(acName(a)) + '</span><span class="bk-logo">Diário</span><i class="bk-chip" aria-hidden="true"></i><svg class="bk-nfc" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4.5a5 5 0 0 1 0 7M8 3a7.5 7.5 0 0 1 0 10M11 1.5a10 10 0 0 1 0 13"/></svg><span class="bk-num" aria-hidden="true">' + (isProp(a) ? "4716" : "5412") + ' •••• •••• ' + String(view.y) + '</span><small>Saldo atual</small><b>' + (C.last != null ? EUR.format(C.last) : "—") + '</b><span class="bk-dots" aria-hidden="true">' + (isProp(a) ? "PROP" : "FUSION") + ' · ' + pad(view.m + 1) + '/' + String(view.y).slice(2) + '</span><span class="bk-back" aria-hidden="true"><i class="bk-mag"></i><span class="bk-sig"><b>Carla Campos</b><em>' + (isProp(a) ? "716" : "412") + '</em></span><small>Diário de Trading · ' + esc(acName(a)) + '<br>Toca outra vez para virar</small></span></div></div>';
     // the balance in a vault display, with a pile of coins that grows with the month
-    { const mpc = mStart ? mp / mStart * 100 : 0, nC = mp > 0 ? Math.min(12, 1 + Math.round(mpc / 2)) : 0;
-      h += '<div class="visor"><div class="vz-l"><small>Cofre · saldo atual</small><b>' + (C.last != null ? EUR.format(C.last) : "— — —") + '</b><span>' + (mStart != null ? "este mês " + eur(mp) : "escreve o início e o fim do dia") + '</span></div><div class="vz-coins" aria-hidden="true">' + Array.from({ length: nC }, (_, i) => '<i style="--i:' + i + '"></i>').join("") + '</div></div>'; }
     // three headline chips: this month, since the start, money already taken out
     const paid = payTotals(a);
     // what the account made in the whole year on screen, in euros (days with start and end written)
     let yP = 0, yN = 0; for (const id of C.ids) if (id.startsWith(view.y + "-")) { const r = C.rows.get(id); if (r && r.profit != null) { yP += r.profit; yN++; } }
-    h += '<div class="achips">' +
-      '<div class="achip"><span>Este mês</span><b class="' + cls(mp) + '">' + (mStart != null ? eur(mp) : "—") + '</b><small>' + (mStart ? fmt1(mp / mStart * 100) : "escreve o início e o fim do dia") + '</small></div>' +
+    let rs1 = '<div class="achips">' +
       '<div class="achip"><span>Em ' + view.y + '</span><b class="' + cls(yP) + '">' + (yN ? eur(yP) : "—") + '</b><small>' + (yN ? "ganho no ano, sem depósitos nem levantamentos" : "ainda sem dias neste ano") + '</small></div>' +
       '<div class="achip"><span>Desde o início</span><b class="' + cls(growth || 0) + '">' + eurS(growth) + '</b><small>' + (C.first && growth != null ? fmt1(growth / C.first * 100) + " desde " + EUR0.format(C.first) : "") + '</small></div>' +
       '<div class="achip lev"><span>Já levantaste</span><b>' + EUR.format(C.lev) + '</b><small>' + (C.nlev ? C.nlev + (C.nlev === 1 ? " levantamento" : " levantamentos") + " desta conta" : "põe-nos no lápis de cada dia") + '</small></div>' +
       '</div>';
-    let tl = '<div class="cht ondark">Resumo da conta</div><div class="tiles">';
-    tl += tile("Lucro do mês", eurS(mp || (mStart != null ? 0 : null)), mStart ? fmt1(mp / mStart * 100) + " do saldo do início do mês" : "escreve o início e o fim de cada dia", cls(mp));
-    tl += tile("Crescimento total", eurS(growth), C.first ? "desde " + EUR.format(C.first) + (growth != null ? " (" + fmt1(growth / C.first * 100) + ")" : "") : "", cls(growth || 0));
+    let tl = '<div class="tiles">';
     tl += tile("Dias verdes / vermelhos", green + " / " + red, "neste mês");
     tl += tile("Risco médio", rn ? NUM1.format(rs / rn) + "%" : "—", "do saldo, por trade");
     tl += tile("Melhor dia", best ? eur(best.v) : "—", best ? dShort(best.d) : "", best ? cls(best.v) : "");
@@ -2042,51 +2105,54 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     tl += tile("Distância do máximo", curDD > .005 ? "−" + NUM1.format(curDD) + "%" : "No máximo", C.peak != null ? "máximo: " + EUR.format(C.peak) : "", curDD > .005 ? "neg" : "pos");
     tl += tile("Maior queda", C.maxDD > .005 ? "−" + NUM1.format(C.maxDD) + "%" : "0%", "do pico ao ponto mais baixo", C.maxDD > .005 ? "neg" : "");
     tl += '</div>';
-    h += '<div class="chc wide"><div class="cht">Saldo no fim de cada dia</div>' + lineChart(pts, { f: (v, ax) => ax ? EUR0.format(v) : EUR.format(v), base: null, aria: "Saldo no fim de cada dia" }) + '</div>';
-    // ledger
-    h += '<div class="ahead" aria-hidden="true"><span>Dia</span><span>Início</span><span>Fim</span><span>Lucro</span><span>Risco</span><span></span></div><div class="aledger">';
-    const groups = [];
-    for (const d of days) { const w = isoWeek(d); const g = groups[groups.length - 1]; if (g && g.w === w) g.days.push(d); else groups.push({ w, days: [d] }); }
-    for (const g of groups) {
-      let wp = 0, wStart = null, wn = 0;
-      for (const d of g.days) {
-        const id = iso(d), e = centry(a, id), r = C.rows.get(id);
-        const ph = r ? (r.auto ? inVal(r.start) : "") : inVal(lastBefore(a, id, C));
-        if (r && r.start != null && wStart == null) wStart = r.start;
-        if (r && r.profit != null) { wp += r.profit; wn++; }
-        const base = (id === todayId ? " today" : id > todayId ? " future" : "") + (r && r.profit != null ? " d-" + cls(r.profit) : "");
-        const fld = (f, v, lab, phv) => '<label class="af"><span>' + lab + '</span><input type="text" inputmode="decimal" autocomplete="off" data-cin="' + a + '|' + id + '|' + f + '" value="' + inVal(v) + '"' + (phv ? ' placeholder="' + phv + '"' : '') + ' aria-label="' + lab + ' de ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + '"></label>';
-        const extra = (r && (r.dep || r.lev || r.nota));
-        h += '<div class="arow' + base + '" data-arow="' + a + '|' + id + '">' +
-          '<div class="date"><span class="dn">' + d.getDate() + '</span><span class="dw">' + DOW[d.getDay()] + '</span></div>' +
-          fld("inicio", e.inicio, "Início", ph) + fld("fim", e.fim, "Fim") +
-          '<div class="apr ' + (r && r.profit != null ? cls(r.profit) : "zero") + '"><b>' + (r && r.profit != null ? eur(r.profit) : "—") + '</b><small>' + (r ? pctS(r.pct) : "") + '</small></div>' +
-          '<div class="ark">' + fld("risco", e.risco, "Risco") + '<small>' + (r && r.rpct != null ? NUM1.format(r.rpct) + "% do saldo" : "") + '</small></div>' +
-          '<button type="button" class="nb' + (extra ? " has" : "") + '" data-acday="' + a + '|' + id + '" aria-label="Depósitos, levantamentos e nota de ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + '"' + (r && r.nota ? ' data-tip="note" data-tv="' + esc(r.nota.slice(0, 600)) + '"' : ' data-tip="empty" data-tv="Depósito, levantamento ou nota"') + '>' + PEN + '</button>' +
-          (r && (r.dep || r.lev) ? '<div class="amov">' + (r.dep ? '<span>+ depósito ' + EUR.format(r.dep) + '</span>' : '') + (r.lev ? '<span>− levantamento ' + EUR.format(r.lev) + '</span>' : '') + '</div>' + (r.dep ? '<i class="mstamp dep" aria-hidden="true">Depósito</i>' : '') + (r.lev ? '<i class="mstamp lev' + (r.dep ? " two" : "") + '" aria-hidden="true">Levantamento</i>' : '') : '') +
-          '</div>';
-      }
-      // full Monday–Friday week, also the days that fall in the other month
-      const wk5 = fullWeek(g.days[0]); wp = 0; wStart = null; wn = 0;
-      for (const x of wk5) { const r = C.rows.get(iso(x)); if (!r) continue; if (r.start != null && wStart == null) wStart = r.start; if (r.profit != null) { wp += r.profit; wn++; } }
-      h += '<div class="wrow"><div class="wl"><b>Semana ' + g.w + '</b>' + weekLabel(wk5) + '</div><div class="wr">' +
-        (wn ? '<span class="wtx">' + (wStart ? fmt1(wp / wStart * 100) : "") + '</span><span class="wp ' + cls(wp) + '">' + eur(wp) + '</span>' : '<span class="wtx">sem registos</span>') + '</div></div>';
+    rs1 += '<div class="chc wide"><div class="cht">Saldo no fim de cada dia</div>' + lineChart(pts, { f: (v, ax) => ax ? EUR0.format(v) : EUR.format(v), base: null, aria: "Saldo no fim de cada dia" }) + '</div>';
+    // today's card: the two things written every day, always at hand
+    let dy = "";
+    const mon = acWeek(a, days), md = mon.split("-").map(Number), wk5 = fullWeek(new Date(md[0], md[1] - 1, md[2]));
+    // the cover: back, name, balance and a fine line with how the week on screen is going
+    { const run = [0]; for (const d of wk5) { const r = C.rows.get(iso(d)); if (r && r.profit != null) run.push(run[run.length - 1] + r.profit); }
+      const k = isProp(a) ? "prop" : "fusion", nm = isProp(a) ? "Prop Firms" : "Fusion Markets", lo = Math.min(...run), hi = Math.max(...run), px = run.map((v, i) => [4 + i * 96 / Math.max(1, run.length - 1), hi === lo ? 20 : 35 - (v - lo) / (hi - lo) * 30]);
+      dy += '<div class="cov cov-' + k + '"><i class="nbk-e" aria-hidden="true"></i><button type="button" class="cov-b" data-acgo="home" aria-label="Voltar aos cadernos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span>' + nm + '</span></button>' +
+        '<div class="cov-r"><div><small>Saldo atual</small><b class="' + (C.last != null ? "eu" : "") + '">' + (C.last != null ? EUR.format(C.last) : "—") + '</b></div>' +
+        (run.length > 1 ? '<svg class="cov-l" viewBox="0 0 104 40" role="img" aria-label="Lucro ao longo da semana"><polyline points="' + px.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ") + '"/><circle cx="' + px[px.length - 1][0].toFixed(1) + '" cy="' + px[px.length - 1][1].toFixed(1) + '" r="3"/></svg>' : '') + '</div>' +
+        '</div>' + (isProp(a) ? propBar() : ""); }
+    const td = lastWeekday(), tid = iso(td);
+    const fld = (id, f, v, lab, phv) => '<label class="af"><span>' + lab + '</span><input type="text" inputmode="decimal" autocomplete="off" data-cin="' + a + '|' + id + '|' + f + '" value="' + inVal(v) + '"' + (phv ? ' placeholder="' + phv + '"' : '') + ' aria-label="' + lab + '"></label>';
+    if (td.getFullYear() === view.y && td.getMonth() === view.m) {
+      const e = centry(a, tid), r = C.rows.get(tid);
+      dy += '<div class="tdc actd"><div class="tdc-h"><b>' + (tid === todayId ? "Hoje, " + DOWL[td.getDay()].toLowerCase() : DOWL[td.getDay()]) + '-feira, ' + td.getDate() + ' de ' + MONTHS[td.getMonth()].toLowerCase() + '</b><button type="button" class="nb" data-acday="' + a + '|' + tid + '" aria-label="Abrir o dia">' + PEN + '</button></div>' +
+        '<div class="actd-r">' + fld(tid, "fim", e.fim, "Saldo final") + fld(tid, "risco", e.risco, "Risco") + '</div>' +
+        (r && r.profit != null ? '<div class="actd-p"><span>Lucro</span><b class="eu ' + cls(r.profit) + '">' + eur(r.profit) + '</b><small>' + pctS(r.pct) + '</small></div>' : '') + '</div>';
     }
-    h += '</div>';
-    h += '<div class="mtotal"><div class="ml"><b>Total de ' + MONTHS[view.m] + '</b><span>' + green + ' dias verdes, ' + red + ' vermelhos' + (mDep ? ', depósitos ' + EUR.format(mDep) : '') + (mLev ? ', levantamentos ' + EUR.format(mLev) : '') + '</span></div><div class="mr"><div class="mp ' + cls(mp) + '">' + eur(mp) + '</div>' + (mStart ? '<div class="meur ' + cls(mp) + '">' + fmt1(mp / mStart * 100) + '</div>' : '') + '</div></div>';
-    h += '<p class="achelp">Escreve o saldo com que começaste e acabaste cada dia. Se deixares o início vazio, uso o fim do dia anterior. O risco é quanto arriscas por trade, em euros.</p>';
+    // one week, one line per day; a tap opens the day with everything else
+    let wp = 0, wStart = null, wn = 0, wc = 0;
+    const wkCur = iso(fullWeek(lastWeekday())[0]) === mon;
+    dy += '<div class="acwk"><div class="acwk-h"><button type="button" data-acw="-1" aria-label="Semana anterior">‹</button><div><b>Semana ' + isoWeek(wk5[0]) + '</b><span>' + weekLabel(wk5) + " " + wk5[4].getFullYear() + '</span>' +
+      '</div><button type="button" data-acw="1" aria-label="Semana seguinte">›</button></div>' + (wkCur ? "" : '<button type="button" class="acnow" data-acw="0">Ir para a semana atual</button>');
+    for (const d of wk5) {
+      const id = iso(d), r = C.rows.get(id), pr = r && r.profit != null;
+      if (r && r.start != null && wStart == null) wStart = r.start;
+      if (pr) { wp += r.profit; wn++; }
+      if (r) wc += r.com;
+      const mv = r ? [r.dep ? "depósito <span class=\"eu\">" + EUR.format(r.dep) + "</span>" : "", r.lev ? "levantamento <span class=\"eu\">" + EUR.format(r.lev) + "</span>" : ""].filter(Boolean).join(", ") : "";
+      dy += '<button type="button" class="acd' + (id === todayId ? " today" : id > todayId ? " future" : "") + '" data-arow="' + a + '|' + id + '" data-acday="' + a + '|' + id + '">' +
+        '<span class="acd-d"><b>' + d.getDate() + '</b> ' + DOW[d.getDay()] + '</span>' +
+        '<span class="acd-s">' + (r && r.fim != null ? '<b class="eu">' + EUR.format(r.fim) + '</b>' : '<i>–</i>') + (mv ? '<small>' + mv + '</small>' : '') + '</span>' +
+        '<span class="acd-p ' + (pr ? cls(r.profit) : "zero") + '">' + (pr ? '<b class="eu">' + eur(r.profit) + '</b><small>' + pctS(r.pct) + '</small>' : "") + '</span></button>';
+    }
+    dy += '<div class="acwk-t"><div><b>Total da semana</b>' + (wc ? '<small>comissões <span class="eu">' + EUR.format(wc) + '</span></small>' : '') + '</div><div class="acd-p ' + (wn ? cls(wp) : "zero") + '">' + (wn ? '<b class="eu">' + eur(wp) + '</b>' + (wStart ? '<small>' + fmt1(wp / wStart * 100) + '</small>' : '') : "—") + '</div></div></div>';
+    dy += '<div class="mtotal"><div class="ml"><b>Total de ' + MONTHS[view.m] + '</b><span>' + green + (green === 1 ? ' dia verde, ' : ' dias verdes, ') + red + (red === 1 ? ' vermelho' : ' vermelhos') + (mCom ? ', comissões <span class="eu">' + EUR.format(mCom) + '</span>' : '') + '</span></div><div class="mr"><div class="mp eu ' + cls(mp) + '">' + eur(mp) + '</div>' + (mStart ? '<div class="meur ' + cls(mp) + '">' + fmt1(mp / mStart * 100) + '</div>' : '') + '</div></div>';
     // profit of each month of the year
     const pm = [];
     for (let m = 0; m < 12; m++) { let v = 0, n = 0; for (const d of weekdays(view.y, m)) { const r = C.rows.get(iso(d)); if (r && r.profit != null) { v += r.profit; n++; } } pm.push({ l: MON3[m], v, n, tip: cap(MONTHS[m]) + " " + view.y + ": " + eur(v) + (n ? " (" + n + (n === 1 ? " dia" : " dias") + ")" : "") }); }
     if (pm.some(x => x.n)) tl += '<div class="chc wide acm"><div class="cht">Lucro de cada mês em ' + view.y + '</div>' + barChart(pm, { aria: "Lucro por mês", f: v => EUR0.format(v), h: 160 }) + '</div>';
-    h += tl + '</section>';
+    h += dy + '<button type="button" class="acmore" data-acmore aria-expanded="' + acMore + '">' + (acMore ? "Esconder gráficos e totais" : "Ver gráficos e totais") + '</button>' + (acMore ? '<div class="acx">' + rs1 + tl + '</div>' : '') + '</section>';
     return h;
   }
 
   // ---------- pagamentos: payouts taken out of each account ----------
   const LS_PAY = "diario-trading-pagamentos-v1";
-  let pays = accBag(() => []), acMode = "conta";
-  try { if (localStorage.getItem("diario-trading-conta-modo") === "pag") acMode = "pag"; } catch (_) {}
+  let pays = accBag(() => []), acMode = "home";   // home = the two cards; conta; pag
   const METODOS = ["Banco", "Rise", "Wise", "PayPal", "Cripto", "Revolut"]; void METODOS;
   const PESSOAS = ["Carla", "Miguel"];
   function savePayLocal() { try { localStorage.setItem(LS_PAY, JSON.stringify(pays)); } catch (_) {} }
@@ -2134,29 +2200,25 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     const jar = '<svg class="jar" viewBox="0 0 60 76" aria-hidden="true"><defs><clipPath id="jarc' + a.replace(/\W/g, "") + '"><path d="M12 22c-4 4-6 9-6 16v24c0 6 4 10 10 10h28c6 0 10-4 10-10V38c0-7-2-12-6-16z"/></clipPath></defs>' +
       '<g clip-path="url(#jarc' + a.replace(/\W/g, "") + ')">' + Array.from({ length: nJ }, (_, i) => { const row = Math.floor(i / 4), col = i % 4; return '<ellipse class="jc" style="--i:' + i + '" cx="' + (15 + col * 10 + (row % 2) * 5).toFixed(0) + '" cy="' + (68 - row * 5.2).toFixed(1) + '" rx="5.6" ry="2.6"/>'; }).join("") + '</g>' +
       '<path d="M12 22c-4 4-6 9-6 16v24c0 6 4 10 10 10h28c6 0 10-4 10-10V38c0-7-2-12-6-16z" class="jg"/><rect x="11" y="12" width="38" height="10" rx="3" class="jl"/><path d="M14 30c-2 4-3 9-3 14" class="js"/></svg>';
-    h += '<div class="st-head"><div><div class="kind">Pagamentos</div><h2>' + acName(a) + '</h2></div><div class="ac-now jar-w">' + jar + '<span><small>Total recebido</small><b>' + EUR.format(T.rec) + '</b></span></div></div>';
-    const byP = PESSOAS.map(n => [n, list.filter(p => p.pessoa === n && p.estado !== "pedido").reduce((s0, p) => s0 + p.valor, 0)]);
-    h += '<div class="achips">' +
-      '<div class="achip"><span>Pagamentos</span><b>' + T.n + '</b><small>recebidos</small></div>' +
-      byP.map(([n, v]) => '<div class="achip who"><span>Para ' + n + '</span><b>' + EUR.format(v) + '</b><small>' + list.filter(p => p.pessoa === n).length + ' pagamentos</small></div>').join("") +
-      '<div class="achip"><span>Último</span><b>' + (last ? EUR.format(last.valor) : "—") + '</b><small>' + (last ? dayName(last.dia) + " " + last.dia.slice(0, 4) + " · " + (last.pessoa || "Carla") : "ainda nenhum") + '</small></div>' +
-      '</div>';
+    const nOf = n => list.filter(p => (p.pessoa || "Carla") === n && p.estado !== "pedido").length, vOf = n => list.filter(p => (p.pessoa || "Carla") === n && p.estado !== "pedido").reduce((s0, p) => s0 + p.valor, 0);
+    h += '<div class="payh"><div class="payh-t"><small>Total recebido</small><b>' + EUR.format(T.rec) + '</b><span>' + (T.n ? T.n + (T.n === 1 ? ' pagamento' : ' pagamentos') + ', o último a ' + dayName(last.dia) + " " + last.dia.slice(0, 4) : 'ainda sem pagamentos') + '</span></div>' +
+      (T.rec > 0 ? '<div class="payh-b" aria-hidden="true">' + PESSOAS.map((n, i) => vOf(n) > 0 ? '<i class="pb' + i + '" style="flex:' + vOf(n) + '"></i>' : '').join("") + '</div>' : '') +
+      '<div class="payh-p">' + PESSOAS.map((n, i) => '<div><span><i class="pb' + i + '"></i>' + n + '</span><b>' + EUR.format(vOf(n)) + '</b><small>' + nOf(n) + (nOf(n) === 1 ? ' pagamento' : ' pagamentos') + '</small></div>').join("") + '</div></div>';
     void avg;
     // form to add a payout: date, amount, who it went to, note
-    h += '<form class="payform" data-payform="' + a + '"><div class="pf-t">Registar um pagamento</div><div class="pf-g">' +
+    h += '<details class="pf-d"><summary>Registar um pagamento</summary><form class="payform" data-payform="' + a + '"><div class="pf-g">' +
       '<label><span>Data</span><input type="date" name="dia" value="' + iso(new Date()) + '" required></label>' +
       '<label><span>Valor</span><div class="pf-eur"><input type="text" name="valor" inputmode="decimal" placeholder="0,00" required autocomplete="off"><i>€</i></div></label>' +
       '<div class="pf-who" role="radiogroup" aria-label="Para quem foi"><span>Para quem</span><div>' + PESSOAS.map((n, i) => '<label><input type="radio" name="pessoa" value="' + n + '"' + (i ? '' : ' checked') + '><b>' + n + '</b></label>').join("") + '</div></div>' +      '<label class="pf-nota"><span>Nota</span><input type="text" name="nota" placeholder="Opcional" autocomplete="off"></label>' +
-      '<button type="submit" class="btn primary pf-add">Adicionar</button></div></form>';
+      '<button type="submit" class="btn primary pf-add">Adicionar</button></div></form></details>';
     // list
     if (!list.length) h += '<div class="ch-empty pay-empty">Ainda não registaste pagamentos nesta conta.</div>';
     else {
       let year = null;
       // filter: all the payouts, only the ones for Carla, or only the ones for Miguel
       const who = p => p.pessoa || "Carla", fl = list.filter(p => payWho === "todos" || who(p) === payWho);
-      h += '<div class="pay-tools"><button type="button" class="btn pay-csv" data-paycsv="' + a + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 12.5h10"/></svg>Exportar para Excel</button></div>';
-      h += '<div class="pay-filter" role="group" aria-label="Ver pagamentos de"><span>Ver:</span>' + [["todos", "Todos"]].concat(PESSOAS.map(n => [n, n])).map(([k, l]) => '<button type="button" data-payw="' + k + '" aria-pressed="' + (payWho === k) + '">' + l + '</button>').join("") +
-        '<span class="pay-ftot">' + fl.length + (fl.length === 1 ? ' pagamento' : ' pagamentos') + ' · <b>' + EUR.format(fl.reduce((s0, p) => s0 + p.valor, 0)) + '</b></span></div>';
+      h += '<div class="pay-filter" role="group" aria-label="Ver pagamentos de">' + [["todos", "Todos"]].concat(PESSOAS.map(n => [n, n])).map(([k, l]) => '<button type="button" data-payw="' + k + '" aria-pressed="' + (payWho === k) + '">' + l + '</button>').join("") +
+        (payWho === "todos" ? '</div>' : '<span class="pay-ftot">' + fl.length + (fl.length === 1 ? ' pagamento' : ' pagamentos') + ' · <b>' + EUR.format(fl.reduce((s0, p) => s0 + p.valor, 0)) + '</b></span></div>');
       h += '<div class="paylist">';
       if (!fl.length) h += '<div class="ch-empty pay-empty">Ainda não há pagamentos para ' + esc(payWho) + ' nesta conta.</div>';
       for (const p of fl) {
@@ -2173,8 +2235,9 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
       h += '</div>';
       // payouts per month (the year on screen)
       const pm = []; for (let m = 0; m < 12; m++) { const v = list.filter(p => p.estado !== "pedido" && +p.dia.slice(0, 4) === view.y && +p.dia.slice(5, 7) === m + 1).reduce((s0, p) => s0 + p.valor, 0); pm.push({ l: MON3[m], v, n: v ? 1 : 0, tip: cap(MONTHS[m]) + " " + view.y + ": " + EUR.format(v) }); }
-      if (pm.some(x => x.v)) h += '<div class="chc wide acm"><div class="cht">Recebido em cada mês de ' + view.y + '</div>' + barChart(pm, { aria: "Pagamentos por mês", f: v => EUR0.format(v), h: 150 }) + '</div>';
+      if (list.length) h += '<div class="chc wide acm"><div class="cht payy"><span>Recebido em cada mês</span><span class="payy-n"><button type="button" data-payy="-1" aria-label="Ano anterior">‹</button>' + view.y + '<button type="button" data-payy="1" aria-label="Ano seguinte">›</button></span></div>' + barChart(pm, { aria: "Pagamentos por mês", f: v => EUR0.format(v), h: 150 }) + '</div>';
     }
+    if (list.length) h += '<div class="pay-tools"><button type="button" class="btn pay-csv" data-paycsv="' + a + '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 12.5h10"/></svg>Exportar para Excel</button></div>';
     h += '<p class="achelp">Os pagamentos ficam só aqui, não mexem no saldo da conta. Se quiseres que o saldo conte com o levantamento, põe-no também no dia, no lápis da conta.</p>';
     return h + '</section>';
   }
@@ -2192,7 +2255,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
       act.map(chip).join("") +
       '<button type="button" class="pchip padd" data-padd>+ Nova prop</button>' +
       (arch.length ? '<button type="button" class="pchip parch" data-parch aria-expanded="' + !!openA + '">Arquivadas (' + arch.length + ') ' + (openA ? "▴" : "▾") + '</button>' + (openA ? arch.map(chip).join("") : "") : "") + '</div>' +
-      '<div class="pinfo"><span>' + (sel.arquivada ? '<i class="parq">Arquivada</i> ' : '') + (info ? esc(info) : "Toca no lápis para pores o tamanho da conta e quanto pagaste") + '</span><button type="button" class="nb" data-pedit aria-label="Editar esta prop" data-tip="plain" data-tv="Editar esta prop">' + PEN + '</button></div>' +
+      '<div class="pinfo"><span>' + (sel.arquivada ? '<i class="parq">Arquivada</i> ' : '') + (info ? esc(info) : "Tamanho da conta e quanto pagaste") + '</span><button type="button" class="nb" data-pedit aria-label="Editar esta prop" data-tip="plain" data-tv="Editar esta prop">' + PEN + '</button></div>' +
       (props.length > 1 ? '<div class="ptot">Todas as props: <b>' + EUR.format(rec) + '</b> recebidos' + (cost ? ' · <b>' + EUR.format(cost) + '</b> pagos pelas contas' : '') + '</div>' : '') + '</div>';
   }
   // ---------- "Tudo": Fusion and every prop together ----------
@@ -2200,6 +2263,31 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     const C = acCompute(a); let mp = 0, mStart = null, n = 0;
     for (const d of weekdays(view.y, view.m)) { const r = C.rows.get(iso(d)); if (!r) continue; if (mStart == null && r.start != null) mStart = r.start; if (r.profit != null) { mp += r.profit; n++; } }
     return { mp, mStart, n, last: C.last, lev: C.lev, pay: payTotals(a) };
+  }
+  // entrance of the Conta tab: two notebooks (Fusion, Prop) and a bank card (the payments), same size.
+  // the amounts are always covered when it opens; the eye of each one shows its own
+  const eyeOn = new Set();
+  function acHomeHtml() {
+    const HID = '<span class="ccd-x">••••••</span>', rec = ACC_ALL().reduce((s, a) => s + payTotals(a).rec, 0);
+    const eye = (k, name) => { const on = eyeOn.has(k); return '<button type="button" class="ccd-o" data-olho="' + k + '" aria-pressed="' + on + '" aria-label="' + (on ? "Tapar" : "Mostrar") + ' o valor: ' + name + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>' + (on ? '' : '<path d="M4 4l16 16"/>') + '</svg></button>'; };
+    const book = (k, name, accs) => {
+      const M = accs.map(a => acMonth(a)), has = M.filter(x => x.last != null), mp = M.reduce((s, x) => s + x.mp, 0), mOk = M.some(x => x.mStart != null), on = eyeOn.has(k);
+      return '<div class="ccd-w nbk-' + k + '"><button type="button" class="nbk" data-acgo="conta" data-acv="' + k + '" aria-label="Abrir ' + name + '"><i class="nbk-e" aria-hidden="true"></i><span class="nbk-t">' + name + '</span>' +
+        '<span class="nbk-b"><small>Saldo atual</small><b>' + (!on ? HID : has.length ? EUR.format(has.reduce((s, x) => s + x.last, 0)) : "—") + '</b><small>' + (!on ? "&nbsp;" : mOk ? eur(mp) + " em " + MONTHS[view.m] : "sem registos") + '</small></span></button>' + eye(k, name) + '</div>';
+    };
+    // piles of coins resting by the card
+    const coin = (x, y) => '<path d="M' + (x - 15) + ' ' + y + 'a15 5 0 0 0 30 0v4.4a15 5 0 0 1-30 0z" fill="url(#cnS)"/><ellipse cx="' + x + '" cy="' + y + '" rx="15" ry="5" fill="url(#cnT)" stroke="#fbeab8" stroke-width=".6"/><ellipse cx="' + x + '" cy="' + y + '" rx="10.5" ry="3.2" fill="none" stroke="#96701f" stroke-width=".6" opacity=".6"/>';
+    const pile = (x, y, n) => Array.from({ length: n }, (_, i) => coin(x + [0, 1.4, -1, .6, -.6, 1, 0][i], y - i * 5.4)).join("");
+    const coins = '<svg class="ccd-m" viewBox="0 0 86 72" aria-hidden="true"><defs><linearGradient id="cnT"><stop stop-color="#f8e2a0"/><stop offset=".5" stop-color="#e2b859"/><stop offset="1" stop-color="#c4943a"/></linearGradient><linearGradient id="cnS"><stop stop-color="#a97b29"/><stop offset=".35" stop-color="#d9ae50"/><stop offset="1" stop-color="#7a5617"/></linearGradient></defs>' +
+      pile(59, 56, 7) + pile(33, 60, 3) + pile(68, 63, 2) + '</svg><svg class="ccd-m l" viewBox="0 0 54 40" aria-hidden="true">' + pile(19, 28, 3) + pile(35, 32, 1) + '</svg>';
+    const waves = Array.from({ length: 13 }, (_, i) => '<path d="M-10 ' + (62 + i * 11) + 'C70 ' + (8 + i * 13) + ' 150 ' + (150 + i * 5) + ' 330 ' + (-6 + i * 14) + '"/>').join("");
+    return '<div class="achome">' +
+      book("fusion", "Fusion Markets", ["fusion"]) + book("prop", "Prop Firms", props.filter(x => !x.arquivada).map(x => x.id)) +
+      '<div class="ccd-w"><button type="button" class="ccd" data-acgo="pag" aria-label="Abrir os Pagamentos"><svg class="ccd-l" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">' + waves + '</svg><i class="ccd-s" aria-hidden="true"></i><span class="ccd-h"><span class="ccd-t">Pagamentos</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4.5a5 5 0 0 1 0 7M8 3a7.5 7.5 0 0 1 0 10M11 1.5a10 10 0 0 1 0 13"/></svg></span>' +
+        '<svg class="ccd-c" viewBox="0 0 36 27" aria-hidden="true"><rect x=".5" y=".5" width="35" height="26" rx="5.5"/><path d="M.5 9.5H11a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H.5M35.5 9.5H25a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h10.5M14 12.5V.5M22 12.5V.5M14 14.5v12M22 14.5v12"/></svg>' +
+        '<span class="ccd-n" aria-hidden="true"><span>5412 •••• •••• ' + view.y + '</span><span><em>válido até</em> 12/30</span></span>' +
+        '<span class="ccd-b"><small>Total recebido</small><b>' + (eyeOn.has("pag") ? EUR.format(rec) : HID) + '</b></span></button>' +
+        eye("pag", "Pagamentos") + coins + '</div></div>';
   }
   function tudoHtml() {
     const live = ["fusion", ...props.filter(x => !x.arquivada).map(x => x.id)], arch = props.filter(x => x.arquivada);
@@ -2211,7 +2299,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     let pRec = 0, pCost = 0; for (const x of props) { pRec += M[x.id].pay.rec; pCost += x.custo || 0; }
     let h = '<section class="acc-card tudo glass g-conta"><div class="st-head"><div><div class="kind">Tudo junto</div><h2>' + cap(MONTHS[view.m]) + ' <em>' + view.y + '</em></h2></div><div class="ac-now"><small>Saldo de todas</small><b>' + (hasBal ? EUR.format(bal) : "—") + '</b></div></div>';
     h += '<div class="achips">' +
-      '<div class="achip"><span>Lucro do mês</span><b class="' + cls(mp) + '">' + eur(mp) + '</b><small>' + (ms ? fmt1(mp / ms * 100) + " · Fusion + props ativas" : "Fusion + props ativas") + '</small></div>' +
+      '<div class="achip"><span>Lucro de ' + MONTHS[view.m] + '</span><b class="' + cls(mp) + '">' + eur(mp) + '</b><small>' + (ms ? fmt1(mp / ms * 100) + " · Fusion + props ativas" : "Fusion + props ativas") + '</small></div>' +
       '<div class="achip lev"><span>Já levantaste</span><b>' + EUR.format(levAll) + '</b><small>de todas as contas</small></div>' +
       '<div class="achip"><span>Props: recebido − pago</span><b class="' + cls(pRec - pCost) + '">' + eur(pRec - pCost) + '</b><small>' + EUR0.format(pRec) + ' recebidos, ' + EUR0.format(pCost) + ' pagos</small></div></div>';
     const row = (a, x) => { const m = M[a]; return '<button type="button" class="tdr" data-tgo="' + a + '"><span class="tl-n">' + esc(acName(a)) + (x && x.tamanho != null ? '<small>' + EUR0.format(x.tamanho) + '</small>' : '') + '</span>' +
@@ -2960,7 +3048,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
   function goToDay(k, key, id) {
     const [y, m] = id.split("-").map(Number); view.y = y; view.m = m - 1;
     if (k === "d") { const x = byKey(key); grp = x.grp; side = x.side; saveShown(); setTab("diario"); }
-    else { acView = key; try { localStorage.setItem(LS_AC, acView); } catch (_) {} setTab("acct"); }
+    else { acMode = "conta"; acMon = iso(fullWeek(new Date(y, m - 1, +id.split("-")[2]))[0]); acView = key === "fusion" ? "fusion" : "prop"; if (key !== "fusion") propSel = key; try { localStorage.setItem(LS_AC, acView); } catch (_) {} setTab("acct"); }
     setTimeout(() => {
       const row = document.querySelector(k === "d" ? '[data-row="' + key + '|' + id + '"]' : '[data-arow="' + key + '|' + id + '"]');
       if (row) { row.scrollIntoView({ block: "center", behavior: "smooth" }); row.classList.add("flash"); }
@@ -3099,6 +3187,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     { const pb = $("pairsBar"); if (pb) { pb.hidden = !(PAR_F || PAR_P); pb.innerHTML = '<button type="button" data-paredit="f" aria-label="Par da Fusion: ' + esc(PAR_F || "por escrever") + '"><small>Fusion</small><b>' + esc(PAR_F || "—") + '</b></button><i aria-hidden="true"></i><button type="button" data-paredit="p" aria-label="Par da Prop: ' + esc(PAR_P || "por escrever") + '"><small>Prop</small><b>' + esc(PAR_P || "—") + '</b></button>'; } }
     ["cal", "news", "stats", "acct", "diario"].forEach(v => document.body.classList.toggle("view-" + v, tab === v));
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === tab)));
+    document.body.classList.toggle("ac-home", tab === "acct" && acMode === "home"); document.body.classList.toggle("ac-conta", tab === "acct" && acMode === "conta"); document.body.classList.toggle("ac-pag", tab === "acct" && acMode === "pag");
     markSwitch(); updSeg(); $("wkTop").innerHTML = weekLineHtml();
     const sy = window.scrollY;
     if (tab === "news") {
@@ -3120,10 +3209,14 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
       }
     } else if (tab === "acct" && !pinOk) {
       $("view").innerHTML = pinHtml(false);
+    } else if (tab === "acct" && acMode === "home") {
+      $("view").innerHTML = acHomeHtml();
     } else if (tab === "acct") {
-      const pagB = '<button type="button" class="pagbtn' + (acMode === "pag" ? " on" : "") + '" data-pag>' + (acMode === "pag" ? '<span aria-hidden="true">←</span> Voltar à conta' : '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="4" width="12.4" height="8.4" rx="1.6"/><circle cx="8" cy="8.2" r="1.8"/><path d="M4.2 6.2v.01M11.8 10.2v.01" stroke-width="1.8"/></svg>Pagamentos') + '</button>';
-      $("view").innerHTML = '<div class="tabbed"><div class="tabrow">' + ftabs([["fusion", "Fusion"], ["prop", "Prop"], ["tudo", "Tudo"]], acView, "data-ac", "Escolher conta") + pagB + '</div><div class="slides">' + AC_VIEWS.map(a => { if (a === "tudo") return '<div class="slide" data-ac="tudo">' + tudoHtml() + '</div>'; const k = a === "prop" ? propSel : a; return '<div class="slide" data-ac="' + a + '">' + (a === "prop" ? propBar() : "") + (acMode === "pag" ? pagHtml(k) : acHtml(k)) + '</div>'; }).join("") + '</div></div>' + turnBarHtml();
-      slideCtl = slider($("view").querySelector(".slides"), Math.max(0, AC_VIEWS.indexOf(acView)), i => { acView = AC_VIEWS[i] || "fusion"; try { localStorage.setItem(LS_AC, acView); } catch (_) {} markSwitch(); });
+      if (acMode === "conta" && acView === "tudo") acView = "fusion";   // a notebook holds one account only
+      const acVs = acMode === "conta" ? [acView] : AC_VIEWS;
+      const pagB = '<button type="button" class="pagbtn" data-acgo="home"><span aria-hidden="true">‹</span> Voltar</button>';
+      $("view").innerHTML = '<div class="tabbed">' + (acMode === "pag" ? '<div class="tabrow">' + pagB + ftabs([["fusion", "Fusion"], ["prop", "Prop"], ["tudo", "Tudo"]], acView, "data-ac", "Escolher conta") + '</div>' : "") + '<div class="slides">' + acVs.map(a => { if (a === "tudo") return '<div class="slide" data-ac="tudo">' + tudoHtml() + '</div>'; const k = a === "prop" ? propSel : a; return '<div class="slide" data-ac="' + a + '">' + (a === "prop" && acMode === "pag" ? propBar() : "") + (acMode === "pag" ? pagHtml(k) : acHtml(k)) + '</div>'; }).join("") + '</div></div>' + turnBarHtml();
+      slideCtl = slider($("view").querySelector(".slides"), Math.max(0, acVs.indexOf(acView)), i => { acView = acVs[i] || acVs[0]; try { localStorage.setItem(LS_AC, acView); } catch (_) {} markSwitch(); });
     } else {
       const nn = nextNewsHtml();
       $("view").innerHTML = moodBarHtml() + '<div class="nextnews" id="nextnews"' + (nn ? '' : ' hidden') + ' role="status">' + nn + '</div><div class="dots" aria-hidden="true"><i></i><i></i></div><div class="panels">' + GS().map(s => '<section class="panel" data-key="' + s.role + '" aria-label="' + s.full + '">' + panelHtml(s, days) + '</section>').join("") + '</div>' + turnBarHtml();
@@ -3698,14 +3791,25 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     acKey = { a, id }; acFocus = document.activeElement;
     $("acSub").textContent = acName(a);
     $("acTitle").textContent = DOWL[d.getDay()] + ", " + d.getDate() + " de " + MONTHS[d.getMonth()];
+    { const C = acCompute(a), r = C.rows.get(id), st = r && r.auto ? r.start : e.inicio == null ? lastBefore(a, id, C) : null; acKey.auto = st; $("acIni").placeholder = st != null ? inVal(st) : "0"; }
+    $("acIni").value = inVal(e.inicio); $("acFim").value = inVal(e.fim); $("acRisk").value = inVal(e.risco); $("acCom").value = e.com ? inVal(e.com) : "";
     $("acDep").value = e.dep ? inVal(e.dep) : ""; $("acLev").value = e.lev ? inVal(e.lev) : ""; $("acNote").value = e.nota || "";
-    acdlg.hidden = false; setTimeout(() => $("acDep").focus(), 30);
+    acLive(); acdlg.hidden = false; setTimeout(() => $("acFim").focus(), 30);
   }
+  // profit and risk of the day while typing
+  function acLive() {
+    if (!acKey) return;
+    const i0 = parseNum($("acIni").value), st = i0 != null ? i0 : acKey.auto, f = parseNum($("acFim").value), rk = parseNum($("acRisk").value), out = [];
+    if (st != null && f != null) { const p = f - st - Math.max(0, parseNum($("acDep").value) || 0); out.push("Lucro <b class=\"" + cls(p) + "\">" + eur(p) + "</b>" + (st ? " (" + fmt1(p / st * 100) + ")" : "")); }
+    if (rk != null && st) out.push("Risco " + NUM1.format(rk / st * 100) + "% do saldo");
+    $("acLive").innerHTML = out.join("<br>");
+  }
+  $("acForm").addEventListener("input", acLive);
   function closeAc() { acdlg.hidden = true; acKey = null; render(); if (acFocus && document.contains(acFocus)) acFocus.focus({ preventScroll: true }); }
   $("acForm").addEventListener("submit", ev => {
     ev.preventDefault(); if (!acKey) return;
     { const a0 = acKey.a, id0 = acKey.id, p0 = { ...centry(a0, id0) }; pushUndo(acName(a0) + ", " + dayName(id0) + " guardado", () => { setC(a0, id0, p0); render(); }); }
-    setC(acKey.a, acKey.id, { dep: Math.max(0, parseNum($("acDep").value) || 0), lev: Math.max(0, parseNum($("acLev").value) || 0), nota: $("acNote").value.trim().slice(0, 4000) });
+    setC(acKey.a, acKey.id, { inicio: parseNum($("acIni").value), fim: parseNum($("acFim").value), risco: parseNum($("acRisk").value), com: Math.max(0, parseNum($("acCom").value) || 0), dep: Math.max(0, parseNum($("acDep").value) || 0), lev: Math.max(0, parseNum($("acLev").value) || 0), nota: $("acNote").value.trim().slice(0, 4000) });
     closeAc();
   });
   $("acClear").addEventListener("click", () => { if (!acKey) return; const a0 = acKey.a, id0 = acKey.id, p0 = { ...centry(a0, id0) }; setC(a0, id0, { ...CEMPTY }); pushUndo(acName(a0) + ", " + dayName(id0) + " apagado", () => { setC(a0, id0, p0); render(); }); closeAc(); });
@@ -3713,6 +3817,17 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
   acdlg.addEventListener("click", e => { if (e.target === acdlg) closeAc(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !acdlg.hidden) closeAc(); });
 
+  // ---------- conta: Dias / Resumo and the week arrows ----------
+  $("view").addEventListener("click", e => {
+    if (e.target.closest("button[data-acmore]")) { acMore = !acMore; render(); return; }
+    const w = e.target.closest("button[data-acw]"); if (!w) return;
+    const dir = +w.dataset.acw, turn = () => { render(); const k = $("view").querySelector(".acwk"); if (k) k.classList.add(dir < 0 ? "pgb" : "pgf"); };
+    if (!dir) { acMon = null; view.y = lastWeekday().getFullYear(); view.m = lastWeekday().getMonth(); turn(); return; }
+    const cur = w.closest(".acwk").querySelector("[data-arow]").dataset.arow.split("|")[1].split("-").map(Number), n = new Date(cur[0], cur[1] - 1, cur[2] + 7 * +w.dataset.acw);
+    acMon = iso(n);
+    if (!weekdays(view.y, view.m).some(d => iso(fullWeek(d)[0]) === acMon)) { const x = +w.dataset.acw > 0 ? n : fullWeek(n)[4]; view.y = x.getFullYear(); view.m = x.getMonth(); }
+    turn();
+  });
   // ---------- conta: typing balances ----------
   $("view").addEventListener("change", e => {
     const i = e.target.closest("input[data-cin]"); if (!i) return;
@@ -3893,7 +4008,12 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     const sm = e.target.closest("[data-sum]");
     if (sm) { openSummary(byRole(sm.dataset.sum)); return; }
     const pg = e.target.closest("[data-pag], .achip.pay");
-    if (pg) { acMode = acMode === "pag" && pg.matches("[data-pag]") ? "conta" : "pag"; try { localStorage.setItem("diario-trading-conta-modo", acMode); } catch (_) {} render(); window.scrollTo({ top: Math.min(window.scrollY, document.querySelector(".tabbed").getBoundingClientRect().top + window.scrollY - 80) }); return; }
+    if (pg) { acMode = "pag"; render(); window.scrollTo(0, 0); return; }
+    const yb = e.target.closest("button[data-payy]"); if (yb) { view.y += +yb.dataset.payy; render(); return; }
+    const ey = e.target.closest("button[data-olho]");
+    if (ey) { const k = ey.dataset.olho; if (!eyeOn.delete(k)) eyeOn.add(k); $("view").querySelector(".achome").outerHTML = acHomeHtml().replace("class=\"achome\"", "class=\"achome still\""); $("view").querySelector("[data-olho=" + k + "]").focus({ preventScroll: true }); return; }
+    const acg = e.target.closest("[data-acgo]");
+    if (acg) { if (acg.dataset.acgo === "home") eyeOn.clear(); if (acg.dataset.acv) { acView = acg.dataset.acv; try { localStorage.setItem(LS_AC, acView); } catch (_) {} } acMode = acg.dataset.acgo; acMore = false; acMon = null; render(); window.scrollTo(0, 0); return; }
     const ps = e.target.closest("[data-payst]");
     if (ps) { const [a, id] = ps.dataset.payst.split("|"), p = pays[a].find(x => x.id === id); if (p) { setPayState(a, id, p.estado === "pedido" ? "recebido" : "pedido"); render(); } return; }
     const pw = e.target.closest("[data-payw]");
@@ -3909,6 +4029,8 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     if (ad) { const [a, id] = ad.dataset.acday.split("|"); openAcDay(a, id); return; }
     const gd = e.target.closest("button[data-grp]");
     if (gd) { setGrp(gd.dataset.grp); return; }
+    const sb = e.target.closest("button[data-sts]");
+    if (sb) { stS = +sb.dataset.sts; const y0 = window.scrollY; render(); window.scrollTo(0, y0); const g = $("view").querySelector(".stpg"); if (g && g.getBoundingClientRect().top < 0) $("view").querySelector(".stnav").scrollIntoView(); return; }
     const pe = e.target.closest("button[data-per]");
     if (pe) { per = pe.dataset.per; try { localStorage.setItem(LS_PER, per); } catch (_) {} render(); return; }
     const m = e.target.closest("button[data-m]");
@@ -3934,7 +4056,7 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
     tb.addEventListener("scroll", edge, { passive: true }); window.addEventListener("resize", edge);
     setTimeout(() => { const a = tb.querySelector('[aria-pressed="true"]'); if (a && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = a.offsetLeft - tb.clientWidth / 2 + a.offsetWidth / 2; edge(); }, 0);
   })();
-  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) { setTab(b.dataset.view); b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } });
+  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) { eyeOn.clear(); if (b.dataset.view === "acct") { acMode = "home"; acMore = false; } setTab(b.dataset.view); b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } });
   $("view").addEventListener("keydown", e => { const mo = e.target.closest(".cmood"); if (mo && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); openMood(mo, mo.dataset.mood); } }, true);
   // year calendar: show the day's result in the line above the months (hover on a computer, tap on a phone)
   const pkShow = el => {
@@ -4005,8 +4127,8 @@ html.m-claro { --cpos: #bfe6cd; --cneg: #f6c9cd; --czer: #f3e2a6; --coff: #cfd2d
   $("prev").addEventListener("click", () => { view.m--; if (view.m < 0) { view.m = 11; view.y--; } render(); });
   $("next").addEventListener("click", () => { view.m++; if (view.m > 11) { view.m = 0; view.y++; } render(); });
   $("today").addEventListener("click", () => {
-    view.y = now.getFullYear(); view.m = now.getMonth(); render();
-    const t = document.querySelector('.panel[data-key="' + cur().role + '"] .tdc, .slide[data-role="' + cur().role + '"] .cd.today, .slide[data-ac="' + acView + '"] .arow.today'); if (t) t.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+    acMon = null; view.y = now.getFullYear(); view.m = now.getMonth(); render();
+    const t = document.querySelector('.panel[data-key="' + cur().role + '"] .tdc, .slide[data-role="' + cur().role + '"] .cd.today, .slide[data-ac="' + acView + '"] .actd'); if (t) t.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
   });
   let rz, lastW = window.innerWidth;
   window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) < 2) return; lastW = window.innerWidth; if (tab !== "news") render(); }, 150); });
