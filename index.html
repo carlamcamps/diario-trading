@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="intro-nota1.webp"><link rel="preload" as="image" href="intro-nota2.webp"><link rel="preload" as="image" href="intro-nota3.webp">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="noticias.js?v=5"></script>
+<script src="noticias.js?v=6"></script>
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); }
 body { margin: 0; }
@@ -379,7 +379,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 @media (max-width: 860px) {
   body.view-stats .psel, body.view-cal .psel { order: 0 !important; margin-right: auto; } body.view-stats #prev, body.view-cal #prev { order: 1; margin: 0 !important; } body.view-stats .mlbtn, body.view-cal .mlbtn { order: 2; min-width: 0; } body.view-stats #next, body.view-cal #next { order: 3; margin-right: -10px; }
   body.view-cal .cal-hr { padding-right: 104px; justify-content: flex-start; } body.view-cal .cal-hr .big { margin-left: 0; font-size: 50px; } body.view-cal .cal-hr .biglb { display: none; } .ytabs:has([aria-selected="true"]) { display: none !important; } @media (max-width: 350px) { body:not(.view-diario) .psel, body.view-stats .mlbtn, body.view-cal .mlbtn { font-size: 13.5px !important; } body.view-stats .circ, body.view-cal .circ { width: 26px !important; } .sh > b { font-size: 56px; } .sh-3 b { font-size: 20px; } .sh-3 > div { padding-left: 9px; } .sh-3 > div:not(:last-child) { padding-right: 9px; } } body.view-cal .cal-hr:has(.calback) { padding-right: 0; }
-  body.ac-home .achome { min-height: calc(100dvh - 100px - env(safe-area-inset-top)); }
+  body.ac-home .achome { min-height: calc(100dvh - 100px - env(safe-area-inset-top)); padding: 14px 0 10px; }
   .view-news .nw-hero .k, .view-news .nw-hero h2, .view-news .nw-hero p:not(.nw-curnote), .view-news .nw-curnote:empty { display: none; } .view-news .nw-hero .nw-cur { flex-wrap: nowrap; overflow-x: auto; margin: 8px -18px 0; padding: 2px 18px; scrollbar-width: none; } .nw-cur::-webkit-scrollbar { display: none; } .view-news .nw-cur button { flex: none; }
 }
 .nf-after { margin: 26px 0 0; font: 400 21px/1.3 var(--serif) !important; color: var(--ti); } .ag-g { display: grid; grid-template-columns: 52px 1fr; padding: 14px 0; border-bottom: 1px solid var(--ln); } .ag-d b { display: block; font: 400 27px/1.1 var(--serif); } .ag-d span { font-size: 13px; color: var(--mu); } .ag-l button { display: grid; grid-template-columns: 52px 1fr; width: 100%; min-height: 48px; text-align: left; align-items: baseline; padding: 4px 0; } .ag-l time { font-size: 14px; color: var(--mu); font-variant-numeric: tabular-nums; } .ag-l b { display: block; font: 600 15px/1.35 var(--sans); } .ag-l small { display: block; font-size: 13px; line-height: 1.35; color: var(--mu); }
@@ -389,6 +389,15 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 .cmr > button { grid-template-columns: 1fr auto; row-gap: 6px; } .cmr .wdb, .cmr small { grid-column: 1 / -1; } .cmr small { font-size: 12.5px; color: var(--mu); } .cmr .me span { color: var(--ti); font-weight: 600; } .view-stats .rank b { font: 400 18px/1.2 var(--serif); }
 .view-acct .chc { background: none; padding: 0; margin: 28px 0; } .view-acct .cht { font: 400 21px/1.3 var(--serif); color: var(--ti); }
 .payh { background: none; padding: 4px 0 6px; } .payh-t b { font-size: 58px; line-height: 1.1; letter-spacing: -.015em; } .paylist { background: none; padding: 0; } .payrow:last-child { border-bottom: 1px solid var(--ln); }
+
+/* ---- Conta: title ---- */
+@media (max-width: 374px) { .achome .ccd-m:not(.l) { margin-right: 9px; } } .act { width: var(--cw); } .act h2 { font: 400 34px/1.15 var(--serif); color: var(--ti); white-space: nowrap; } .act p { font-size: 14px; color: var(--mu); margin-top: 3px; }
+@media (min-width: 861px) { .act { flex: 0 0 100%; text-align: center; } }
+/* ---- Notícias: calendar in lines ---- */
+.ffb { display: flex; align-items: center; justify-content: space-between; margin: 26px 0 10px; } .ffb > div:last-child { flex: none; margin-right: -12px; } .ffb b { font: 400 21px/1.2 var(--serif); color: var(--ti); display: block; } .ffb small { font-size: 13px; color: var(--mu); } .ffb button { width: 44px; height: 44px; font-size: 22px; color: var(--ac2); } .ffb > div:last-child { display: flex; } .ffb .ffn { width: auto; font: 500 13.5px/1 var(--sans); padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; }
+.ff { --fg: 38px 31px 16px minmax(0, 1fr) 43px 43px 43px; font-variant-numeric: tabular-nums; margin: 0 -8px; } .ff-h, .ff-r { display: grid; grid-template-columns: var(--fg); column-gap: 5px; align-items: center; width: 100%; padding: 0 8px; } .ff-h { font-size: 11px; color: var(--mu); padding-bottom: 7px; } .ff-h span:nth-child(n+5), .ff-r > :nth-child(n+5) { text-align: right; } .ff-day { background: var(--sf2); padding: 7px 8px; font: 600 13px/1.3 var(--sans); display: flex; justify-content: space-between; } .ff-day.now { color: var(--ti); } .ff-day span { font-weight: 400; color: var(--mu); }
+.ff-r { min-height: 46px; padding-top: 6px; padding-bottom: 6px; font-size: 12.5px; line-height: 1.3; text-align: left; border-bottom: 1px solid var(--ln); } .ff-r.past { color: color-mix(in srgb, var(--tx) 78%, transparent); } .ff-r.next { background: color-mix(in srgb, var(--ac2) 14%, transparent); box-shadow: inset 3px 0 0 var(--ac2); } .ff-r time, .ff-r .c { color: var(--mu); } .ff-r .c { font-weight: 600; } .ff-r .t { font-weight: 600; font-size: 13px; overflow-wrap: break-word; } .ff-r .a { font-weight: 700; } .ff-r .a.up { color: var(--gr); } .ff-r .a.dn { color: var(--rd); } .ff-r svg { width: 16px; height: 13px; fill: #e2443b; } .ff-r.hol svg { fill: #8f9a93; } .ff-r.hol .t { grid-column: 4 / -1; text-align: left; } .ff-r.m svg, .ff-k .m svg { fill: #f0932b; } .ff-r.l svg, .ff-k .l svg { fill: #f2d024; } .ff-k { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--mu); } .ff-k span { display: inline-flex; align-items: center; gap: 6px; } .ff-k svg { width: 15px; height: 12px; fill: #e2443b; } .ff-k .h svg { fill: #8f9a93; } .ff-all { min-height: 44px; margin-top: 4px; font-size: 14px; color: var(--ac2); text-decoration: underline; text-underline-offset: 4px; } .ff-0 { padding: 11px 8px; font-size: 13px; color: var(--mu); }
+@media (max-width: 350px) { .ff { --fg: 34px 28px 14px minmax(0, 1fr) 37px 37px 37px; } .ff-r { font-size: 11.5px; column-gap: 4px; } .ff-r .t { font-size: 10.5px; } .ff-h { font-size: 10px; column-gap: 4px; } } @media (min-width: 700px) { .ff { --fg: 70px 60px 30px 1fr 90px 90px 90px; } .ff-r, .ff-r .t { font-size: 14.5px; } .ff-h { font-size: 13px; } }
 
 /* ================= opening screen: notes that part and leave the gold DT ================= */
 .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: grid; place-items: center; background: radial-gradient(75% 48% at 50% 44%, #123525, #071a11 58%, #030b07); cursor: pointer; }
@@ -2312,7 +2321,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     const coins = '<svg class="ccd-m" viewBox="0 0 86 72" aria-hidden="true"><defs><linearGradient id="cnT"><stop stop-color="#f8e2a0"/><stop offset=".5" stop-color="#e2b859"/><stop offset="1" stop-color="#c4943a"/></linearGradient><linearGradient id="cnS"><stop stop-color="#a97b29"/><stop offset=".35" stop-color="#d9ae50"/><stop offset="1" stop-color="#7a5617"/></linearGradient></defs>' +
       pile(59, 56, 7) + pile(33, 60, 3) + pile(68, 63, 2) + '</svg><svg class="ccd-m l" viewBox="0 0 54 40" aria-hidden="true">' + pile(19, 28, 3) + pile(35, 32, 1) + '</svg>';
     const waves = Array.from({ length: 13 }, (_, i) => '<path d="M-10 ' + (62 + i * 11) + 'C70 ' + (8 + i * 13) + ' 150 ' + (150 + i * 5) + ' 330 ' + (-6 + i * 14) + '"/>').join("");
-    return '<div class="achome">' +
+    return '<div class="achome"><div class="act"><h2>As minhas contas</h2><p>' + cap(DOWL[now.getDay()]) + ", " + now.getDate() + " de " + MONTHS[now.getMonth()] + '</p></div>' +
       book("fusion", "Fusion Markets", ["fusion"]) + book("prop", "Prop Firms", props.filter(x => !x.arquivada).map(x => x.id)) +
       '<div class="ccd-w"><button type="button" class="ccd" data-acgo="pag" aria-label="Abrir os Pagamentos"><svg class="ccd-l" viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true">' + waves + '</svg><i class="ccd-s" aria-hidden="true"></i><span class="ccd-h"><span class="ccd-t">Pagamentos</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4.5a5 5 0 0 1 0 7M8 3a7.5 7.5 0 0 1 0 10M11 1.5a10 10 0 0 1 0 13"/></svg></span>' +
         '<svg class="ccd-c" viewBox="0 0 36 27" aria-hidden="true"><rect x=".5" y=".5" width="35" height="26" rx="5.5"/><path d="M.5 9.5H11a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H.5M35.5 9.5H25a3 3 0 0 0-3 3v2a3 3 0 0 0 3 3h10.5M14 12.5V.5M22 12.5V.5M14 14.5v12M22 14.5v12"/></svg>' +
@@ -2351,8 +2360,8 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
   });
   // ---------- a 4-number code to open the Conta tab ----------
   const AC_PIN = "1234", SS_PIN = "diario-conta-aberta";
-  let pinOk = false, pinIn = "";
-  try { pinOk = sessionStorage.getItem(SS_PIN) === "1"; } catch (_) {}
+  let pinOk = true, pinIn = "";   // no code and no vault: the login is what protects the site
+
   // the vault: a round door with bolts around it and a wheel in the middle (the wheel turns a little at every number)
   const vaultSvg = (cls, spin) => '<svg class="' + cls + '" viewBox="0 0 80 80"><defs><linearGradient id="vg' + cls + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E0A4"/><stop offset=".5" stop-color="#CDA75E"/><stop offset="1" stop-color="#8A6420"/></linearGradient></defs>' +
     [0, 45, 90, 135, 180, 225, 270, 315].map(a => '<g transform="rotate(' + a + ' 40 40)"><rect class="v-bolt" x="37.6" y="0.5" width="4.8" height="8" rx="1.6" fill="url(#vg' + cls + ')"/></g>').join("") +
@@ -3677,7 +3686,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
       r50Cal = k;
     }
     // Conta: notes slide out of a leather wallet when you come into the tab
-    if (tab === "acct" && pinOk && prevTab && prevTab !== "acct" && !r50rm()) walletShow();
+
   }
   function walletShow() { return;
     const w = document.createElement("div"); w.className = "wallet"; w.setAttribute("aria-hidden", "true");

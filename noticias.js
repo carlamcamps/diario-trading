@@ -307,6 +307,11 @@
         err = null;
       } catch (e) { err = e; loadP = null; }
       loading = false; draw();
+      // the current week also has the medium and low impact news: only for the lines, never for the warnings
+      try {
+        const r = await fetch("noticias.json?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) { const l = await r.json(); minor = (Array.isArray(l) ? l : []).filter(e => e.impact === "Medium" || e.impact === "Low").map(e => ({ ...e, d: new Date(e.date) })).filter(e => !isNaN(e.d)); minor.forEach(e => { e.day = dayKey(e.d); }); draw(); }
+      } catch (_) {}
     })();
     return loadP;
   }
@@ -378,6 +383,38 @@
   const css = ``;
   function injectCss() { if (document.getElementById("nw-css")) return; const s = document.createElement("style"); s.id = "nw-css"; s.textContent = css; document.head.appendChild(s); }
 
+  // ---------- the week in lines: time, currency, impact, event, actual, forecast, previous ----------
+  let ffMon = null, minor = [], ffAll = false;
+  const keyAdd = (k, n) => { const d = new Date(k + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const wdOf = k => new Date(k + "T12:00:00Z").getUTCDay();
+  // on a weekend the week that is about to start is the useful one
+  const ffNow = () => { const k = dayKey(new Date()), w = wdOf(k); return keyAdd(k, w === 0 ? 1 : w === 6 ? 2 : 1 - w); };
+  const FOLD = '<svg viewBox="0 0 16 13" aria-hidden="true"><path d="M1.2 0h4.6l1.6 1.8h7.4c.7 0 1.2.5 1.2 1.2v8.8c0 .7-.5 1.2-1.2 1.2H1.2C.5 13 0 12.5 0 11.800V1.2C0 .5.5 0 1.200 0z"/></svg>';
+  function ffHtml(evs, now, todayK, nx) {
+    const cur = ffNow(), mon = ffMon || cur, by = {}; for (const e of evs) (by[e.day] = by[e.day] || []).push(e);
+    const d1 = new Date(mon + "T12:00:00Z"), d5 = new Date(keyAdd(mon, 4) + "T12:00:00Z"), M = d => MONTHS[d.getUTCMonth()], same = d1.getUTCMonth() === d5.getUTCMonth();
+    const wkEnd = keyAdd(mon, 6), mine = minor.filter(e => e.day >= mon && e.day <= wkEnd && (isAll() || curSet.includes(e.country)));
+    if (ffAll) for (const e of mine) (by[e.day] = by[e.day] || []).push(e);
+    const name = mon === cur ? ([0, 6].includes(wdOf(todayK)) ? "Próxima semana" : "Esta semana") : mon === keyAdd(cur, 7) ? "Semana seguinte" : mon === keyAdd(cur, -7) ? "Semana anterior" : "Semana";
+    const lgd = '<div class="ff-k"><span>' + FOLD + 'forte</span>' + (ffAll && mine.length ? '<span class="m">' + FOLD + 'média</span><span class="l">' + FOLD + 'fraca</span>' : '') + '<span class="h">' + FOLD + 'feriado</span></div>' + (mine.length ? '<button type="button" class="ff-all" data-ffall="1" aria-pressed="' + ffAll + '">' + (ffAll ? 'Ver só as fortes' : 'Ver também as médias e fracas (' + mine.length + ')') + '</button>' : '');
+    let h = '<section><div class="ffb"><div><b>' + name + '</b><small>' + d1.getUTCDate() + (same ? "" : " de " + M(d1)) + " a " + d5.getUTCDate() + " de " + M(d5) + " " + d5.getUTCFullYear() + '</small></div><div>' + (mon === cur ? '' : '<button type="button" class="ffn" data-ffw="0">Hoje</button>') + '<button type="button" data-ffw="-7" aria-label="Semana anterior">‹</button><button type="button" data-ffw="7" aria-label="Semana seguinte">›</button></div></div>' +
+      '<div class="ff"><div class="ff-h"><span>Hora</span><span>Moeda</span><span></span><span>Notícia</span><span>Atual</span><span>Prev.</span><span>Ant.</span></div>';
+    for (let i = 0; i < 7; i++) {
+      const k = keyAdd(mon, i), l = (by[k] || []).slice().sort((a, b) => a.d - b.d); if (i > 4 && !l.length) continue;
+      h += '<div class="ff-day' + (k === todayK ? " now" : "") + '">' + cap(["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"][wdOf(k)]) + ", " + (+k.slice(8)) + " de " + MONTHS[+k.slice(5, 7) - 1] + (k === todayK ? "<span>hoje</span>" : "") + '</div>';
+      if (!l.length) { h += '<div class="ff-0">' + (ffAll ? 'Sem notícias' : 'Sem notícias fortes') + '</div>'; continue; }
+      let pt = "";
+      for (const e of l) {
+        const hol = e.impact === "Holiday", tm = hol ? "Dia" : timeOf(e), v = hol ? null : verdict(e), fx = v && v.dir !== "eq" ? explain(e).fx : null, good = fx ? (v.dir === "up") !== !!fx.inv : null;
+        const lo = e.impact === "Medium" || e.impact === "Low", tag = lo ? 'div' : 'button';
+        h += '<' + tag + (lo ? '' : ' type="button"') + ' class="ff-r' + (lo ? (e.impact === "Medium" ? " m" : " l") : '') + (hol ? " hol" : "") + (nx && e.i === nx.i ? " next" : "") + (e.d.getTime() < now && !hol ? " past" : "") + '"' + (lo ? '' : ' data-ev="' + e.i + '"') + '><time>' + (tm === pt ? "" : esc(tm)) + '</time><span class="c">' + esc(e.country) + '</span>' + FOLD + '<span class="t">' + esc(e.title) + '</span>' +
+          (hol ? '' : '<span class="a' + (good == null ? "" : good ? " up" : " dn") + '">' + esc(e.actual || (e.forecast && e.d.getTime() < now ? "—" : "")) + '</span><span>' + esc(e.forecast || "") + '</span><span>' + esc(e.previous || "") + '</span>') + '</' + tag + '>';
+        pt = tm;
+      }
+    }
+    return h + '</div>' + lgd + '</section>';
+  }
+
   // ---------- render ----------
   function draw(anim) {
     if (!root || !document.contains(root)) return;
@@ -393,10 +430,8 @@
       // the next one, big and highlighted; then the ones after it
       const soon = e0.d - now > 0 && e0.d - now < 30 * 60000;
       h += '<button type="button" class="nw-first' + (soon ? " soon" : "") + '" data-ev="' + e0.i + '"' + kc(e0.k) + '><i class="nw-wax" aria-hidden="true"><b>Alto<br>impacto</b></i><span class="nf-tag">A próxima</span><span class="nf-row"><span class="bubble">' + icon(e0.k) + '</span><span class="nf-t"><b>' + esc(e0.title) + '</b><small>' + esc(explain(e0).name || "") + '</small></span></span><span class="nf-when">' + (e0.d - now > 0 ? '<span class="nf-time">' + hourglass(e0.d) + flipHtml(e0.d) + wallClock(e0) + '</span>' : '<b>' + esc(until(e0.d)) + '</b>') + '<small>' + CLOCK + esc(cap(fmtShort.format(e0.d))) + ', ' + esc(timeOf(e0)) + '</small></span></button>';
-      if (next.length > 1) { const gd = new Map(); for (const e of next.slice(1)) { if (!gd.has(e.day)) gd.set(e.day, []); gd.get(e.day).push(e); }
-        h += '<div class="nf-after">A seguir</div><div class="ag">' + [...gd].map(([k, l]) => '<div class="ag-g"><div class="ag-d"><b>' + (+k.slice(8)) + '</b><span>' + ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][new Date(k + "T12:00Z").getUTCDay()] + '</span></div><div class="ag-l">' + l.map(e => '<button type="button" data-ev="' + e.i + '"' + kc(e.k) + '><time>' + esc(timeOf(e)) + '</time><span><b>' + esc(e.title) + '</b><small>' + esc(explain(e).name || "") + '</small></span></button>').join("") + '</div></div>').join("") + '</div>'; }
     } else h += '<p style="margin-top:12px">Não há notícias fortes marcadas para os próximos dias.</p>';
-    h += '</section>';
+    h += '</section>' + ffHtml(evs, now, todayK, next[0]);
     const heroH = h.slice('<div class="nw">'.length); h = '<div class="nw">';
     // search every strong news since 2024 (shown under the calendar)
     let srchH = '<section class="nw-srch"><div class="nw-sh"><b>Procurar notícias</b><small>todos os dias desde 2024</small></div><input id="nwQ" type="search" enterkeyhint="search" placeholder="Ex.: NFP, CPI, FOMC, Powell…" value="' + esc(q) + '" autocomplete="off" aria-label="Procurar notícias">' +
@@ -552,7 +587,9 @@
       el.addEventListener("click", e => {
         const gq = e.target.closest("[data-q]"); if (gq) { q = gq.dataset.q; const i = el.querySelector("#nwQ"); if (i) i.value = q; drawSearch(); return; }
         const go = e.target.closest("[data-godiario]"); if (go) { if (window.DiarioHook) window.DiarioHook.goDay(go.dataset.godiario); return; }
-        const mv = e.target.closest("[data-mv]");
+        if (e.target.closest("[data-ffall]")) { ffAll = !ffAll; const y0 = window.scrollY; draw(); window.scrollTo(0, y0); return; }
+    const fw = e.target.closest("[data-ffw]"); if (fw) { const n = +fw.dataset.ffw, y0 = window.scrollY; ffMon = n ? keyAdd(ffMon || ffNow(), n) : null; draw(); window.scrollTo(0, y0); return; }
+    const mv = e.target.closest("[data-mv]");
         if (mv) { vm += +mv.dataset.mv; if (vm < 0) { vm = 11; vy--; } if (vm > 11) { vm = 0; vy++; } draw(true); return; }
         const c = e.target.closest("[data-cur]");
         if (c) {
