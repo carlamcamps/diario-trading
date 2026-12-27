@@ -478,6 +478,11 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
 .m-claro .und i::after { background: radial-gradient(22px 1px at 50% 50%, #ffd45e 55%, transparent), radial-gradient(26px 3.5px at 50% 50%, rgba(214, 158, 30, .75), transparent); }
 @keyframes undl { 0% { transform: translate3d(-70%, 0, 0); } 50%, 100% { transform: translate3d(70%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) { .und i::after { display: none; } }
+/* ---- Diario: number pad for TP and SL (Configuracoes) ---- */
+.kpad { position: fixed; z-index: 29; left: 0; right: 0; bottom: 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: var(--nv); border-top: 1px solid var(--ln); border-radius: 20px 20px 0 0; box-shadow: 0 -12px 34px rgba(0, 0, 0, .4); touch-action: manipulation; -webkit-user-select: none; user-select: none; animation: kpin .2s ease-out; } .kpad[hidden] { display: none; } @keyframes kpin { from { opacity: 0; transform: translateY(18px); } }
+.kp-h { display: flex; justify-content: space-between; align-items: baseline; min-height: 26px; } .kp-h span { font-size: 13px; color: var(--mu); } .kp-h span b { margin-right: 8px; font: 600 15px/1.3 var(--sans); color: var(--tx); } .kp-h strong { font: 400 22px/1.2 var(--serif); } .kp-f { display: flex; gap: 8px; margin: 10px 0; } .kp-f button { flex: 1; min-height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; border-radius: 12px; background: var(--sf); font-size: 13.5px; color: var(--mu); } .kp-f b { font: 600 20px/1 var(--sans); color: var(--tx); } .kp-f [aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--ac2); color: var(--ac2); }
+.kp-k { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .kp-k button { height: 54px; border-radius: 13px; background: var(--sf2); font: 500 23px/1 var(--sans); display: grid; place-items: center; } .kp-k button:active, .kp-k .hit { animation: kphit .22s; } @keyframes kphit { from { background: var(--ac2); color: var(--on); } } .kp-k .kp-s { background: var(--sf); } .kp-k svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .kp-k .kp-ok { background: var(--acg); color: var(--on); font-size: 17px; font-weight: 600; animation: none; }
+.kpad.fl { right: auto; bottom: auto; width: 268px; padding: 14px; border: 1px solid var(--ln); border-radius: 18px; box-shadow: 0 18px 46px rgba(0, 0, 0, .45); } .kpad.fl .kp-k button { height: 48px; } body.kp-on:not(:has(.kpad.fl)) .page { padding-bottom: calc(var(--kph, 380px) + 20px); } body.kp-on:not(:has(.kpad.fl)) .undo { bottom: calc(var(--kph, 380px) + 10px); } body.kp-on .stp input:focus { outline: 2px solid var(--ac2); outline-offset: 1px; } @media (max-height: 559px) { .kpad.fl .kp-k button { height: 42px; } .kp-f { margin: 7px 0; } }
 /* ================= PC layout: only from 1000px wide, so no phone (not even on its side) ever gets it ================= */
 @media (min-width: 1000px) {
   :root { --side: 92px; --gx: clamp(28px, 2.8vw, 60px); }
@@ -1678,11 +1683,12 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   });
   // ---------- diário ----------
   const $ = id => document.getElementById(id);
+  const LS_PAD = "diario-preencher"; let padOn = false; try { padOn = localStorage.getItem(LS_PAD) === "caixa"; } catch (_) {}
   function stepper(s, id, field, val, emp) {
     const L = field.toUpperCase();
     // a small box to type the number (no + / − buttons)
     return '<label class="stp ' + field + '"><span class="lb">' + L + '</span>' +
-      '<input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" class="' + (val ? "" : "z") + '" value="' + (emp ? "" : val) + '"' + (emp ? ' placeholder="—"' : '') + ' data-in="' + s + '|' + id + '|' + field + '" aria-label="' + L + ' do dia ' + id.slice(8) + '"' + (ro ? " readonly" : "") + '></label>';
+      '<input type="text" inputmode="' + (padOn ? "none" : "numeric") + '" pattern="[0-9]*" maxlength="2" autocomplete="off" class="' + (val ? "" : "z") + '" value="' + (emp ? "" : val) + '"' + (emp ? ' placeholder="—"' : '') + ' data-in="' + s + '|' + id + '|' + field + '" aria-label="' + L + ' do dia ' + id.slice(8) + '"' + (ro ? " readonly" : "") + '></label>';
   }
   function spark(s, days, w) {
     const ids = days.map(iso);
@@ -3868,7 +3874,8 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
           '<div class="cfg-bgs cfg-models">' + window.DT_MODELS.map(bgBtn).join("") + '</div>' +
           '<details' + (window.DT_MODELS.some(t => t[0] === curBg) ? '' : ' open') + '><summary>Outras cores</summary><p class="cfg-sub">Escuras</p><div class="cfg-bgs">' + window.DT_THEMES.filter(t => !t[4]).map(bgBtn).join("") + '</div>' +
           '<p class="cfg-sub">Claras</p><div class="cfg-bgs">' + window.DT_THEMES.filter(t => t[4]).map(bgBtn).join("") + '</div></details></div>' +
-          (() => { const P = layoutPrefs(); return '<div class="cfg-sec"><b class="cfg-h">Diário</b><small>O que aparece em cada linha. Fica guardado só neste telemóvel ou computador.</small>' +
+          (() => { const P = layoutPrefs(); return '<div class="cfg-sec"><b class="cfg-h">Diário</b><small>Fica guardado só neste telemóvel ou computador.</small>' +
+        '<p class="cfg-sub">Para escrever os TP e SL</p><div class="cfg-chips">' + [[false, "Teclado normal"], [true, "Caixinha com números"]].map(([k, l]) => '<button type="button" data-cfgpad="' + (k ? "caixa" : "teclado") + '" aria-pressed="' + (padOn === k) + '">' + l + '</button>').join("") + '</div>' +
             '<p class="cfg-sub">Colunas a mostrar</p><div class="cfg-chips">' + [["tp", "TP"], ["sl", "SL"], ["to", "TO"], ["eur", "Euros (€)"]].map(([k, l]) => '<button type="button" data-cfgcol="' + k + '" aria-pressed="' + !P.hid.includes(k) + '">' + (P.hid.includes(k) ? "" : "✓ ") + l + '</button>').join("") + '</div>' +
             '<p class="cfg-sub">No telemóvel, mostrar</p><div class="cfg-chips">' + [["ambas", "As duas tabelas"], ["estr", "Só a Estratégia"], ["conta", "Só a Fusion / Prop"]].map(([k, l]) => '<button type="button" data-cfgone="' + k + '" aria-pressed="' + (P.one === k) + '">' + l + '</button>').join("") + '</div>' +
             '<small class="cfg-mini">O BE liga-se em Técnicas.</small></div>'; })() +
@@ -3903,6 +3910,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
       if (ot.dataset.cfgout === "others") { ot.disabled = false; ot.textContent = error ? "Não deu, tenta outra vez" : "✓ Feito"; }
       return;
     }
+    const cp = e.target.closest("[data-cfgpad]"); if (cp) { const sc = cfgDlg.querySelector(".dlg-card").scrollTop; cfgRead(); padOn = cp.dataset.cfgpad === "caixa"; try { localStorage.setItem(LS_PAD, cp.dataset.cfgpad); } catch (_) {} render(); drawCfg(); cfgDlg.querySelector(".dlg-card").scrollTop = sc; return; }
     const cc = e.target.closest("[data-cfgcol]"), co = e.target.closest("[data-cfgone]");
     if (cc || co) {
       const sc = cfgDlg.querySelector(".dlg-card").scrollTop, P = layoutPrefs(); cfgRead();
@@ -4455,6 +4463,49 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     if (e.key === "Enter") { e.preventDefault(); const all = [...document.querySelectorAll('input[data-in]')]; const n = all[all.indexOf(i) + 1]; if (n && i.closest(".tdc") === n.closest(".tdc")) n.focus(); else i.blur(); }
   });
   $("view").addEventListener("focusout", e => { const i = e.target.closest("input[data-in]"); if (i && i.value === "" && !i.placeholder) i.value = "0"; });
+  // ---------- number pad for TP / SL (chosen in Configurações): it types into the same box, so everything else works as with the keyboard ----------
+  const kpd = document.createElement("div"); kpd.className = "kpad"; kpd.hidden = true; kpd.setAttribute("role", "group"); kpd.setAttribute("aria-label", "Números"); document.body.appendChild(kpd);
+  let kp = null, padT = 0;
+  const padBox = () => kp && document.querySelector((kp.tdc ? ".tdc " : ".ledger ") + '[data-in="' + kp.key + '"]');
+  const padRow = i => [...i.closest(".lrow").querySelectorAll("input[data-in]")];
+  const padCommit = i => { if (i && dirtyView) i.dispatchEvent(new Event("change", { bubbles: true })); };
+  function padDraw() {
+    const i = padBox(); if (!i) return padHide();
+    const [s, id] = kp.key.split("|"), e = entry(s, id), [y, m, d] = id.split("-").map(Number), row = padRow(i), last = row.indexOf(i) === row.length - 1, nx = last ? null : row[row.indexOf(i) + 1].dataset.in.split("|")[2].toUpperCase();
+    kpd.innerHTML = '<div class="kp-h"><span><b>' + d + ' de ' + MONTHS[m - 1].toLowerCase() + '</b>' + esc(byKey(s).label) + '</span><strong class="' + (traded(s, id) ? cls(pctOf(e)) : "zero") + '">' + (traded(s, id) ? fmt(pctOf(e)) : "") + '</strong></div>' +
+      '<div class="kp-f">' + row.map(r => { const k = r.dataset.in.split("|")[2]; return '<button type="button" data-kpf="' + k + '" aria-pressed="' + (r === i) + '">' + k.toUpperCase() + '<b>' + (r.value === "" ? "–" : r.value) + '</b></button>'; }).join("") + '</div>' +
+      '<div class="kp-k">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button type="button" data-kp="' + n + '">' + n + '</button>').join("") + '<button type="button" data-kp="del" class="kp-s" aria-label="Apagar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11v12H9l-6-6zM12 9.5l5 5M17 9.5l-5 5"/></svg></button><button type="button" data-kp="0">0</button><button type="button" data-kp="ok" class="kp-ok">' + (nx ? nx + " ›" : "Feito") + '</button></div>';
+  }
+  function padPlace() {
+    const i = padBox(); if (!i || kpd.hidden) return;
+    const fl = innerWidth >= 1000 || innerHeight < 560; kpd.classList.toggle("fl", fl); const b = i.getBoundingClientRect(), h = kpd.offsetHeight, w = kpd.offsetWidth;
+    if (fl) { const row = padRow(i), r = row[row.length - 1].getBoundingClientRect(), l = row[0].getBoundingClientRect(); let x = r.right + 14; if (x + w > innerWidth - 10) x = l.left - w - 14; kpd.style.left = Math.max(10, x) + "px"; kpd.style.top = Math.min(Math.max(10, b.top + b.height / 2 - h / 2), Math.max(10, innerHeight - h - 10)) + "px"; }
+    else { kpd.style.left = kpd.style.top = ""; document.documentElement.style.setProperty("--kph", h + "px"); const over = b.bottom + 14 - (innerHeight - h); if (over > 0) window.scrollBy(0, over); }
+  }
+  function padOpen(i, again) {
+    if (!padOn || ro || i.readOnly) return; const tdc = !!i.closest(".tdc"), same = kp && kp.key === i.dataset.in && kp.tdc === tdc;
+    kp = { key: i.dataset.in, tdc, fresh: same && !again ? kp.fresh : true }; kpd.hidden = false; document.body.classList.add("kp-on"); padDraw(); padPlace();
+  }
+  function padHide() { kp = null; kpd.hidden = true; document.body.classList.remove("kp-on"); }
+  function padClose() { const i = padBox(); padHide(); if (i) { padCommit(i); i.blur(); } }
+  const padGo = n => { const i = padBox(); padCommit(i); n.focus({ preventScroll: true }); padOpen(n, true); };
+  ["pointerdown", "mousedown"].forEach(t => kpd.addEventListener(t, e => { padT = Date.now(); e.preventDefault(); }));   // the box keeps the focus
+  kpd.addEventListener("click", e => {
+    padT = Date.now(); const i = padBox(); if (!i) return padHide();
+    const f = e.target.closest("[data-kpf]"); if (f) { const n = padRow(i).find(r => r.dataset.in.split("|")[2] === f.dataset.kpf); if (n) padGo(n); return; }
+    const b = e.target.closest("[data-kp]"); if (!b) return; const k = b.dataset.kp;
+    if (k === "ok") { const row = padRow(i), n = row[row.indexOf(i) + 1]; if (n) padGo(n); else padClose(); return; }
+    let v = kp.fresh ? "" : i.value; if (k === "del") v = v.slice(0, -1); else if (v.length >= 2) return; else v = v === "0" ? k : v + k;
+    kp.fresh = false; i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); padDraw(); const nb = kpd.querySelector('[data-kp="' + k + '"]'); if (nb) nb.classList.add("hit");
+  });
+  $("view").addEventListener("focusin", e => { const i = e.target.closest("input[data-in]"); if (i) padOpen(i); });
+  $("view").addEventListener("click", e => { const i = e.target.closest("input[data-in]"); if (i) padOpen(i, true); });
+  $("view").addEventListener("input", e => { if (kp && e.isTrusted && e.target.dataset.in === kp.key) { kp.fresh = false; padDraw(); } });   // typed on a real keyboard with the pad open
+  $("view").addEventListener("focusout", e => { const i = e.target.closest("input[data-in]"); if (!i || !kp) return; padCommit(i); setTimeout(() => { const a = document.activeElement; if (kp && !(a && a.dataset && a.dataset.in) && Date.now() - padT > 400) padHide(); }, 60); });
+  { let p0 = null; document.addEventListener("pointerdown", e => { p0 = [e.clientX, e.clientY]; }, true);
+    document.addEventListener("pointerup", e => { if (kp && p0 && Math.hypot(e.clientX - p0[0], e.clientY - p0[1]) < 8 && !e.target.closest(".kpad, .undo, label.stp")) padClose(); }, true); }
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && kp) padClose(); });
+  addEventListener("scroll", () => { if (kp && kpd.classList.contains("fl")) padPlace(); }, { passive: true }); addEventListener("resize", padPlace);
 
   // ---------- events ----------
   $("view").addEventListener("click", e => {
