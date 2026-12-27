@@ -456,12 +456,15 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 @keyframes gleamB { from { transform: translate3d(46vw, 0, 0); } 11%, to { transform: translate3d(-100vw, 0, 0); } }
 @media (prefers-reduced-motion: reduce) { .silk * { animation: none !important; } }
 /* ---- Conta: commission calculator ---- */
-.ccb { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; margin: 12px 0; padding: 10px 14px; border-radius: 14px; background: var(--sf); text-align: left; } .ccb b { display: block; font: 600 15px/1.3 var(--sans); } .ccb small { font-size: 13px; color: var(--mu); } .ccb i { font: 400 22px/1 var(--sans); color: var(--ac2); }
+.ccb { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; margin: 12px 0; padding: 10px 14px; border-radius: 14px; background: var(--sf); text-align: left; } .ccb b { display: block; font: 600 15px/1.3 var(--sans); } .ccb small { font-size: 13px; color: var(--mu); } .ccb i { color: var(--ac2); }
 .ccl { align-self: flex-start; min-height: 44px; font: 500 14.5px/1.2 var(--sans); color: var(--ac2); text-decoration: underline; text-underline-offset: 4px; } .ccl[hidden] { display: none; }
 .cc-say { width: 100%; margin-top: 7px; min-height: 52px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 12px; background: var(--sf); color: var(--tx); font: 400 17px/1.3 var(--sans); } .cc-say:focus { outline: 2px solid var(--ac2); outline-offset: 1px; } .cc-tip { margin: 7px 0 0; font-size: 13px; color: var(--mu); }
-.cc-out:empty { display: none; } .cc-out small { font-size: 13.5px; color: var(--mu); } .cc-out em { font-style: normal; color: var(--ye); } .cc-r { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .cc-r b { font: 400 32px/1.2 var(--serif); color: var(--ti); } .cc-r.tot { border-top: 1px solid var(--ln); padding-top: 8px; } .cc-r.tot b { font-size: 22px; }
-.cc-out ul { list-style: none; margin: 12px 0 0; padding: 0; } .cc-out li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--ln); font-size: 14.5px; } .cc-out li span { flex: 1; color: var(--mu); } .cc-out li button { width: 44px; height: 44px; margin-right: -12px; color: var(--mu); }
-#ccSave:disabled { opacity: .45; }
+.cc-mic { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 10px 16px; border: 1px solid var(--ln); border-radius: 16px; background: var(--sf); text-align: left; } .cc-mic span b { display: block; font: 600 17px/1.3 var(--sans); } .cc-mic span small { font-size: 13.5px; color: var(--mu); }
+.cc-mic i { flex: 0 0 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--acg); color: var(--on); } .cc-mic svg, .ccb i svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cc-mic.on { border-color: var(--ac2); } .cc-mic.on i { animation: ccmic 1.6s ease-out infinite; } @keyframes ccmic { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ac2) 60%, transparent); } to { box-shadow: 0 0 0 16px transparent; } } @media (prefers-reduced-motion: reduce) { .cc-mic.on i { animation: none; } }
+.cc-tip:empty, .cc-out:empty { display: none; } .cc-out small { font-size: 13.5px; color: var(--mu); } .cc-out em { font-style: normal; color: var(--ye); } .cc-r { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .cc-r b { font: 400 32px/1.2 var(--serif); color: var(--ti); }
+.cc-out ul { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .cc-out li { display: flex; align-items: center; gap: 7px; min-height: 44px; padding-left: 13px; border-radius: 12px; background: var(--sf2); font-size: 16px; } .cc-out li span { color: var(--ac2); font-size: 14px; } .cc-out li.w { box-shadow: inset 0 0 0 1px var(--ye); } .cc-out li button { width: 40px; height: 44px; color: var(--mu); } .cc-ok { color: var(--gr); font-size: 14.5px; margin: 8px 0 0; }
+#ccSave:disabled { opacity: .45; } body:has(#ccdlg:not([hidden])) .undo { visibility: hidden; }
 /* ---- Estatisticas: fainter threads, so the text reads better ---- */
 body.view-stats .silk { opacity: .5; }
 /* ---- Diario: underline under the title, with a light passing along it ---- */
@@ -719,7 +722,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
         <div class="calc-in"><input id="acCom" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
       </div>
     </div>
-    <button type="button" class="ccl" id="acComCalc">Calcular a comissão pelo stop</button>
+    <button type="button" class="ccl" id="acComCalc">Calcular a comissão pelos stops</button>
     <p class="aclive" id="acLive" aria-live="polite"></p>
     <div class="ac2">
       <div>
@@ -747,17 +750,14 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
 <div class="dlg" id="ccdlg" hidden>
   <form class="dlg-card cc" id="ccForm" role="dialog" aria-modal="true" aria-labelledby="ccT">
     <div><div class="sub" id="ccSub"></div><h3 id="ccT">Calculadora de comissões</h3></div>
+    <div><label for="ccA">O stop devia ser</label><div class="calc-in"><input id="ccA" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+    <button type="button" class="cc-mic" id="ccMic" aria-pressed="false"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></i><span><b id="ccMicT"></b><small id="ccMicS"></small></span></button>
     <div>
-      <label for="ccSay">Diz ou escreve tudo de uma vez</label>
-      <input id="ccSay" class="cc-say" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="stop 50, foi 53,20">
-      <p class="cc-tip">Para falar, toca aqui e depois no microfone do teclado.</p>
-    </div>
-    <div class="ac2">
-      <div><label for="ccA">O stop devia ser</label><div class="calc-in"><input id="ccA" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
-      <div><label for="ccB">Foi na realidade</label><div class="calc-in"><input id="ccB" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+      <label for="ccSay">Os stops que tiveste</label>
+      <input id="ccSay" class="cc-say" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="54, 56, 58">
+      <p class="cc-tip" id="ccTip" aria-live="polite"></p>
     </div>
     <div class="cc-out" id="ccOut" aria-live="polite"></div>
-    <button type="button" class="ccl" id="ccMore">Juntar outro trade</button>
     <div class="dlg-actions"><button type="button" class="btn" id="ccCancel">Cancelar</button><button type="submit" class="btn primary" id="ccSave">Guardar</button></div>
   </form>
 </div>
@@ -2440,9 +2440,9 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
       const e = centry(a, tid), r = C.rows.get(tid);
       dy += '<div class="tdc actd"><div class="tdc-h"><b>' + (tid === todayId ? "Hoje, " + DOWL[td.getDay()].toLowerCase() : DOWL[td.getDay()]) + '-feira, ' + td.getDate() + ' de ' + MONTHS[td.getMonth()].toLowerCase() + '</b><button type="button" class="nb" data-acday="' + a + '|' + tid + '" aria-label="Abrir o dia">' + PEN + '</button></div>' +
         '<div class="actd-r">' + fld(tid, "fim", e.fim, "Saldo final") + fld(tid, "risco", e.risco, "Risco") + '</div>' +
-        (r && r.profit != null ? '<div class="actd-p"><span>Lucro</span><b class="eu ' + cls(r.profit) + '">' + eur(r.profit) + '</b><small>' + pctS(r.pct) + '</small></div>' : '') + '</div>';
+        (r && r.profit != null ? '<div class="actd-p"><span>' + (r.profit < 0 ? "Prejuízo" : "Lucro") + '</span><b class="eu ' + cls(r.profit) + '">' + eur(r.profit) + '</b><small>' + pctS(r.pct) + '</small></div>' : '') + (r && r.com ? '<div class="actd-p"><span>Comissões</span><b class="eu">' + EUR.format(r.com) + '</b></div>' : '') + '</div>';
     }
-    dy += '<button type="button" class="ccb" data-comcalc="' + a + '|' + tid + '"><span><b>Calculadora de comissões</b><small>Diz o stop e quanto foi, eu faço a conta</small></span><i aria-hidden="true">›</i></button>';
+    dy += '<button type="button" class="ccb" data-comcalc="' + a + '|' + tid + '"><span><b>Calculadora de comissões</b><small>Diz os teus stops, eu faço a conta</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></i></button>';
     // one week, one line per day; a tap opens the day with everything else
     let wp = 0, wStart = null, wn = 0, wc = 0;
     const wkCur = iso(fullWeek(lastWeekday())[0]) === mon;
@@ -2453,7 +2453,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
       if (r && r.start != null && wStart == null) wStart = r.start;
       if (pr) { wp += r.profit; wn++; }
       if (r) wc += r.com;
-      const mv = r ? [r.dep ? "depósito <span class=\"eu\">" + EUR.format(r.dep) + "</span>" : "", r.lev ? "levantamento <span class=\"eu\">" + EUR.format(r.lev) + "</span>" : ""].filter(Boolean).join(", ") : "";
+      const mv = r ? [r.dep ? "depósito <span class=\"eu\">" + EUR.format(r.dep) + "</span>" : "", r.lev ? "levantamento <span class=\"eu\">" + EUR.format(r.lev) + "</span>" : "", r.com ? "comissões <span class=\"eu\">" + EUR.format(r.com) + "</span>" : ""].filter(Boolean).join(", ") : "";
       dy += '<button type="button" class="acd' + (id === todayId ? " today" : id > todayId ? " future" : "") + '" data-arow="' + a + '|' + id + '" data-acday="' + a + '|' + id + '">' +
         '<span class="acd-d"><b>' + d.getDate() + '</b> ' + DOW[d.getDay()] + '</span>' +
         '<span class="acd-s">' + (r && r.fim != null ? '<b class="eu">' + EUR.format(r.fim) + '</b>' : '<i>–</i>') + (mv ? '<small>' + mv + '</small>' : '') + '</span>' +
@@ -4189,56 +4189,101 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !acdlg.hidden) closeAc(); });
 
   // ---------- conta: commission from the planned stop and what it really cost ----------
-  // reads numbers from dictated Portuguese ("stop cinquenta, foi 53 e 20"); tries every reading of "e" and keeps the likeliest pair
+  // the planned stop is written once; the real stops are dictated in a row and only what went over the plan is added up
   const NW = { zero: 0, um: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezasseis: 16, dezesseis: 16, dezassete: 17, dezessete: 17, dezoito: 18, dezanove: 19, dezenove: 19, vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, trezentos: 300, quatrocentos: 400, quinhentos: 500, seiscentos: 600, setecentos: 700, oitocentos: 800, novecentos: 900 };
-  function sayNums(s) {
-    const tk = String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/€|\$|\beuros?\b|\bdolar(es)?\b/g, " # ").replace(/\bcentimos?\b/g, " ").replace(/\b(virgula|ponto)\b/g, " , ").match(/\d[\d.]*(?:,\d+)?|[a-z]+|#|,/g) || [];
-    const dig = x => /^\d/.test(x || ""), isN = x => dig(x) || (x in NW) || x === "mil", dec = x => /,/.test(x) || (/\.\d{1,2}$/.test(x)), dv = x => { x = x.replace(/\.$/, ""); return /,/.test(x) ? parseFloat(x.replace(/\./g, "").replace(",", ".")) : /^\d{1,3}(\.\d{3})+$/.test(x) ? parseFloat(x.replace(/\./g, "")) : parseFloat(x); };
-    const whole = i => { if (dig(tk[i])) return [dv(tk[i]), i + 1, dec(tk[i])];   // digits, or words put together
+  const CC_END = /\b(finaliz\w*|termin\w*|acab(ei|ou)|(ja|e) esta|e tudo|e so isso|fim)\W*$/, ccPlain = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  // every number in a sentence; the planned stop (S) tells "54 e 56" (two stops) from "53 e 20" (53,20) and splits "545658"
+  function sayList(s, S) {
+    const tk = [], skip = [], out = [], ok = n => !S || (n >= S * .6 && n <= S * 2.5);
+    const cut = d => { const go = i => { if (i === d.length) return []; for (let l = 1; l <= 4 && i + l <= d.length; l++) { const w = d.slice(i, i + l); if (w[0] === "0" || !ok(+w)) continue; const r = go(i + l); if (r) return [w, ...r]; } return null; }; return S && d.length > 3 && +d > S * 4 ? go(0) : null; };
+    for (let w of ccPlain(s).replace(/€|\beuros?\b/g, " # ").replace(/\bcentimos?\b/g, " c ").replace(/\b(virgula|ponto)\b/g, " v ").match(/\d[\d.,]*|[a-z]+|#/g) || []) {
+      if (!/^\d/.test(w)) { tk.push(w); continue; }
+      w = w.replace(/[.,]+$/, "");
+      if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(w)) tk.push({ n: parseFloat(w.replace(/\./g, "").replace(",", ".")), d: true });
+      else if (/^\d+[.,]\d{1,2}$/.test(w)) tk.push({ n: parseFloat(w.replace(",", ".")), d: true });
+      else for (const q of w.split(/[.,]/).filter(Boolean)) for (const z of cut(q) || [q]) tk.push({ n: +z, t: z });
+    }
+    const isN = x => !!x && (typeof x === "object" || x in NW || x === "mil");
+    const whole = i => { if (typeof tk[i] === "object") return [tk[i].n, i + 1, !!tk[i].d];   // digits, or words put together
       let v = 0, part = 0, lim = 1001, any = false;
-      for (;;) { const j = any && tk[i] === "e" ? i + 1 : i, w = tk[j]; if (w === "mil" && lim) { v += (part || 1) * 1000; part = 0; lim = 1001; i = j + 1; any = true; continue; } if (!(w in NW)) break; const n = NW[w], mag = n >= 100 ? 100 : n >= 20 ? 20 : 10; if (n >= lim || (any && n === 0)) break; part += n; lim = mag === 100 ? 100 : mag === 20 ? 10 : 0; i = j + 1; any = true; if (!lim && tk[i] !== "mil") break; }
+      for (;;) { const j = any && tk[i] === "e" ? i + 1 : i, w = tk[j]; if (w === "mil" && lim) { v += (part || 1) * 1000; part = 0; lim = 1001; i = j + 1; any = true; continue; } if (typeof w !== "string" || !(w in NW)) break; const n = NW[w], mag = n >= 100 ? 100 : n >= 20 ? 20 : 10; if (n >= lim || (any && n === 0)) break; part += n; lim = mag === 100 ? 100 : mag === 20 ? 10 : 0; i = j + 1; any = true; if (!lim && tk[i] !== "mil") break; }
       return [v + part, i, false]; };
-    const outs = [];
-    (function go(i, acc) {
-      while (i < tk.length && !isN(tk[i])) i++;
-      if (i >= tk.length || acc.length > 4) { outs.push(acc); return; }
-      let [v, k, d] = whole(i); if (k <= i) { go(i + 1, acc); return; }
-      const cents = j => { const z = tk[j] === "zero" || tk[j] === "0", q = z && isN(tk[j + 1]) ? j + 1 : j, [n, e, dd] = whole(q); return dd || n >= 100 ? null : [z && q > j ? n / 100 : (dig(tk[q]) ? tk[q].length === 1 : n < 10) ? n / 10 : n / 100, e]; };
-      if (!d) { let e = k; if (tk[e] === "#") e++;
-        if (tk[e] === "e" && /^mei[ao]$/.test(tk[e + 1] || "")) { go(e + 2, acc.concat(v + .5)); return; }
-        if (tk[k] === "," && isN(tk[k + 1]) && !dec(tk[k + 1])) { const c = cents(k + 1); if (c) go(c[1], acc.concat(v + c[0])); }
-        if (tk[e] === "e" && isN(tk[e + 1])) { const [n, z, dd] = whole(e + 1); if (!dd && n < 100) go(z, acc.concat(v + n / 100)); } }
-      go(k, acc.concat(v));
-    })(0, []);
-    const r = outs.map(o => o.map(x => Math.round(x * 100) / 100)), two = r.filter(o => o.length === 2 && o[0] > 0);
-    two.sort((x, y) => { const q = o => o[1] >= o[0] ? o[1] / o[0] : 1000 + o[0] / Math.max(.01, o[1]); return q(x) - q(y); });
-    return two[0] || r.sort((x, y) => x.length - y.length)[0] || [];
+    for (let i = 0; i < tk.length;) {
+      if (!isN(tk[i])) { i++; continue; }
+      const one = tk[i] === "um"; let [v, k, d] = whole(i); if (k <= i) { i++; continue; }
+      if (!d) {
+        const e = tk[k] === "#" ? k + 1 : k;
+        if (tk[k] === "v" && isN(tk[k + 1])) { const z = tk[k + 1] === "zero" && isN(tk[k + 2]) ? 1 : 0, [n, q, dd] = whole(k + 1 + z), t = tk[k + 1].t; if (!dd && n < 100) { v += z || (t && t.length > 1) || n >= 10 ? n / 100 : n / 10; k = q; } }
+        else if (tk[e] === "e" && /^mei[ao]$/.test(tk[e + 1])) { v += .5; k = e + 2; }
+        else if (tk[e] === "e" && isN(tk[e + 1])) { const [n, q, dd] = whole(e + 1); if (!dd && n < 100 && (tk[q] === "c" || (S && !ok(n) && ok(v)))) { v += n / 100; k = tk[q] === "c" ? q + 1 : q; } }
+      }
+      if (/^(stops?|trades?|operacoes|entradas|perdas)$/.test(tk[k])) { i = k + 1; continue; }   // "tive 3 stops": how many, not how much
+      v = Math.round(v * 100) / 100; if (v > 0) { if (S && v < S * .25) { if (!one) skip.push(v); } else out.push(v); } i = k;
+    }
+    return { out, skip };
   }
-  const ccdlg = $("ccdlg"); let cc = null;
-  const ccNow = () => { const a = parseNum($("ccA").value), b = parseNum($("ccB").value); if (a == null || b == null) return null; return { a: Math.abs(a), b: Math.abs(b), v: Math.round((Math.abs(b) - Math.abs(a)) * 100) / 100 }; };
-  const ccSum = () => { const n = ccNow(); return Math.round((cc.list.reduce((s, x) => s + x.v, 0) + (n && n.v > 0 ? n.v : 0)) * 100) / 100; };
+  // "o stop devia ser 50, tive 54 e 56" also fills in the planned stop
+  function sayAll(s, S) {
+    s = ccPlain(s); const m = /\b(tive|foram|meus|apanhei)\b/.exec(s), head = m ? s.slice(0, m.index) : s, tail = m ? s.slice(m.index) : "";
+    if (/\bstop\b|\bdevi?a\b|\bdeveria\b/.test(head) && (m || !S || /\bdevi?a\b|\bdeveria\b|\bsempre\b|\bera\b/.test(head))) { const h = sayList(head, null).out; if (h.length) { S = h[0]; const b = sayList(head, S), r = sayList(tail, S); return { S, out: b.out.slice(1).concat(r.out), skip: b.skip.concat(r.skip) }; } }
+    return { S, ...sayList(s, S) };
+  }
+  const ccdlg = $("ccdlg"), LS_STOP = "diario-ultimo-stop"; let cc = null, ccRec = null;
+  const ccR = v => Math.round(v * 100) / 100, ccStop = () => { const v = parseNum($("ccA").value); return v ? Math.abs(v) : null; };
+  const ccOver = v => Math.max(0, ccR(v - (ccStop() || v))), ccAll = () => cc.list.concat(cc.now);
+  const ccSum = () => ccR(cc.old + ccAll().reduce((s, v) => s + ccOver(v), 0));
   function ccDraw() {
-    const n = ccNow(), sum = ccSum(); let h = "";
-    if (n) h += n.v > 0 ? '<div class="cc-r"><span>Comissão</span><b>' + EUR.format(n.v) + '</b></div><small>' + EUR.format(n.b) + " − " + EUR.format(n.a) + (n.b > n.a * 2 ? '. <em>É mais do dobro do stop, confirma os números.</em>' : "") + "</small>" : '<small>' + (n.v ? "Foi " + EUR.format(-n.v) + " a menos do que o stop, por isso não há comissão a contar." : "Foi igual ao stop, por isso a comissão é zero.") + "</small>";
-    if (cc.list.length) h += '<ul>' + cc.list.map((x, i) => '<li><span>' + (x.old ? "Já guardado neste dia" : EUR.format(x.a) + " → " + EUR.format(x.b)) + '</span><b>' + EUR.format(x.v) + '</b><button type="button" data-ccdel="' + i + '" aria-label="Tirar da lista">✕</button></li>').join("") + '</ul><div class="cc-r tot"><span>Total do dia</span><b>' + EUR.format(sum) + "</b></div>";
-    $("ccOut").innerHTML = h; $("ccMore").hidden = !(n && n.v > 0); $("ccSave").disabled = !(cc.dirty || (n && n.v > 0)); $("ccSave").textContent = "Guardar " + (sum ? EUR.format(sum) : "");
+    const S = ccStop(), all = ccAll(), sum = ccSum(); let h = "";
+    if (cc.old || all.length) h += '<ul>' + (cc.old ? '<li><b>Já guardado</b><span>' + EUR.format(cc.old) + '</span><button type="button" data-ccdel="old" aria-label="Tirar o que já estava guardado">✕</button></li>' : '') + all.map((v, i) => '<li' + (S && v > S * 2 ? ' class="w"' : '') + '><b>' + inVal(v) + '</b>' + (S ? '<span>+' + inVal(ccOver(v)) + '</span>' : '') + '<button type="button" data-ccdel="' + i + '" aria-label="Tirar o stop de ' + inVal(v) + '">✕</button></li>').join("") + '</ul>';
+    if (all.length && !S) h += '<small><em>Falta escrever quanto devia ser o stop.</em></small>';
+    else if (all.length || cc.old) h += '<div class="cc-r"><span>Comissões do dia</span><b>' + EUR.format(sum) + '</b></div>' + (all.length ? '<small>' + all.length + (all.length === 1 ? ' stop' : ' stops') + ', só o que passou dos ' + EUR.format(S) + (all.some(v => v > S * 2) ? '. <em>Há um stop com mais do dobro, confirma.</em>' : '') + '</small>' : '');
+    if (cc.skip.length) h += '<p class="cc-tip"><em>Não contei ' + cc.skip.map(inVal).join(", ") + ', não parece um stop.</em></p>';
+    if (cc.saved) h += '<p class="cc-ok">Já está guardado no dia.</p>';
+    $("ccOut").innerHTML = h; const can = cc.dirty || (S && all.length > 0);
+    $("ccSave").disabled = !cc.saved && !can; $("ccSave").textContent = cc.saved ? "Fechar" : "Guardar " + (can && sum ? EUR.format(sum) : ""); $("ccCancel").hidden = cc.saved;
   }
-  function openCc(a, id, cur, done) {
-    const [y, m, dd] = id.split("-").map(Number), d = new Date(y, m - 1, dd); cc = { list: cur > 0 ? [{ v: cur, old: true }] : [], done, dirty: false, focus: document.activeElement };
-    $("ccSub").textContent = acName(a) + ", " + DOWL[d.getDay()].toLowerCase() + ", " + dd + " de " + MONTHS[m - 1].toLowerCase(); ["ccSay", "ccA", "ccB"].forEach(i => { $(i).value = ""; }); ccDraw(); ccdlg.hidden = false; setTimeout(() => $("ccSay").focus(), 30);
+  function ccRead() { const r = sayAll($("ccSay").value, ccStop()); if (r.S && r.S !== ccStop()) $("ccA").value = inVal(r.S); cc.now = r.out; cc.skip = r.skip; }
+  const ccKeep = () => { cc.list = ccAll(); cc.now = []; $("ccSay").value = ""; };
+  function ccMic(on, tip) { $("ccMic").classList.toggle("on", on); $("ccMic").setAttribute("aria-pressed", on); $("ccMicT").textContent = on ? "Estou a ouvir…" : cc && ccAll().length ? "Dizer mais stops" : "Dizer os meus stops"; $("ccMicS").textContent = on ? "No fim diz “finalizado” ou toca aqui" : "Toca e fala, por exemplo: 54, 56, 58"; if (tip != null) $("ccTip").textContent = tip; }
+  const ccStore = () => { const S = ccStop(); if (S) try { localStorage.setItem(LS_STOP, S); } catch (_) {} cc.done(ccSum()); };
+  function ccHalt() { const r = ccRec; ccRec = null; if (r) { clearTimeout(r.wd); r.onresult = r.onend = r.onerror = r.onstart = null; try { r.abort(); } catch (_) {} } }
+  // finished talking: the sum is saved in the day straight away, unless something was not understood
+  function ccFinish(said) {
+    ccHalt(); if (!cc) return; ccRead();
+    if (said && cc.auto && !cc.skip.length && ccStop() && ccAll().length) { ccStore(); cc.saved = true; cc.dirty = false; }
+    ccMic(false, ccAll().length ? "" : "Não apanhei nenhum número. Tenta outra vez."); ccDraw();
   }
-  const closeCc = () => { ccdlg.hidden = true; const f = cc && cc.focus; cc = null; if (f && document.contains(f)) f.focus({ preventScroll: true }); };
-  $("ccSay").addEventListener("input", () => { const n = sayNums($("ccSay").value); $("ccA").value = n.length ? inVal(n[0]) : ""; $("ccB").value = n.length > 1 ? inVal(n[1]) : ""; });
-  $("ccForm").addEventListener("input", ccDraw); $("ccSay").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("ccSay").blur(); } });
-  $("ccMore").addEventListener("click", () => { const n = ccNow(); if (!n || n.v <= 0) return; cc.list.push(n); cc.dirty = true; ["ccSay", "ccA", "ccB"].forEach(i => { $(i).value = ""; }); ccDraw(); $("ccSay").focus(); });
-  $("ccOut").addEventListener("click", e => { const b = e.target.closest("[data-ccdel]"); if (!b) return; cc.list.splice(+b.dataset.ccdel, 1); cc.dirty = true; ccDraw(); });
-  $("ccForm").addEventListener("submit", ev => { ev.preventDefault(); if (!cc || $("ccSave").disabled) return; const s = ccSum(), done = cc.done; closeCc(); done(s); });
+  const CC_KEYB = "Aqui não consigo ouvir diretamente. Toca na caixa de cima e usa o microfone do teclado, a conta faz-se sozinha.";
+  function ccListen() {
+    if (ccRec) { ccFinish(true); return; }
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition; ccRead(); ccKeep(); cc.skip = []; cc.saved = false; ccDraw();
+    if (!SR) { ccMic(false, CC_KEYB); $("ccSay").focus(); return; }
+    const r = ccRec = new SR(); r.lang = "pt-PT"; r.continuous = true; r.interimResults = true;
+    const fail = m => { ccHalt(); ccMic(false, m); ccDraw(); };
+    r.onstart = () => clearTimeout(r.wd);
+    r.onresult = e => { let s = ""; for (let i = 0; i < e.results.length; i++) s += (i ? " " : "") + e.results[i][0].transcript.trim(); $("ccSay").value = s; ccRead(); ccDraw(); clearTimeout(r.wd); if (CC_END.test(ccPlain(s))) r.wd = setTimeout(() => ccFinish(true), 700); };
+    r.onerror = e => { if (e.error === "no-speech" || e.error === "aborted") return; fail(e.error === "network" ? "Sem internet não consigo ouvir. Escreve os stops na caixa." : e.error === "not-allowed" ? "O microfone não está autorizado. Podes autorizar nas definições ou usar o microfone do teclado na caixa de cima." : CC_KEYB); };
+    r.onend = () => ccFinish(CC_END.test(ccPlain($("ccSay").value)));
+    r.wd = setTimeout(() => fail(CC_KEYB), 15000);
+    try { r.start(); ccMic(true, ""); } catch (_) { fail(CC_KEYB); }
+  }
+  function openCc(a, id, cur, auto, done) {
+    const [y, m, dd] = id.split("-").map(Number), d = new Date(y, m - 1, dd); cc = { list: [], now: [], skip: [], old: cur > 0 ? cur : 0, auto, done, dirty: false, saved: false, focus: document.activeElement };
+    let S = null; try { S = +localStorage.getItem(LS_STOP) || null; } catch (_) {} S = S || centry(a, id).risco;
+    $("ccSub").textContent = acName(a) + ", " + DOWL[d.getDay()].toLowerCase() + ", " + dd + " de " + MONTHS[m - 1].toLowerCase(); $("ccSay").value = ""; $("ccA").value = S ? inVal(S) : ""; ccMic(false, ""); ccDraw(); ccdlg.hidden = false; setTimeout(() => $(S ? "ccMic" : "ccA").focus(), 30);
+  }
+  const closeCc = () => { ccHalt(); ccdlg.hidden = true; const f = cc && cc.focus; cc = null; if (f && document.contains(f)) f.focus({ preventScroll: true }); };
+  $("ccMic").addEventListener("click", ccListen);
+  $("ccForm").addEventListener("input", e => { cc.saved = false; if (e.target.id === "ccSay" || $("ccSay").value) ccRead(); if (e.target.id === "ccSay") $("ccTip").textContent = ""; ccDraw(); });
+  $("ccSay").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("ccSay").blur(); } });
+  $("ccOut").addEventListener("click", e => { const b = e.target.closest("[data-ccdel]"); if (!b) return; if (b.dataset.ccdel === "old") cc.old = 0; else { ccHalt(); ccKeep(); cc.list.splice(+b.dataset.ccdel, 1); ccMic(false); } cc.dirty = true; cc.saved = false; ccDraw(); });
+  $("ccForm").addEventListener("submit", ev => { ev.preventDefault(); if (!cc || $("ccSave").disabled) return; if (!cc.saved) ccStore(); closeCc(); });
   $("ccCancel").addEventListener("click", closeCc);
   ccdlg.addEventListener("click", e => { if (e.target === ccdlg) closeCc(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !ccdlg.hidden) { e.stopImmediatePropagation(); closeCc(); } }, true);
-  $("acComCalc").addEventListener("click", () => { if (acKey) openCc(acKey.a, acKey.id, parseNum($("acCom").value) || 0, s => { $("acCom").value = s ? inVal(s) : ""; }); });
+  $("acComCalc").addEventListener("click", () => { if (acKey) openCc(acKey.a, acKey.id, parseNum($("acCom").value) || 0, false, s => { $("acCom").value = s ? inVal(s) : ""; }); });
   $("view").addEventListener("click", e => { const b = e.target.closest("[data-comcalc]"); if (!b) return; const [a, id] = b.dataset.comcalc.split("|");
-    openCc(a, id, centry(a, id).com || 0, s => { const p0 = { ...centry(a, id) }; setC(a, id, { com: s }); pushUndo("Comissão de " + dayName(id) + " guardada", () => { setC(a, id, p0); render(); }); render(); }); });
+    openCc(a, id, centry(a, id).com || 0, true, s => { const p0 = { ...centry(a, id) }; setC(a, id, { com: s }); pushUndo("Comissão de " + dayName(id) + " guardada", () => { setC(a, id, p0); render(); }); render(); }); });
 
   // ---------- conta: Dias / Resumo and the week arrows ----------
   $("view").addEventListener("click", e => {
