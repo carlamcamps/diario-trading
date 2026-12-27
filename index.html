@@ -557,7 +557,14 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   .view-news .nw-hero .k, .view-news .nw-hero h2, .view-news .nw-hero p:not(.nw-curnote), .view-news .nw-curnote:empty { display: none; }
   .view-news .nw-fil { position: absolute; right: 0; top: -68px; margin: 0; } .view-news .nw-hero .nw-first { margin-top: 0; max-width: none; width: 100%; } .view-news .nw-hero .nw-cur { max-width: none; margin: 0 0 16px; }
   .ffw .ffb { padding: 10px 12px 10px 20px; } .ffw .ffb b { font-size: 23px; } .ffw .ffb small { font-size: 13.5px; } .ffw .ff-h, .ffw .ff-r { padding-left: 20px; padding-right: 20px; } .ffw .ff-day { padding: 7px 20px; } .ffw .ff-day b { font-size: 14.5px; } .ffw .ff-0 { padding: 10px 20px 12px; font-size: 13.5px; } .ffw .ff-r { min-height: 54px; } .ff-r, .ff-r .t { font-size: 15.5px; } .ff-r .t small { font-size: 13.5px; } .ffw .ff-f { padding: 11px 20px; }
-  .nw .nw-d { min-height: 112px; }
+  /* month of the news: clearer squares, days with news stand out, big symbols */
+  .nw .nw-grid { gap: 9px; } .nw-wh { font: 600 14.5px/1 var(--sans); color: var(--tx); padding-bottom: 6px; } .nw-mnav span { font-size: 28px; }
+  .nw .nw-d { min-height: 128px; padding: 14px; gap: 12px; border-radius: 13px; background: var(--sf); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac2) 16%, transparent); }
+  .nw .nw-d.has { background: linear-gradient(160deg, color-mix(in srgb, var(--sf2) 82%, var(--gr) 18%), var(--sf2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac2) 46%, transparent); }
+  .nw .nw-d.past { opacity: .82; } .nw .nw-d.today { opacity: 1; outline: 2px solid var(--ac2); }
+  .nw-d .dn { font-size: 18px; font-weight: 600; } .nw .nw-d .ics { gap: 9px; align-items: center; } .nw-d .more { font-size: 16px; font-weight: 600; color: var(--ti); }
+  .nw .nw-d .chip { width: 52px; height: 52px; border-radius: 14px; background: color-mix(in srgb, var(--ac2) 15%, var(--bg)); } .nw .nw-d .chip .ic { width: 33px; height: 33px; } .nw .nw-d .ics > svg { width: 52px; height: 36px; }
+  .nw .nw-legend { gap: 12px 24px; font-size: 14.5px; color: var(--tx); } .nw .nw-legend .chip { width: 38px; height: 38px; border-radius: 11px; } .nw .nw-legend .chip .ic { width: 24px; height: 24px; } .nw .nw-legend span > svg:not(.ic) { width: 38px; height: 26px; } .nw-lgd summary { font-size: 14.5px; }
 
   /* the moving gold lines, as on the phone */
   .silk { --l0: rgba(230, 189, 92, .19); --l1: rgba(240, 205, 120, .36); --l2: rgba(250, 226, 165, .62); --gl: #fff3cf; display: block; position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
