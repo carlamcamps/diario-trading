@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="intro-nota1.webp"><link rel="preload" as="image" href="intro-nota2.webp"><link rel="preload" as="image" href="intro-nota3.webp">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="noticias.js?v=6"></script>
+<script src="noticias.js?v=9"></script>
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); }
 body { margin: 0; }
@@ -398,6 +398,28 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 .ff { --fg: 38px 31px 16px minmax(0, 1fr) 43px 43px 43px; font-variant-numeric: tabular-nums; margin: 0 -8px; } .ff-h, .ff-r { display: grid; grid-template-columns: var(--fg); column-gap: 5px; align-items: center; width: 100%; padding: 0 8px; } .ff-h { font-size: 11px; color: var(--mu); padding-bottom: 7px; } .ff-h span:nth-child(n+5), .ff-r > :nth-child(n+5) { text-align: right; } .ff-day { background: var(--sf2); padding: 7px 8px; font: 600 13px/1.3 var(--sans); display: flex; justify-content: space-between; } .ff-day.now { color: var(--ti); } .ff-day span { font-weight: 400; color: var(--mu); }
 .ff-r { min-height: 46px; padding-top: 6px; padding-bottom: 6px; font-size: 12.5px; line-height: 1.3; text-align: left; border-bottom: 1px solid var(--ln); } .ff-r.past { color: color-mix(in srgb, var(--tx) 78%, transparent); } .ff-r.next { background: color-mix(in srgb, var(--ac2) 14%, transparent); box-shadow: inset 3px 0 0 var(--ac2); } .ff-r time, .ff-r .c { color: var(--mu); } .ff-r .c { font-weight: 600; } .ff-r .t { font-weight: 600; font-size: 13px; overflow-wrap: break-word; } .ff-r .a { font-weight: 700; } .ff-r .a.up { color: var(--gr); } .ff-r .a.dn { color: var(--rd); } .ff-r svg { width: 16px; height: 13px; fill: #e2443b; } .ff-r.hol svg { fill: #8f9a93; } .ff-r.hol .t { grid-column: 4 / -1; text-align: left; } .ff-r.m svg, .ff-k .m svg { fill: #f0932b; } .ff-r.l svg, .ff-k .l svg { fill: #f2d024; } .ff-k { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--mu); } .ff-k span { display: inline-flex; align-items: center; gap: 6px; } .ff-k svg { width: 15px; height: 12px; fill: #e2443b; } .ff-k .h svg { fill: #8f9a93; } .ff-all { min-height: 44px; margin-top: 4px; font-size: 14px; color: var(--ac2); text-decoration: underline; text-underline-offset: 4px; } .ff-0 { padding: 11px 8px; font-size: 13px; color: var(--mu); }
 @media (max-width: 350px) { .ff { --fg: 34px 28px 14px minmax(0, 1fr) 37px 37px 37px; } .ff-r { font-size: 11.5px; column-gap: 4px; } .ff-r .t { font-size: 10.5px; } .ff-h { font-size: 10px; column-gap: 4px; } } @media (min-width: 700px) { .ff { --fg: 70px 60px 30px 1fr 90px 90px 90px; } .ff-r, .ff-r .t { font-size: 14.5px; } .ff-h { font-size: 13px; } }
+
+/* ---- Diário: the week as a burning fuse, gold title ---- */
+.wkline .wkl-l .now { color: var(--ac2); } .wkline .wkl-t { height: 4px; margin: 7px 6px 4px; } .wkline .wkl-f { background: linear-gradient(90deg, color-mix(in srgb, var(--ac) 45%, transparent), var(--ac)); }
+.wkline .wkl-d.now { width: 14px; height: 14px; border: 0; background: radial-gradient(circle at 50% 45%, #fff6d8 0 18%, var(--ac) 62%); box-shadow: 0 0 5px 1px var(--ac), 0 0 16px 4px color-mix(in srgb, var(--ac) 55%, transparent); animation: fuse 1.9s ease-in-out infinite; }
+@keyframes fuse { 50% { box-shadow: 0 0 4px 0 var(--ac), 0 0 9px 2px color-mix(in srgb, var(--ac) 38%, transparent); } } @media (prefers-reduced-motion: reduce) { .wkline .wkl-d.now { animation: none; } }
+.srchbtn { display: none !important; } @media (max-width: 860px) { .mast h1 { font: 400 18px/34px var(--serif); color: var(--ti); } .status { right: 14px; } }
+/* ---- Notícias: currency filter ---- */
+.nw-fil { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 12px; background: var(--sf); font: 500 14px/1 var(--sans); } .nw-fil svg { width: 17px; height: 17px; fill: none; stroke: var(--ac2); stroke-width: 1.8; stroke-linecap: round; } .nw-fil[aria-expanded="true"] { box-shadow: inset 0 0 0 1.5px var(--ac2); }
+.view-news .nw-hero .nw-first { margin-top: 24px; } .view-news .nw-hero .nw-cur { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 14px 0 0; padding: 0; overflow: visible; } .view-news .nw-cur button { justify-content: center; min-height: 44px; padding: 0 6px; } @media (max-width: 350px) { .view-news .nw-cur button { font-size: 12.5px; } } @media (max-width: 860px) { .view-news .nw-fil { margin: -56px 0 0 auto; } } @media (min-width: 861px) { .view-news .nw-hero .nw-cur { max-width: 620px; } .nw-fil { margin-top: 12px; } }
+/* ---- Conta entrance: one still screen on the phone ---- */
+@media (max-width: 860px) and (min-height: 520px) {
+  html:has(body.ac-home) { overflow: hidden; overscroll-behavior: none; } body.ac-home { position: fixed; inset: 0; width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+  body.ac-home .achome { --cw: min(300px, 82vw); gap: 20px; padding: 14px 0 18px; min-height: 0; }
+}
+/* ---- Notícias: the full calendar opens on request ---- */
+.nw-full { margin-top: 26px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 12px); } .nw-tog { width: 100%; min-height: 64px; padding: 12px 18px; border-radius: 14px; background: var(--sf); display: flex; align-items: center; justify-content: space-between; text-align: left; } .nw-tog b { display: block; font: 400 20px/1.25 var(--serif); color: var(--ti); } .nw-tog small { font-size: 13px; color: var(--mu); } .nw-tog i { width: 10px; height: 10px; border: solid var(--ac2); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s; } .nw-tog[aria-expanded="true"] i { transform: translateY(3px) rotate(225deg); } .nw-full .nw-bar { margin: 20px 0 10px; } .nw .nw-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+
+/* ---- Estatísticas: more rows and tables ---- */
+.cmr > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; padding: 13px 0; border-top: 1px solid var(--ln); } .cmr.one > div { grid-template-columns: 128px 1fr 28px; padding: 11px 0; } .cmr.one .wdb { grid-column: 2; grid-row: 1; } .cmr.one b { grid-column: 3; min-width: 0; } .cmr.one span { font-size: 14px; }
+.fct > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 54px; padding: 9px 0; border-top: 1px solid var(--ln); } .fct span { font-size: 15px; font-weight: 500; } .fct small { display: block; font-size: 12.5px; font-weight: 400; color: var(--mu); margin-top: 2px; } .fct b { font: 400 21px/1.2 var(--serif); white-space: nowrap; }
+.view-stats .cmp-w { display: grid; grid-template-columns: minmax(0, 1fr); } .mm, .vs { width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; } .mm th, .mm td, .vs th, .vs td { padding: 12px 0; text-align: right; font-size: 14px; border-top: 1px solid var(--ln); } .mm thead th, .vs thead th { border-top: 0; padding: 0 0 8px; font-size: 12.5px; font-weight: 500; color: var(--mu); } .mm th:first-child, .vs th:first-child { text-align: left; } .mm tbody th, .vs tbody th { color: var(--tx); font-weight: 500; } .mm th:last-child, .mm td:last-child { width: 27%; } .mm b, .vs b { font: 400 18px/1.2 var(--serif); } .vs th:first-child { width: 40%; } .vs thead th { font-size: 14px; color: var(--ti); font-weight: 600; } .vs td:last-child { opacity: .8; }
+@media (min-width: 861px) { .view-stats .cmp-w > *, .view-stats .fct, .view-stats .cmr, .view-stats .mm { max-width: 760px; } }
 
 /* ================= opening screen: notes that part and leave the gold DT ================= */
 .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: grid; place-items: center; background: radial-gradient(75% 48% at 50% 44%, #123525, #071a11 58%, #030b07); cursor: pointer; }
@@ -1185,7 +1207,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
   const now = new Date();
   const view = { y: now.getFullYear(), m: now.getMonth() };
   let side = 0, tab = "diario"; // side: 0 = Estratégia, 1 = Conta
-  try { const v = localStorage.getItem(LS_VIEW); if (v === "1" || v === "conta" || v === "prop") side = 1; const t = localStorage.getItem(LS_TAB); if (["diario", "stats", "cal", "acct", "news"].includes(t)) tab = t; } catch (_) {}
+  try { const v = localStorage.getItem(LS_VIEW); if (v === "1" || v === "conta" || v === "prop") side = 1; /* opens always on the Diário */ } catch (_) {}
   const cur = () => GS()[side];
   const store = { estrategia: new Map(), conta: new Map(), prop_estrategia: new Map(), prop_conta: new Map() };
   const dirty = new Set(), timers = new Map(), inflight = new Map();
@@ -1805,7 +1827,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     return out;
   }
   function statsOf(s, days) {
-    const r = { tp: 0, sl: 0, pct: 0, n: 0, pos: 0, neg: 0, zero: 0, off: 0, best: null, worst: null, eur: 0, eurN: 0, curve: [], daily: [], wd: [0, 0, 0, 0, 0].map(() => ({ v: 0, n: 0, tp: 0, sl: 0 })), weeks: new Map(), months: new Map(), streakP: 0, streakN: 0, dd: 0 };
+    const r = { tp: 0, sl: 0, pct: 0, n: 0, pos: 0, neg: 0, zero: 0, off: 0, best: null, worst: null, eur: 0, eurN: 0, curve: [], daily: [], wd: [0, 0, 0, 0, 0].map(() => ({ v: 0, n: 0, tp: 0, sl: 0 })), weeks: new Map(), months: new Map(), D: [], streakP: 0, streakN: 0, dd: 0 };
     let c = 0, peak = 0, sp = 0, sn = 0;
     for (const d of days) {
       const id = iso(d), e = entry(s.key, id);
@@ -1819,6 +1841,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
       c += p; peak = Math.max(peak, c); r.dd = Math.max(r.dd, peak - c);
       r.curve.push({ l: d.getDate() + " " + MON3[d.getMonth()] + (per === "m" ? "" : " " + String(d.getFullYear()).slice(2)), v: c });
       r.daily.push({ l: String(d.getDate()), v: p, n: 1, tip: dShort(d) + ": " + fmt(p) + " (" + e.tp + " TP, " + e.sl + " SL)" });
+      r.D.push({ d, id, p, tp: e.tp, sl: e.sl, c, peak });
       const w = r.wd[d.getDay() - 1]; w.v += p; w.n++; w.tp += e.tp; w.sl += e.sl;
       const wk = d.getFullYear() + "-" + isoWeek(d), W = r.weeks.get(wk) || { v: 0, w: isoWeek(d), d }; W.v += p; r.weeks.set(wk, W);
       const mk = d.getFullYear() + "-" + pad(d.getMonth() + 1), M = r.months.get(mk) || { v: 0, n: 0, d }; M.v += p; M.n++; r.months.set(mk, M);
@@ -1871,6 +1894,78 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     });
     return h + '</div><div class="heat-leg"><span><i class="hq neg"></i>negativo</span><span><i class="hq zero"></i>0%</span><span><i class="hq pos"></i>positivo</span><span>quanto mais forte a cor, maior o resultado</span></div></div>';
   }
+  // ---- more to look at: everything below only describes the days already written down ----
+  const hitOf = l => { const a = l.reduce((x, o) => x + o.tp, 0), b = l.reduce((x, o) => x + o.sl, 0); return a + b ? a / (a + b) * 100 : null; };
+  const sumP = l => l.reduce((x, o) => x + o.p, 0), daysN = n => n + (n === 1 ? " dia" : " dias"), pc0 = v => v == null ? "—" : Math.round(v) + "%";
+  const chc = (t, sub, body) => '<div class="chc wide"><div class="cht">' + t + (sub ? ' <small>' + sub + '</small>' : '') + '</div>' + body + '</div>';
+  // rows with a bar: average of each group of days
+  function groupRows(gs) {
+    const G = gs.map(([l, a]) => ({ l, a, v: a.length ? sumP(a) / a.length : 0 })), mx = Math.max(1, ...G.map(g => Math.abs(g.v)));
+    return '<div class="cmr">' + G.map(g => '<div><span>' + g.l + '</span><b class="' + cls(g.v) + '">' + (g.a.length ? fmt1(g.v) : "—") + '</b><i class="wdb"><i class="' + (g.v < 0 ? "neg" : "") + '" style="width:' + (Math.abs(g.v) / mx * 100).toFixed(1) + '%"></i></i><small>' + (g.a.length ? daysN(g.a.length) + ", " + Math.round(g.a.filter(o => o.p > 0).length / g.a.length * 100) + "% verdes, acerto " + pc0(hitOf(g.a)) : "sem dias") + '</small></div>').join("") + '</div>';
+  }
+  const factRows = l => '<div class="fct">' + l.map(([a, b, c, sub]) => '<div><span>' + a + (sub ? '<small>' + sub + '</small>' : '') + '</span><b class="' + (c || "") + '">' + b + '</b></div>').join("") + '</div>';
+  function moreEvo(r) {
+    const D = r.D, n = D.length; if (n < 3) return "";
+    const last = D[n - 1]; let hi = null; for (const o of D) if (o.c > 0 && (!hi || o.c > hi.c)) hi = o;
+    const since = hi ? D.filter(o => o.id > hi.id).length : 0, gap = last.peak - last.c;
+    let h = chc("Onde estás agora", "neste período", factRows([
+      ["Ponto mais alto", hi ? fmt(hi.c) : "—", hi ? "pos" : "", hi ? "a " + dShort(hi.d) : "ainda não passou dos 0%"],
+      ["Distância a esse ponto", gap > .004 ? "−" + tpTxt(r2(gap)) + "%" : "0%", gap > .004 ? "neg" : "pos", gap > .004 ? (hi ? "há " + daysN(since) + " operados" : "contando a partir dos 0%") : "estás no ponto mais alto"],
+      ["Últimos " + Math.min(5, n) + " dias", fmt(sumP(D.slice(-5))), cls(sumP(D.slice(-5))), "acerto " + pc0(hitOf(D.slice(-5)))]
+    ].concat(n >= 10 ? [["Os 5 dias antes desses", fmt(sumP(D.slice(-10, -5))), cls(sumP(D.slice(-10, -5))), "acerto " + pc0(hitOf(D.slice(-10, -5)))]] : [])));
+    const k = per === "m" ? 5 : 10;
+    if (n >= k + 2) h += chc("Como tem andado o acerto", "em cada ponto, a percentagem de TP dos últimos " + k + " dias", lineChart(D.slice(k - 1).map((o, i) => ({ l: dShort(o.d), v: hitOf(D.slice(i, i + k)) || 0 })), { f: v => Math.round(v) + "%", base: null, labels: true, aria: "Acerto dos últimos " + k + " dias" }));
+    if (r.dd > .004) h += chc("Quedas", "quanto faltava, em cada dia, para voltar ao ponto mais alto", lineChart(D.map(o => ({ l: dShort(o.d), v: r2(o.c - o.peak) })), { f: (v, ax) => fmt(Math.min(0, ax ? Math.round(v) : Math.round(v * 10) / 10)), labels: true, aria: "Quedas desde o ponto mais alto" }));
+    if (per === "m") {
+      const W = new Map(); for (const o of D) { const w = isoWeek(o.d); if (!W.has(w)) W.set(w, []); W.get(w).push(o); }
+      h += chc("Semana a semana", "", tableRows("Semana", [...W].map(([w, a]) => [String(w), a])));
+    }
+    return h;
+  }
+  const tableRows = (head, rows) => '<table class="mm"><thead><tr><th>' + head + '</th><th>Dias</th><th>Acerto</th><th>Média</th><th>Total</th></tr></thead><tbody>' + rows.map(([l, a]) => '<tr><th>' + l + '</th><td>' + a.length + '</td><td>' + pc0(hitOf(a)) + '</td><td>' + fmt1(sumP(a) / a.length) + '</td><td><b class="' + cls(sumP(a)) + '">' + fmt(sumP(a)) + '</b></td></tr>').join("") + '</tbody></table>';
+  function morePad(r) {
+    const D = r.D, n = D.length; if (n < 3) return "";
+    const g = D.filter(o => o.p > 0), b = D.filter(o => o.p < 0); let h = "";
+    h += chc("Dias verdes e dias vermelhos", "", factRows([
+      ["Dia verde médio", g.length ? fmt1(sumP(g) / g.length) : "—", g.length ? "pos" : "", daysN(g.length)], ["Dia vermelho médio", b.length ? fmt1(sumP(b) / b.length) : "—", b.length ? "neg" : "", daysN(b.length)],
+      ["Operações por dia", NUM1.format((r.tp + r.sl) / n), "", "em média"]]));
+    // the day after
+    const af = (f) => D.slice(1).filter((o, i) => f(D[i]));
+    h += chc("O dia a seguir", "a média do dia operado logo depois", groupRows([["Depois de um dia verde", af(o => o.p > 0)], ["Depois de um dia vermelho", af(o => o.p < 0)]]));
+    // days with few / many operations, split in three by her own days
+    const q = D.map(o => o.tp + o.sl).sort((x, y) => x - y), t1 = q[Math.floor((n - 1) / 3)], t2 = q[Math.floor((n - 1) * 2 / 3)], N = o => o.tp + o.sl;
+    if (n >= 6 && t2 > t1 && q[n - 1] > t2) h += chc("Muitas ou poucas operações", "média do dia, conforme quantas fizeste", groupRows([["Até " + t1, D.filter(o => N(o) <= t1)], [t1 + 1 === t2 ? String(t2) : "De " + (t1 + 1) + " a " + t2, D.filter(o => N(o) > t1 && N(o) <= t2)], ["Mais de " + t2, D.filter(o => N(o) > t2)]]));
+    const nw = window.Noticias;
+    if (nw && nw.dayEvents && nw.ready()) {
+      const K = D.map(o => [o, nw.dayEvents(o.id)]).filter(x => x[1] !== null), w = K.filter(x => x[1].length).map(x => x[0]), wo = K.filter(x => !x[1].length).map(x => x[0]);
+      if (w.length && wo.length) h += chc("Com e sem notícias fortes", "notícias dos Estados Unidos, média do dia", groupRows([["Dias com notícias", w], ["Dias sem notícias", wo]]));
+    }
+    if (per !== "m") h += chc("Parte do mês", "média do dia", groupRows([["Dias 1 a 10", D.filter(o => o.d.getDate() <= 10)], ["Dias 11 a 20", D.filter(o => o.d.getDate() > 10 && o.d.getDate() <= 20)], ["Dia 21 até ao fim", D.filter(o => o.d.getDate() > 20)]]));
+    // how big the days are
+    const top = Math.max(...D.map(o => Math.abs(o.p))), st = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find(x => top / x <= 4) || 1000, B = [];
+    for (let i = Math.floor(Math.min(...D.map(o => o.p)) / st); i * st <= Math.max(...D.map(o => o.p)); i++) { const a = D.filter(o => o.p !== 0 && (o.p > 0 ? o.p > i * st && o.p <= (i + 1) * st : o.p >= i * st && o.p < (i + 1) * st)); if (i < 0 || a.length || B.length) B.push([i < 0 ? "De " + fmt(i * st) + " a " + fmt((i + 1) * st) : "De " + fmt(i * st) + " a " + fmt((i + 1) * st), a, i < 0]); }
+    const z = D.filter(o => o.p === 0); if (z.length) B.splice(B.filter(x => x[2]).length, 0, ["0%", z, false]);
+    const mx = Math.max(1, ...B.map(x => x[1].length));
+    h += chc("Tamanho dos dias", "quantos dias acabaram em cada valor", '<div class="cmr one">' + B.filter(x => x[1].length).map(([l, a, neg]) => '<div><span>' + l + '</span><b>' + a.length + '</b><i class="wdb"><i class="' + (neg ? "neg" : "") + '" style="width:' + (a.length / mx * 100).toFixed(1) + '%"></i></i></div>').join("") + '</div>');
+    return h;
+  }
+  function moreCmp(s, r) {
+    const D = r.D; let A, B, la, lb, t, sub = "";
+    if (per === "m") { const pv = new Date(view.y, view.m - 1, 1); A = r; B = statsOf(s, weekdays(pv.getFullYear(), pv.getMonth())); la = cap(MONTHS[view.m]); lb = cap(MONTHS[pv.getMonth()]); t = "Este mês e o anterior"; }
+    else if (per === "y") { const pd = []; for (let m = 0; m < 12; m++) pd.push(...weekdays(view.y - 1, m)); A = r; B = statsOf(s, pd); la = String(view.y); lb = String(view.y - 1); t = "Este ano e o anterior"; }
+    else { const mid = Math.floor(D.length / 2); B = D.length ? statsOf(s, D.slice(0, mid).map(o => o.d)) : r; A = D.length ? statsOf(s, D.slice(mid).map(o => o.d)) : r; la = "Agora"; lb = "Início"; t = "O início e agora"; sub = "a primeira metade dos teus dias e a segunda"; }
+    let h = "";
+    if (A.n && B.n) {
+      const row = (l, f, c) => '<tr><th>' + l + '</th><td><b class="' + (c ? cls(c(A)) : "") + '">' + f(A) + '</b></td><td><b class="' + (c ? cls(c(B)) : "") + '">' + f(B) + '</b></td></tr>';
+      h += '<div class="cmp">' + '<div class="cht">' + t + (sub ? ' <small>' + sub + '</small>' : '') + '</div><table class="vs"><thead><tr><th></th><th>' + la + '</th><th>' + lb + '</th></tr></thead><tbody>' +
+        row("Resultado", x => fmt(x.pct), x => x.pct) + row("Média por dia", x => fmt1(x.avg), x => x.avg) + row("Dias operados", x => x.n) + row("Dias verdes", x => Math.round(x.pos / x.n * 100) + "%") + row("Acerto", x => pc0(x.win)) + row("Melhor dia", x => fmt(x.best.p), x => x.best.p) + row("Pior dia", x => fmt(x.worst.p), x => x.worst.p) + row("Maior queda", x => x.dd ? "−" + NUM1.format(x.dd) + "%" : "0%", x => -x.dd) + '</tbody></table></div>';
+    } else if (per !== "all" && A.n) h += '<div class="cmp"><div class="cht">' + t + '</div><div class="ch-empty">' + (per === "m" ? "No mês anterior" : "No ano anterior") + ' não há dias operados nesta tabela.</div></div>';
+    h += rankCard(s);
+    if (per !== "m" && D.length) { const M = new Map(); for (const o of D) { const k = o.id.slice(0, 7); if (!M.has(k)) M.set(k, []); M.get(k).push(o); } if (M.size > 1) h += '<div class="cmp"><div class="cht">Mês a mês <small>por ordem</small></div>' + tableRows("Mês", [...M].map(([k, a]) => [cap(MON3[+k.slice(5) - 1]) + (per === "all" ? " " + k.slice(2, 4) : ""), a])) + '</div>'; }
+    if (D.length >= 6) { const S = D.slice().sort((a, b) => b.p - a.p), k = Math.min(5, Math.floor(D.length / 2)), li = a => factRows(a.map(o => [cap(DOWL[o.d.getDay()]) + ", " + dShort(o.d) + (per === "all" ? " " + o.d.getFullYear() : ""), fmt(o.p), cls(o.p), o.tp + " TP e " + o.sl + " SL"]));
+      h += '<div class="cmp"><div class="cht">Os ' + k + ' melhores dias</div>' + li(S.slice(0, k)) + '</div><div class="cmp"><div class="cht">Os ' + k + ' piores dias</div>' + li(S.slice(-k).reverse()) + '</div>'; }
+    return h || '<div class="ch-empty">Ainda não há dias para comparar.</div>';
+  }
   let perPrev = per;
   function statsHtml(s) {
     const days = periodDays(s), r = statsOf(s, days);
@@ -1901,19 +1996,17 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     h += sec("Evolução", "como o resultado foi mudando") + '<div class="charts"><div class="chc wide"><div class="cht">Como foi crescendo <small>resultado acumulado, dia a dia</small></div>' + lineChart(r.curve, { f: (v, ax) => ax ? fmt(Math.round(v)) : fmt(Math.round(v * 10) / 10), labels: true, aria: "Resultado acumulado" }) + hint("Se a linha sobe, estás a ganhar; se desce, estás a perder. Quanto mais inclinada, mais forte foi o dia.") + '</div>';
     if (per === "m") { const bi = r.daily.reduce((b, x, i) => x.v > (b < 0 ? -Infinity : r.daily[b].v) ? i : b, -1); h += '<div class="chc wide"><div class="cht">Resultado de cada dia</div>' + barChart(r.daily.map((x, i) => x), { aria: "Resultado de cada dia", f: fmt }) + hint("Cada barra é um dia: verde para cima é dia positivo, vermelho para baixo é dia negativo.") + '</div>'; }
     else h += '<div class="chc wide"><div class="cht">Resultado de cada semana</div>' + barChart([...r.weeks.values()].slice(-26).map(W => ({ l: String(W.w), v: W.v, n: 1, tip: "Semana " + W.w + " (" + dShort(W.d) + "): " + fmt(W.v) })), { aria: "Resultado de cada semana", f: fmt }) + '</div>';
-    h += '</div>' + sec("Padrões", "em que dias corre melhor") + '<div class="charts">';
+    h += moreEvo(r) + '</div>' + sec("Padrões", "em que dias corre melhor") + '<div class="charts">';
     { const W5 = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta"].map((l, i) => { const w = r.wd[i]; return { l, v: w.v, n: w.n, a: w.n ? w.v / w.n : 0, hit: w.tp + w.sl ? w.tp / (w.tp + w.sl) * 100 : null }; }), mx = Math.max(1, ...W5.map(x => Math.abs(x.a))), bw = Math.max(...W5.map(x => x.n ? x.a : -Infinity));
       h += '<div class="chc wide"><div class="cht">Por dia da semana <small>média de cada dia</small></div><div class="wdr">' + W5.map(x => '<div class="' + (x.n && x.a === bw && bw > 0 ? "top" : "") + '"><span>' + x.l + '</span><i class="wdb"><i class="' + (x.a < 0 ? "neg" : "") + '" style="width:' + (Math.abs(x.a) / mx * 100).toFixed(1) + '%"></i></i><b class="' + cls(x.a) + '">' + (x.n ? fmt1(x.a) : "—") + '</b><small>' + (x.n ? x.n + (x.n === 1 ? " dia" : " dias") + ", total " + fmt(x.v) + (x.hit != null ? ", acerto " + Math.round(x.hit) + "%" : "") : "sem dias") + '</small></div>').join("") + '</div></div>'; }
     if (per !== "m") {
       const ms = [...r.months.entries()].sort().slice(-12).map(([k, M]) => ({ l: MON3[M.d.getMonth()], v: M.v, n: M.n, tip: cap(MONTHS[M.d.getMonth()]) + " " + M.d.getFullYear() + ": " + fmt(M.v) }));
       h += '<div class="chc"><div class="cht">Por mês</div>' + barChart(ms, { aria: "Resultado por mês", f: fmt }) + '</div>';
     }
-    h += '</div>';
+    h += morePad(r) + '</div>';
     if (per === "y") h += sec("Notícias", "NFP, CPI e FOMC") + '<div class="charts">' + newsTables(s) + '</div>';
-    // side by side: the four tables in the same period, and the ranking of the months
-    h += sec("Comparação", "as quatro tabelas e os meses") + '<div class="cmp-w"><div class="cmp"><div class="cht">As quatro tabelas <small>no mesmo período; toca numa para a abrir</small></div><div class="cmr">' +
-      (() => { const Q = SERIES.map(x => ({ x, q: statsOf(x, periodDays(x)) })), mx = Math.max(1, ...Q.map(o => Math.abs(o.q.pct))); return Q.map(({ x, q }) => '<button type="button" data-cmgo="' + x.grp + '|' + SERIES.filter(y => y.grp === x.grp).indexOf(x) + '"' + (x.role === s.role ? ' class="me" aria-current="true"' : '') + '><span>' + x.full + '</span><b class="' + cls(q.pct) + '">' + (q.n ? fmt(q.pct) : "—") + '</b><i class="wdb"><i class="' + (q.pct < 0 ? "neg" : "") + '" style="width:' + (Math.abs(q.pct) / mx * 100).toFixed(1) + '%"></i></i><small>' + (q.n ? q.n + (q.n === 1 ? " dia" : " dias") + ", acerto " + Math.round(q.win || 0) + "%, melhor dia " + fmt(q.best.p) : "ainda sem dias") + '</small></button>').join(""); })() + '</div></div>';
-    h += rankCard(s) + '</div>';
+    // this period against the one before, the months and the days
+    h += sec("Comparação", "os meses e os dias") + '<div class="cmp-w">' + moreCmp(s, r) + '</div>';
     { const [top, ...pg] = h.split(MK);
       h = top + '<div class="stnav" role="group" aria-label="O que queres ver">' + ["Resumo", "Evolução", "Padrões", "Comparar"].map((l, i) => '<button type="button" data-sts="' + i + '" aria-pressed="' + (stS === i) + '">' + l + '</button>').join("") + '</div><div class="stpg">' + (pg[stS] || pg[0]) + '</div>'; }
     h += '<div class="st-foot"><button type="button" class="sumbtn" data-sum="' + s.role + '">Resumo de ' + MONTHS[view.m] + '</button><button type="button" class="sumbtn xlsbtn" data-csv="1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M2.5 6.2h11M2.5 9.8h11M6.2 2.5v11"/></svg>Exportar para Excel</button></div>';
@@ -3355,7 +3448,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     const L = ["Seg", "Ter", "Qua", "Qui", "Sex"], pos = i => (i * 25) + "%";
     // the glowing dot walks with the hours: Monday at noon it is half way between Seg and Ter
     const mp = wkPos(), fill = we ? "0%" : mp.toFixed(2) + "%";
-    let dots = ""; if (!we) { for (let i = 0; i < 5; i++) dots += '<i class="wkl-d' + (i <= idx ? " done" : "") + '" style="left:' + pos(i) + '"></i>'; dots += '<i class="wkl-d now wkl-me" style="left:' + mp.toFixed(2) + '%"></i>'; }
+    let dots = ""; if (!we) { for (let i = 0; i < 5; i++) dots += '<i class="wkl-d' + (i <= idx ? " done" : "") + '" style="left:' + pos(i) + '"></i>'; dots += '<i class="wkl-d now wkl-me" style="left:' + mp.toFixed(2) + '%"></i>'; } else dots = '<i class="wkl-d now wkl-me" style="left:0%"></i>';
     const note = we ? "Fim de semana · a semana de trading recomeça na segunda" : idx === 4 ? "Último dia da semana" : "Faltam " + (4 - idx) + (4 - idx === 1 ? " dia" : " dias") + " para o fim da semana";
     return '<div class="wkline" aria-label="Semana de trading: ' + (we ? "fim de semana" : L[idx]) + '"><div class="wkl-l">' + L.map((l, i) => '<span style="left:' + pos(i) + '"' + (i === idx ? ' class="now"' : '') + '>' + l + '</span>').join("") + '</div><div class="wkl-t"><span class="wkl-f" style="--f:' + fill + '"></span>' + dots + '</div></div>';
   }  // Sessão: the next strong news of the day, with the minutes left
@@ -3741,6 +3834,16 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
       }, 150);
     }
   };
+  // Conta entrance: shrinks everything evenly so the three objects always fit the screen without scrolling
+  function fitConta() {
+    const el = document.querySelector(".achome"); if (!el) return;
+    el.style.zoom = ""; el.style.minHeight = "";
+    if (!window.matchMedia("(max-width: 860px) and (min-height: 520px)").matches) return;
+    const r = el.getBoundingClientRect(), room = document.querySelector(".tabs").getBoundingClientRect().top - r.top - window.scrollY, z = Math.min(1, room / r.height);
+    if (z < 1) el.style.zoom = z.toFixed(3); else el.style.minHeight = room + "px";
+  }
+  new MutationObserver(fitConta).observe($("view"), { childList: true });
+  window.addEventListener("resize", fitConta);
   function setTab(t) { tab = t; try { localStorage.setItem(LS_TAB, t); } catch (_) {} render(); }
 
   // ---------- day dialog (note + day off) ----------

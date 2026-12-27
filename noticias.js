@@ -369,13 +369,15 @@
   const isAll = () => curSet.includes("ALL");
   const shown = () => isAll() ? (all || []) : (all || []).filter(e => curSet.includes(e.country));
   const curWhere = () => isAll() ? "Todas as moedas" : curSet.length === 1 ? (CUR_LONG[curSet[0]] || curSet[0]) : curSet.map(c => CUR_NAME[c] || c).join(" + ");
+  let curOpen = false;   // the currencies stay folded behind one filter button
   function curBar() {
     const n = {}; for (const e of all || []) n[e.country] = (n[e.country] || 0) + 1;
     const cs = Object.keys(n).filter(c => c !== "USD" && c !== "All").sort((a, b) => n[b] - n[a]);
     if (!isAll()) { curSet = curSet.filter(c => c === "USD" || n[c]); if (!curSet.length) curSet = ["USD"]; }
     const on = c => c === "ALL" ? isAll() : !isAll() && curSet.includes(c);
-    const b = (c, label) => '<button type="button" data-cur="' + c + '" aria-pressed="' + on(c) + '">' + (c === "ALL" ? "" : flag(c)) + esc(label) + (on(c) && c !== "ALL" ? ' <i aria-hidden="true">✓</i>' : '') + '</button>';
-    return '<div class="nw-cur" role="group" aria-label="Filtrar por moeda: toca em uma ou em várias">' + b("USD", "EUA") + cs.map(c => b(c, CUR_NAME[c] || c)).join("") + b("ALL", "Todas") + '</div>' +
+    const b = (c, label) => '<button type="button" data-cur="' + c + '" aria-pressed="' + on(c) + '">' + esc(label) + (on(c) && c !== "ALL" ? ' <i aria-hidden="true">✓</i>' : '') + '</button>';
+    const names = isAll() ? 'Todas' : (CUR_NAME[curSet[0]] || curSet[0]) + (curSet.length > 1 ? ' + ' + (curSet.length - 1) : '');
+    return '<button type="button" class="nw-fil" data-nwfil="1" aria-expanded="' + curOpen + '" aria-label="Filtrar por moeda: ' + esc(names) + '"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.500h14M6 10h8M8.500 14.500h3"/></svg>' + (isAll() ? '' : flag(curSet[0])) + esc(names) + '</button>' + (!curOpen ? '' : '<div class="nw-cur" role="group" aria-label="Filtrar por moeda: toca em uma ou em várias">' + b("USD", "EUA") + cs.map(c => b(c, CUR_NAME[c] || c)).join("") + b("ALL", "Todas") + '</div>') +
       '<p class="nw-curnote">' + (curSet.join() !== "USD" ? 'As outras moedas só ficam guardadas desde 16 de novembro de 2026. Os avisos, o Diário e as Estatísticas continuam a usar só as notícias dos EUA.' : '') + '</p>';
   }
 
@@ -384,6 +386,7 @@
   function injectCss() { if (document.getElementById("nw-css")) return; const s = document.createElement("style"); s.id = "nw-css"; s.textContent = css; document.head.appendChild(s); }
 
   // ---------- the week in lines: time, currency, impact, event, actual, forecast, previous ----------
+  let calOpen = false;   // the full month calendar only shows when asked for
   let ffMon = null, minor = [], ffAll = false;
   const keyAdd = (k, n) => { const d = new Date(k + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const wdOf = k => new Date(k + "T12:00:00Z").getUTCDay();
@@ -441,9 +444,10 @@
     // month grid
     const first = new Date(Date.UTC(vy, vm, 1, 12)), startOff = (first.getUTCDay() + 6) % 7, nDays = new Date(Date.UTC(vy, vm + 1, 0)).getUTCDate();
     const byDay = {}; for (const e of evs) (byDay[e.day] = byDay[e.day] || []).push(e);
-    h += '<section class="nw-cal"><div class="nw-grid' + (anim ? " anim" : "") + '">' + ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map(n => '<div class="nw-wh">' + n + '</div>').join("");
+    h += '<section class="nw-cal"><div class="nw-grid' + (anim ? " anim" : "") + '">' + ["Seg", "Ter", "Qua", "Qui", "Sex"].map(n => '<div class="nw-wh">' + n + '</div>').join("");
     const cells = Math.ceil((startOff + nDays) / 7) * 7;
-    for (let i = 0; i < cells; i++) {
+    for (let i = startOff > 4 ? 7 : 0; i < cells; i++) {
+      if (i % 7 > 4) continue;   // Monday to Friday only
       const dnum = i - startOff + 1;
       if (dnum < 1 || dnum > nDays) { h += '<div class="nw-d out"></div>'; continue; }
       const k = vy + "-" + String(vm + 1).padStart(2, "0") + "-" + String(dnum).padStart(2, "0");
@@ -460,7 +464,8 @@
     h += '</div><details class="nw-lgd"><summary>O que quer dizer cada símbolo</summary><div class="nw-legend">' + ["infl", "jobs", "bank", "talk", "shop", "gdp", "pmi"].map(kk => '<span><span class="chip">' + icon(kk) + '</span>' + KIND_NAME[kk] + '</span>').join("") + '<span>' + US_FLAG + 'Feriado</span></div></details></section>';
     const pmD = new Date(Date.UTC(vy, vm - 1, 1, 12)), nmD = new Date(Date.UTC(vy, vm + 1, 1, 12));
     const turnH = '<div class="turnbar" role="group" aria-label="Mudar de mês"><button type="button" class="turn prev" data-nwturn="-1"><i aria-hidden="true">‹</i><span><small>Mês anterior</small>' + cap(MONTHS[pmD.getUTCMonth()]) + ' ' + pmD.getUTCFullYear() + '</span></button><button type="button" class="turn next" data-nwturn="1"><span><small>Mês seguinte</small>' + cap(MONTHS[nmD.getUTCMonth()]) + ' ' + nmD.getUTCFullYear() + '</span><i aria-hidden="true">›</i></button></div>';
-    h = '<div class="nw">' + heroH + h.slice('<div class="nw">'.length) + srchH + turnH + '</div>';
+    const calH = '<section class="nw-full"><button type="button" class="nw-tog" data-nwcal="1" aria-expanded="' + calOpen + '"><span><b>Calendário completo</b><small>' + (calOpen ? 'Toca para esconder' : 'Toca para ver o mês inteiro') + '</small></span><i aria-hidden="true"></i></button>' + (calOpen ? h.slice('<div class="nw">'.length) + turnH : '') + '</section>';
+    h = '<div class="nw">' + heroH + calH + srchH + '</div>';
     root.innerHTML = h;
     drawSearch();
   }
@@ -587,7 +592,9 @@
       el.addEventListener("click", e => {
         const gq = e.target.closest("[data-q]"); if (gq) { q = gq.dataset.q; const i = el.querySelector("#nwQ"); if (i) i.value = q; drawSearch(); return; }
         const go = e.target.closest("[data-godiario]"); if (go) { if (window.DiarioHook) window.DiarioHook.goDay(go.dataset.godiario); return; }
-        if (e.target.closest("[data-ffall]")) { ffAll = !ffAll; const y0 = window.scrollY; draw(); window.scrollTo(0, y0); return; }
+        if (e.target.closest("[data-nwfil]")) { curOpen = !curOpen; draw(); return; }
+    if (e.target.closest("[data-nwcal]")) { calOpen = !calOpen; const y0 = window.scrollY; draw(calOpen); window.scrollTo(0, y0); if (calOpen) root.querySelector(".nw-full").scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+    if (e.target.closest("[data-ffall]")) { ffAll = !ffAll; const y0 = window.scrollY; draw(); window.scrollTo(0, y0); return; }
     const fw = e.target.closest("[data-ffw]"); if (fw) { const n = +fw.dataset.ffw, y0 = window.scrollY; ffMon = n ? keyAdd(ffMon || ffNow(), n) : null; draw(); window.scrollTo(0, y0); return; }
     const mv = e.target.closest("[data-mv]");
         if (mv) { vm += +mv.dataset.mv; if (vm < 0) { vm = 11; vy--; } if (vm > 11) { vm = 0; vy++; } draw(true); return; }
