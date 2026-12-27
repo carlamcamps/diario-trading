@@ -473,26 +473,26 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
 @keyframes undl { 0% { transform: translate3d(-70%, 0, 0); } 50%, 100% { transform: translate3d(70%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) { .und i::after { display: none; } }
 /* ================= PC layout: only from 1000px wide, so no phone (not even on its side) ever gets it ================= */
-.ubk { display: none; }
 @media (min-width: 1000px) {
   :root { --side: 92px; --gx: clamp(28px, 2.8vw, 60px); }
   body { background: transparent; }
   .page { max-width: none; margin: 0; padding-left: var(--side); }
   .gut { padding-inline: var(--gx); }
   .content > .gut, #wkTop { width: 100%; max-width: 2160px; margin-inline: auto; }
-  /* a lighter emerald on the computer, with a soft light from above (only the green look) */
-  html:not(.m-claro):not(.m-preto) { --bg: #0d2318; --sf: #1b402c; --sf2: #28573c; --nv: #0a1d13; --mu: #a9beb0; --ln: rgba(255, 255, 255, .13); --cpos: #246d44; --cneg: #7c323b; --czer: #6a5820; --coff: #3b4540; --cvm: rgba(255, 255, 255, .07); background: radial-gradient(90vw 75vh at 72% -12%, #183f2c 0, rgba(24, 63, 44, 0) 100%) fixed, radial-gradient(70vw 70vh at 20% 112%, #133323 0, rgba(19, 51, 35, 0) 100%) fixed, var(--bg); }
-  html:not(.m-claro):not(.m-preto) .wtot { background: #3b3515; }
-  /* always there: take back the last change */
-  .ubk { position: fixed; z-index: 15; left: 8px; bottom: 22px; width: calc(var(--side) - 16px); min-height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; font: 500 12px/1.1 var(--sans); color: var(--tx); } .ubk svg { width: 22px; height: 22px; fill: none; stroke: var(--ac2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .ubk:hover:not(:disabled) { background: var(--sf); } .ubk:disabled { opacity: .4; cursor: default; }
   .undo { left: calc(50% + var(--side) / 2); }
   /* the menu: a bar on the left, same look as the phone's bottom bar */
-  .tabs { position: fixed; z-index: 14; left: 0; right: auto; top: 0; bottom: 0; width: var(--side); height: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 26px 8px; background: var(--nv); border: 0; border-right: 1px solid var(--ln); border-radius: 0; overflow: visible; }
-  .tabs button { position: relative; flex: none; flex-direction: column; justify-content: center; gap: 6px; min-height: 64px; padding: 0 4px; border-radius: 12px; font: 500 12px/1 var(--sans); color: var(--mu); }
-  .tabs svg { width: 24px; height: 24px; }
-  .tabs button:hover { background: var(--sf); color: var(--tx); filter: none; }
-  .tabs button[aria-pressed="true"] { background: none; color: var(--ac2); font-weight: 600; }
-  .tabs button[aria-pressed="true"]::before { content: ""; position: absolute; left: -8px; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; background: var(--ac2); }
+  .tabs { position: fixed; z-index: 14; left: 0; right: auto; top: 0; bottom: 0; width: var(--side); height: auto; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 26px 8px; background: linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 16px), linear-gradient(170deg, color-mix(in srgb, var(--sf2) 78%, var(--nv)), var(--nv) 58%); border: 0; border-radius: 0; overflow: hidden; }
+  .m-claro .tabs { background: linear-gradient(90deg, rgba(16, 50, 33, .07), transparent 16px), linear-gradient(170deg, var(--sf2), var(--nv) 58%); }
+  /* the gold thread on the edge, with a light going down it now and then */
+  .tabs { --th: #e6bd5c; --thl: #fff3cf; } .m-claro .tabs { --th: #b98a2a; --thl: #ffe08a; }
+  .tabs::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--th) 40%, transparent), var(--th) 50%, color-mix(in srgb, var(--th) 40%, transparent)); }
+  .tabs::after { content: ""; position: absolute; right: 0; top: 0; width: 2px; height: 22vh; background: linear-gradient(180deg, transparent, var(--thl), transparent); transform: translate3d(0, -100%, 0); animation: threadl 9s ease-in-out infinite; }
+  .tabs button { position: relative; flex: none; flex-direction: column; justify-content: center; gap: 7px; min-height: 72px; padding: 0 4px; border-radius: 12px; font: 500 12px/1 var(--sans); color: var(--mu); transition: color .2s; }
+  /* icons in thin gold medallions */
+  .tabs svg { box-sizing: border-box; width: 42px; height: 42px; padding: 10px; border-radius: 50%; stroke-width: 1.5; color: var(--ac2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--th) 38%, transparent); transition: box-shadow .2s; }
+  .tabs button:hover { color: var(--tx); filter: none; } .tabs button:hover svg { box-shadow: inset 0 0 0 1px var(--th); }
+  .tabs button[aria-pressed="true"] { background: none; color: var(--ti); font-weight: 600; }
+  .tabs button[aria-pressed="true"] svg { background: var(--acg); color: var(--on); box-shadow: 0 0 0 3px var(--nv), 0 0 0 4px var(--th), 0 0 20px color-mix(in srgb, var(--th) 30%, transparent); }
   .und i { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; overflow: hidden; pointer-events: none; }
   /* top of each tab: on the phone only the Diário has the ticker and the week line; the same here */
   body:not(.view-diario) .ticker, body:not(.view-diario) #wkTop, body:not(.view-diario) .seg3, body:not(.view-diario) .segsub, body:not(.view-diario) .pairs, body:not(.view-diario) #today, body:not(.view-diario) .turnbar, body.ac-conta .ptitle, body.ac-home .ptitle { display: none !important; }
@@ -575,13 +575,14 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
 @media (min-width: 1000px) and (max-width: 1279.98px) { body:not(.view-diario) .mast h1 { display: none; } }
 @media (min-width: 1280px) {
   :root { --side: 228px; }
-  .mast h1 { position: fixed; z-index: 15; left: 28px; top: 26px; font: 400 21px/36px var(--serif); }
-  .tabs { padding: 92px 14px 24px; }
-  .tabs button { flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 50px; padding: 0 14px; font-size: 15.5px; }
-  .tabs button[aria-pressed="true"]::before { left: -14px; top: 11px; bottom: 11px; }
+  .mast h1 { position: fixed; z-index: 15; left: 28px; top: 34px; font: 400 33px/1.06 var(--serif); }
+  .und { padding-bottom: 15px; } .und em::before { content: "\A"; white-space: pre; } .und em { font-size: .7em; } .und { font-size: 33px; }
+  .tabs { gap: 8px; padding: 120px 20px 60px 26px; }
+  .tabs button { flex-direction: row; justify-content: flex-start; gap: 15px; min-height: 58px; padding: 0; font: 400 18px/1 var(--serif); letter-spacing: .01em; }
+  .tabs button[aria-pressed="true"] { font-weight: 400; }
   body.view-diario .controls { margin-top: 2px; }
-  .ubk { left: 14px; width: calc(var(--side) - 28px); min-height: 50px; flex-direction: row; justify-content: flex-start; gap: 14px; padding: 0 14px; font-size: 15.5px; }
 }
+@keyframes threadl { 0%, 35% { transform: translate3d(0, -100%, 0); } 90%, 100% { transform: translate3d(0, 460%, 0); } }
 /* ================= opening screen: notes that part and leave the gold DT ================= */
 .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: grid; place-items: center; background: radial-gradient(75% 48% at 50% 44%, #123525, #071a11 58%, #030b07); cursor: pointer; }
 .in-notes { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .intro.ready .in-notes { opacity: 1; }
@@ -2799,20 +2800,15 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   // ---------- "Desfazer" (undo) for a few seconds after a change ----------
   const undoEl = document.createElement("div"); undoEl.className = "undo"; undoEl.hidden = true; undoEl.setAttribute("role", "status"); document.body.appendChild(undoEl);
   let undoFn = null, undoT = null;
-  // computer only: every change stays in a list, so it can be taken back later (button in the menu, or Ctrl+Z)
+  // computer only: every change stays in a list, so it can be taken back later (Ctrl+Z)
   const undoList = []; let undoing = false;
   const isPC = () => window.matchMedia("(min-width: 1000px)").matches;
-  const undoBtn = document.createElement("button"); undoBtn.type = "button"; undoBtn.className = "ubk"; undoBtn.disabled = true; undoBtn.title = "Desfazer a última alteração (Ctrl + Z)";
-  undoBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5 4 10l4.5-4.5"/><path d="M4 10h10a5.5 5.5 0 0 1 0 11h-3"/></svg><span>Voltar atrás</span>';
-  document.body.appendChild(undoBtn);
-  const undoMark = () => { undoBtn.disabled = !undoList.length; };
   function undoLast() {
-    const it = undoList.pop(); undoMark(); if (!it) return;
+    const it = undoList.pop(); if (!it) return;
     hideUndo(); undoing = true; try { it.fn(); } finally { undoing = false; }
     clearTimeout(undoT); undoFn = null; undoEl.innerHTML = "<span></span>"; undoEl.firstChild.textContent = "Desfeito: " + it.text; undoEl.style.paddingRight = "16px"; undoEl.hidden = false;
     requestAnimationFrame(() => undoEl.classList.add("on")); undoT = setTimeout(hideUndo, 3500);
   }
-  undoBtn.addEventListener("click", undoLast);
   document.addEventListener("keydown", e => {
     if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== "z" || !isPC() || !undoList.length) return;
     const a = document.activeElement;
@@ -2820,14 +2816,14 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     e.preventDefault(); undoLast();
   });
   function pushUndo(text, fn) {
-    if (!undoing) { undoList.push({ text, fn }); if (undoList.length > 60) undoList.shift(); undoMark(); }
+    if (!undoing) { undoList.push({ text, fn }); if (undoList.length > 60) undoList.shift(); }
     undoEl.style.paddingRight = "";
     undoFn = fn; undoEl.innerHTML = '<span></span><button type="button">Desfazer</button>'; undoEl.firstChild.textContent = text; undoEl.hidden = false;
     requestAnimationFrame(() => undoEl.classList.add("on"));
     clearTimeout(undoT); undoT = setTimeout(hideUndo, 6000);
   }
   function hideUndo() { undoEl.classList.remove("on"); undoFn = null; setTimeout(() => { if (!undoEl.classList.contains("on")) undoEl.hidden = true; }, 260); }
-  undoEl.addEventListener("click", e => { if (!e.target.closest("button") || !undoFn) return; const f = undoFn; hideUndo(); { const i = undoList.findIndex(x => x.fn === f); if (i >= 0) undoList.splice(i, 1); undoMark(); } undoing = true; try { f(); } finally { undoing = false; } });
+  undoEl.addEventListener("click", e => { if (!e.target.closest("button") || !undoFn) return; const f = undoFn; hideUndo(); { const i = undoList.findIndex(x => x.fn === f); if (i >= 0) undoList.splice(i, 1); } undoing = true; try { f(); } finally { undoing = false; } });
   const snapD = (s, id) => ({ ...entry(s, id) });
   const restoreD = (s, id, p) => setEntry(s, id, { tp: p.tp, sl: p.sl, be: p.be || 0, note: p.note, off: p.off, risk: p.risk, com: p.com || 0, coms: p.coms || [] });
   const dayName = id => { const [y, m, d] = id.split("-").map(Number); return d + " " + MON3[m - 1]; };
