@@ -356,6 +356,7 @@
   }
   function holidayInfo(e) {
     if (e.impact === "Holiday" || /holiday/i.test(e.title)) {
+      if (e.country && e.country !== "USD") return { en: e.title, pt: "Feriado (" + bank(e.country)[1] + ")", what: "É feriado e os bancos desse país estão fechados.", mkt: "Há menos gente a negociar " + bank(e.country)[2] + ", por isso pode mexer pouco ou dar saltos estranhos." };
       const h = holidayOf(e.day);
       return h || { en: e.title, pt: "Feriado nos EUA", what: "É feriado nos Estados Unidos. Os bancos estão fechados.", mkt: HOL_MKT_CLOSED };
     }
@@ -393,6 +394,8 @@
   // on a weekend the week that is about to start is the useful one
   const ffNow = () => { const k = dayKey(new Date()), w = wdOf(k); return keyAdd(k, w === 0 ? 1 : w === 6 ? 2 : 1 - w); };
   const FOLD = '<svg viewBox="0 0 16 13" aria-hidden="true"><path d="M1.2 0h4.6l1.6 1.8h7.4c.7 0 1.2.5 1.2 1.2v8.8c0 .7-.5 1.2-1.2 1.2H1.2C.5 13 0 12.5 0 11.800V1.2C0 .5.5 0 1.200 0z"/></svg>';
+  // the same news in plain Portuguese, under its Forex Factory name
+  const ptSub = (e, hol) => { const hi = hol ? holidayInfo(e) : null, n = hol ? (hi && hi.pt) || "Feriado" : /economic projections/i.test(e.title) ? "Previsões do banco central" : explain(e).name.replace(/\s*\([A-Z]+\)$/, ""); return n && n !== e.title ? "<small>" + esc(n) + "</small>" : ""; };
   function ffHtml(evs, now, todayK, nx) {
     const cur = ffNow(), mon = ffMon || cur, by = {}; for (const e of evs) (by[e.day] = by[e.day] || []).push(e);
     const d1 = new Date(mon + "T12:00:00Z"), d5 = new Date(keyAdd(mon, 4) + "T12:00:00Z"), M = d => MONTHS[d.getUTCMonth()], same = d1.getUTCMonth() === d5.getUTCMonth();
@@ -400,22 +403,22 @@
     if (ffAll) for (const e of mine) (by[e.day] = by[e.day] || []).push(e);
     const name = mon === cur ? ([0, 6].includes(wdOf(todayK)) ? "Próxima semana" : "Esta semana") : mon === keyAdd(cur, 7) ? "Semana seguinte" : mon === keyAdd(cur, -7) ? "Semana anterior" : "Semana";
     const lgd = '<div class="ff-k"><span>' + FOLD + 'forte</span>' + (ffAll && mine.length ? '<span class="m">' + FOLD + 'média</span><span class="l">' + FOLD + 'fraca</span>' : '') + '<span class="h">' + FOLD + 'feriado</span></div>' + (mine.length ? '<button type="button" class="ff-all" data-ffall="1" aria-pressed="' + ffAll + '">' + (ffAll ? 'Ver só as fortes' : 'Ver também as médias e fracas (' + mine.length + ')') + '</button>' : '');
-    let h = '<section><div class="ffb"><div><b>' + name + '</b><small>' + d1.getUTCDate() + (same ? "" : " de " + M(d1)) + " a " + d5.getUTCDate() + " de " + M(d5) + " " + d5.getUTCFullYear() + '</small></div><div>' + (mon === cur ? '' : '<button type="button" class="ffn" data-ffw="0">Hoje</button>') + '<button type="button" data-ffw="-7" aria-label="Semana anterior">‹</button><button type="button" data-ffw="7" aria-label="Semana seguinte">›</button></div></div>' +
-      '<div class="ff"><div class="ff-h"><span>Hora</span><span>Moeda</span><span></span><span>Notícia</span><span>Atual</span><span>Prev.</span><span>Ant.</span></div>';
+    let h = '<section class="ffw"><div class="ffb"><div><b>' + name + '</b><small>' + d1.getUTCDate() + (same ? "" : " de " + M(d1)) + " a " + d5.getUTCDate() + " de " + M(d5) + " " + d5.getUTCFullYear() + '</small></div><div>' + (mon === cur ? '' : '<button type="button" class="ffn" data-ffw="0">Hoje</button>') + '<button type="button" data-ffw="-7" aria-label="Semana anterior">‹</button><button type="button" data-ffw="7" aria-label="Semana seguinte">›</button></div></div>' +
+      '<div class="ff' + (!isAll() && curSet.length === 1 ? " one" : "") + '"><div class="ff-h"><span>Hora</span><span>Moeda</span><span></span><span>Notícia</span><span>Saiu</span><span>Previsto</span><span>Antes</span></div>';
     for (let i = 0; i < 7; i++) {
       const k = keyAdd(mon, i), l = (by[k] || []).slice().sort((a, b) => a.d - b.d); if (i > 4 && !l.length) continue;
-      h += '<div class="ff-day' + (k === todayK ? " now" : "") + '">' + cap(["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"][wdOf(k)]) + ", " + (+k.slice(8)) + " de " + MONTHS[+k.slice(5, 7) - 1] + (k === todayK ? "<span>hoje</span>" : "") + '</div>';
-      if (!l.length) { h += '<div class="ff-0">' + (ffAll ? 'Sem notícias' : 'Sem notícias fortes') + '</div>'; continue; }
+      h += '<div class="ff-day' + (k === todayK ? " now" : "") + '"><b>' + ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"][wdOf(k)] + '</b>' + (k === todayK ? "<span>hoje</span>" : "") + '</div>';
+      if (!l.length) { h += '<div class="ff-0">' + (ffAll ? 'sem notícias' : 'sem notícias fortes') + '</div>'; continue; }
       let pt = "";
       for (const e of l) {
         const hol = e.impact === "Holiday", tm = hol ? "Dia" : timeOf(e), v = hol ? null : verdict(e), fx = v && v.dir !== "eq" ? explain(e).fx : null, good = fx ? (v.dir === "up") !== !!fx.inv : null;
         const lo = e.impact === "Medium" || e.impact === "Low", tag = lo ? 'div' : 'button';
-        h += '<' + tag + (lo ? '' : ' type="button"') + ' class="ff-r' + (lo ? (e.impact === "Medium" ? " m" : " l") : '') + (hol ? " hol" : "") + (nx && e.i === nx.i ? " next" : "") + (e.d.getTime() < now && !hol ? " past" : "") + '"' + (lo ? '' : ' data-ev="' + e.i + '"') + '><time>' + (tm === pt ? "" : esc(tm)) + '</time><span class="c">' + esc(e.country) + '</span>' + FOLD + '<span class="t">' + esc(e.title) + '</span>' +
-          (hol ? '' : '<span class="a' + (good == null ? "" : good ? " up" : " dn") + '">' + esc(e.actual || (e.forecast && e.d.getTime() < now ? "—" : "")) + '</span><span>' + esc(e.forecast || "") + '</span><span>' + esc(e.previous || "") + '</span>') + '</' + tag + '>';
+        h += '<' + tag + (lo ? '' : ' type="button"') + ' class="ff-r' + (lo ? (e.impact === "Medium" ? " m" : " l") : '') + (hol ? " hol" : e.actual || e.forecast || e.previous ? "" : " nov") + (nx && e.i === nx.i ? " next" : "") + (e.d.getTime() < now && !hol ? " past" : "") + '"' + (lo ? '' : ' data-ev="' + e.i + '"') + '><time>' + (tm === pt ? "" : esc(tm)) + '</time><span class="c">' + esc(e.country) + '</span>' + FOLD + '<span class="t">' + esc(e.title) + ptSub(e, hol) + '</span>' +
+          (hol || !(e.actual || e.forecast || e.previous) ? '' : '<span class="a' + (good == null ? "" : good ? " up" : " dn") + '">' + esc(e.actual || (e.forecast && e.d.getTime() < now ? "—" : "")) + '</span><span>' + esc(e.forecast || "") + '</span><span>' + esc(e.previous || "") + '</span>') + '</' + tag + '>';
         pt = tm;
       }
     }
-    return h + '</div>' + lgd + '</section>';
+    return h + '</div><div class="ff-f">' + lgd + '</div></section>';
   }
 
   // ---------- render ----------
@@ -453,12 +456,11 @@
       const k = vy + "-" + String(vm + 1).padStart(2, "0") + "-" + String(dnum).padStart(2, "0");
       const list = byDay[k] || [], hol = list.length && list.every(e => e.impact === "Holiday");
       const strong = list.filter(e => e.impact !== "Holiday");
-      const cls = (i % 7 >= 5 ? " we" : "") + (k < todayK ? " past" : "") + (hol ? " hol" : "") + (k === todayK ? " today" : "") + (sel === k ? " sel" : "");
+      const cls = (i % 7 >= 5 ? " we" : "") + (k < todayK ? " past" : "") + (hol ? " hol" : "") + (list.length ? " has" : "") + (k === todayK ? " today" : "") + (sel === k ? " sel" : "");
       const kinds = [...new Set(list.map(e => e.k))];
       h += '<button type="button" class="nw-d' + cls + '" data-day="' + k + '" aria-label="' + dnum + ' de ' + MONTHS[vm] + (list.length ? ", " + (hol ? "feriado" : strong.length + " notícias fortes") : ", sem notícias") + '"><span class="dn">' + dnum + (strong.length ? '<em>' + strong.length + '</em>' : '') + '</span>';
       if (hol) h += '<span class="ics">' + US_FLAG + '</span>';
-      else if (kinds.length) h += '<span class="ics">' + kinds.slice(0, 3).map(kk => '<span class="chip" title="' + KIND_NAME[kk] + '">' + icon(kk) + '</span>').join("") + (kinds.length > 3 ? '<span class="more">+' + (kinds.length - 3) + '</span>' : '') + '</span>';
-      if (list.length) { const hi = hol ? holidayInfo(list[0]) : null; h += '<span class="lbl">' + esc(hol ? (hi ? hi.en : "Holiday") : strong[0].title) + '</span>'; }
+      else if (kinds.length) h += '<span class="ics">' + kinds.slice(0, 2).map(kk => '<span class="chip" title="' + KIND_NAME[kk] + '">' + icon(kk) + '</span>').join("") + (kinds.length > 2 ? '<span class="more">+' + (kinds.length - 2) + '</span>' : '') + '</span>';
       h += '</button>';
     }
     h += '</div><details class="nw-lgd"><summary>O que quer dizer cada símbolo</summary><div class="nw-legend">' + ["infl", "jobs", "bank", "talk", "shop", "gdp", "pmi"].map(kk => '<span><span class="chip">' + icon(kk) + '</span>' + KIND_NAME[kk] + '</span>').join("") + '<span>' + US_FLAG + 'Feriado</span></div></details></section>';
@@ -520,7 +522,7 @@
     if (hi) {
       // holidays, clock change, elections: say what the day is and what it does to the market
       const hol = e.impact === "Holiday" || /holiday/i.test(e.title);
-      return '<article class="nw-ev' + (hol ? " hol" : "") + '" style="animation-delay:' + (n * 60) + 'ms;--kc:' + (KIND_COL[e.k] || "#9C8B90") + '"><div class="row"><span class="bubble">' + icon(e.k) + '</span><div><div class="meta">' + CLOCK + '<b>' + esc(timeOf(e)) + '</b> · ' + esc(hol ? "Feriado nos EUA" : KIND_NAME[e.k]) + '</div><h4>' + esc(hi.en) + '</h4><div class="orig">' + esc(hi.pt) + (hi.moved ? " (calha ao fim de semana, por isso a folga passa para este dia)" : "") + '</div></div></div>' +
+      return '<article class="nw-ev' + (hol ? " hol" : "") + '" style="animation-delay:' + (n * 60) + 'ms;--kc:' + (KIND_COL[e.k] || "#9C8B90") + '"><div class="row"><span class="bubble">' + icon(e.k) + '</span><div><div class="meta">' + CLOCK + '<b>' + esc(timeOf(e)) + '</b> · ' + esc(hol ? (e.country && e.country !== "USD" ? "Feriado" : "Feriado nos EUA") : KIND_NAME[e.k]) + '</div><h4>' + esc(hi.en) + '</h4><div class="orig">' + esc(hi.pt) + (hi.moved ? " (calha ao fim de semana, por isso a folga passa para este dia)" : "") + '</div></div></div>' +
         '<div class="exp open"><div><h5>O que é</h5><p>' + esc(hi.what) + '</p><h5>O que acontece no mercado</h5><p>' + esc(hi.mkt) + '</p></div></div></article>';
     }
     const x = explain(e), hol = e.impact === "Holiday", fx = x.fx, v = hol ? null : verdict(e);

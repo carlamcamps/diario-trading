@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="intro-nota1.webp"><link rel="preload" as="image" href="intro-nota2.webp"><link rel="preload" as="image" href="intro-nota3.webp">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="noticias.js?v=9"></script>
+<script src="noticias.js?v=10"></script>
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); }
 body { margin: 0; }
@@ -397,7 +397,20 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 .ffb { display: flex; align-items: center; justify-content: space-between; margin: 26px 0 10px; } .ffb > div:last-child { flex: none; margin-right: -12px; } .ffb b { font: 400 21px/1.2 var(--serif); color: var(--ti); display: block; } .ffb small { font-size: 13px; color: var(--mu); } .ffb button { width: 44px; height: 44px; font-size: 22px; color: var(--ac2); } .ffb > div:last-child { display: flex; } .ffb .ffn { width: auto; font: 500 13.5px/1 var(--sans); padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; }
 .ff { --fg: 38px 31px 16px minmax(0, 1fr) 43px 43px 43px; font-variant-numeric: tabular-nums; margin: 0 -8px; } .ff-h, .ff-r { display: grid; grid-template-columns: var(--fg); column-gap: 5px; align-items: center; width: 100%; padding: 0 8px; } .ff-h { font-size: 11px; color: var(--mu); padding-bottom: 7px; } .ff-h span:nth-child(n+5), .ff-r > :nth-child(n+5) { text-align: right; } .ff-day { background: var(--sf2); padding: 7px 8px; font: 600 13px/1.3 var(--sans); display: flex; justify-content: space-between; } .ff-day.now { color: var(--ti); } .ff-day span { font-weight: 400; color: var(--mu); }
 .ff-r { min-height: 46px; padding-top: 6px; padding-bottom: 6px; font-size: 12.5px; line-height: 1.3; text-align: left; border-bottom: 1px solid var(--ln); } .ff-r.past { color: color-mix(in srgb, var(--tx) 78%, transparent); } .ff-r.next { background: color-mix(in srgb, var(--ac2) 14%, transparent); box-shadow: inset 3px 0 0 var(--ac2); } .ff-r time, .ff-r .c { color: var(--mu); } .ff-r .c { font-weight: 600; } .ff-r .t { font-weight: 600; font-size: 13px; overflow-wrap: break-word; } .ff-r .a { font-weight: 700; } .ff-r .a.up { color: var(--gr); } .ff-r .a.dn { color: var(--rd); } .ff-r svg { width: 16px; height: 13px; fill: #e2443b; } .ff-r.hol svg { fill: #8f9a93; } .ff-r.hol .t { grid-column: 4 / -1; text-align: left; } .ff-r.m svg, .ff-k .m svg { fill: #f0932b; } .ff-r.l svg, .ff-k .l svg { fill: #f2d024; } .ff-k { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 12.5px; color: var(--mu); } .ff-k span { display: inline-flex; align-items: center; gap: 6px; } .ff-k svg { width: 15px; height: 12px; fill: #e2443b; } .ff-k .h svg { fill: #8f9a93; } .ff-all { min-height: 44px; margin-top: 4px; font-size: 14px; color: var(--ac2); text-decoration: underline; text-underline-offset: 4px; } .ff-0 { padding: 11px 8px; font-size: 13px; color: var(--mu); }
-@media (max-width: 350px) { .ff { --fg: 34px 28px 14px minmax(0, 1fr) 37px 37px 37px; } .ff-r { font-size: 11.5px; column-gap: 4px; } .ff-r .t { font-size: 10.5px; } .ff-h { font-size: 10px; column-gap: 4px; } } @media (min-width: 700px) { .ff { --fg: 70px 60px 30px 1fr 90px 90px 90px; } .ff-r, .ff-r .t { font-size: 14.5px; } .ff-h { font-size: 13px; } }
+/* the week as one closed table */
+.ffw .ff-r.nov .t { grid-column: 4 / -1; text-align: left; } .ffw { margin: 28px 0 0; border: 1px solid color-mix(in srgb, var(--ac2) 34%, transparent); border-radius: 18px; overflow: hidden; background: var(--sf); }
+.ffw .ffb { margin: 0; padding: 6px 6px 6px 12px; background: var(--sf2); border-bottom: 1px solid color-mix(in srgb, var(--ac2) 34%, transparent); } .ffw .ffb > div:last-child { margin-right: 0; } .ffw .ffb b { font-size: 18px; } .ffw .ffb small { font-size: 12px; }
+.ffw .ff { margin: 0; } .ffw .ff-h, .ffw .ff-r { padding-left: 11px; padding-right: 11px; } .ffw .ff-h { padding-top: 6px; padding-bottom: 6px; }
+.ffw .ff-day { padding: 4px 12px; background: color-mix(in srgb, var(--sf2) 62%, var(--sf)); border-top: 1px solid var(--ln); align-items: baseline; gap: 10px; } .ffw .ff-day b { font: 600 13px/1.25 var(--sans); color: var(--ti); } .ffw .ff-0 { padding: 5px 12px 6px; font-size: 12px; line-height: 1.3; } .ffw .ff-day.now { box-shadow: inset 3px 0 0 var(--ac2); }
+.ffw .ff-r { border-bottom: 0; min-height: 38px; padding-top: 3px; padding-bottom: 3px; } .ffw .ff-r + .ff-r { border-top: 1px solid var(--ln); }
+.ffw .ff-f { padding: 7px 12px; border-top: 1px solid color-mix(in srgb, var(--ac2) 34%, transparent); } .ffw .ff-k { margin-top: 0; } .ffw .ff-all { margin: 4px 0 -8px; }
+.ff { --cv: 45px; } .ff-r .t small { display: block; font: 400 12px/1.25 var(--sans); color: var(--mu); }
+.ff.one { --fg: 38px 16px minmax(0, 1fr) var(--cv) var(--cv) var(--cv); } .ff.one .ff-h > :nth-child(2), .ff.one .ff-r .c { display: none; } .ffw .ff.one .ff-r.nov .t, .ff.one .ff-r.hol .t { grid-column: 3 / -1; }
+/* month: bigger symbols */
+@media (max-width: 860px) { .nw .nw-d { min-height: 66px; padding: 8px 2px; gap: 6px; } .nw .nw-d.past { opacity: .72; } .nw .nw-d .ics { gap: 3px; } .nw .nw-d .chip { width: 28px; height: 28px; border-radius: 9px; } .nw .nw-d .chip .ic { width: 20px; height: 20px; } .nw .nw-d .ics > svg { width: 28px; height: 20px; } .nw .nw-legend .chip { width: 28px; height: 28px; } .nw .nw-legend .chip .ic { width: 18px; height: 18px; } }
+@media (max-width: 350px) { .nw .nw-d .chip { width: 23px; height: 23px; } .nw .nw-d .chip .ic { width: 17px; height: 17px; } .nw .nw-d .ics { gap: 2px; } .ff { --cv: 41px; } .ff.one { --fg: 34px 14px minmax(0, 1fr) var(--cv) var(--cv) var(--cv); } }
+@media (min-width: 700px) { .ff.one { --fg: 70px 30px 1fr 90px 90px 90px; } }
+@media (max-width: 350px) { .ffw { margin-left: -8px; margin-right: -8px; } .ff { --fg: 34px 28px 14px minmax(0, 1fr) 37px 37px 37px; } .ff-r { font-size: 11.5px; column-gap: 4px; } .ff-r .t { font-size: 10.5px; } .ff-h { font-size: 10px; column-gap: 4px; } } @media (min-width: 700px) { .ff { --fg: 70px 60px 30px 1fr 90px 90px 90px; } .ff-r, .ff-r .t { font-size: 14.5px; } .ff-h { font-size: 13px; } }
 
 /* ---- Diário: the week as a burning fuse, gold title ---- */
 .wkline .wkl-l .now { color: var(--ac2); } .wkline .wkl-t { height: 4px; margin: 7px 6px 4px; } .wkline .wkl-f { background: linear-gradient(90deg, color-mix(in srgb, var(--ac) 45%, transparent), var(--ac)); }
@@ -422,6 +435,33 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 .view-stats .cmp-w { display: grid; grid-template-columns: minmax(0, 1fr); } .mm, .vs { width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; } .mm th, .mm td, .vs th, .vs td { padding: 12px 0; text-align: right; font-size: 14px; border-top: 1px solid var(--ln); } .mm thead th, .vs thead th { border-top: 0; padding: 0 0 8px; font-size: 12.5px; font-weight: 500; color: var(--mu); } .mm th:first-child, .vs th:first-child { text-align: left; } .mm tbody th, .vs tbody th { color: var(--tx); font-weight: 500; } .mm th:last-child, .mm td:last-child { width: 27%; } .mm b, .vs b { font: 400 18px/1.2 var(--serif); } .vs th:first-child { width: 40%; } .vs thead th { font-size: 14px; color: var(--ti); font-weight: 600; } .vs td:last-child { opacity: .8; }
 @media (min-width: 861px) { .view-stats .cmp-w > *, .view-stats .fct, .view-stats .cmr, .view-stats .mm { max-width: 760px; } }
 
+/* ================= gold lines: a quiet moving background behind every tab but the Diário. Only transforms move, so it stays light */
+@media (max-width: 370px) { body.view-cal .cal-hr .big { font-size: clamp(30px, 11vw, 40px); } }
+.silk { display: none; }
+@media (max-width: 860px) {
+  body { background: transparent; }
+  .silk { --l0: rgba(230, 189, 92, .19); --l1: rgba(240, 205, 120, .36); --l2: rgba(250, 226, 165, .62); --gl: #fff3cf; display: block; position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+  .m-claro .silk { --l0: rgba(150, 108, 24, .16); --l1: rgba(168, 122, 30, .3); --l2: rgba(190, 138, 34, .5); --gl: #c08a1e; }
+  body.view-diario .silk { display: none; }
+  .silk svg { position: absolute; left: 0; top: 0; width: 320vw; height: 20vh; will-change: transform; animation: silk var(--s) linear infinite; animation-delay: var(--w); }
+  .silk path { fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .silk .ln { position: absolute; left: 0; width: 100vw; height: 20vh; }
+  /* the gleam: a soft window slides along the line while its content stays put, so only the light travels */
+  .silk .gw { position: absolute; left: 0; top: 0; width: 46vw; height: 20vh; overflow: hidden; transform: translate3d(-46vw, 0, 0); -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%, transparent); mask-image: linear-gradient(90deg, transparent, #000 60%, transparent); animation: gleamA 45s linear var(--g) infinite; }
+  .silk .gi { position: absolute; left: 0; top: 0; transform: translate3d(46vw, 0, 0); animation: gleamB 45s linear var(--g) infinite; }
+  .silk .gi path { stroke: var(--gl); stroke-width: 1.5; }
+}
+@keyframes silk { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes gleamA { from { transform: translate3d(-46vw, 0, 0); } 11%, to { transform: translate3d(100vw, 0, 0); } }
+@keyframes gleamB { from { transform: translate3d(46vw, 0, 0); } 11%, to { transform: translate3d(-100vw, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .silk * { animation: none !important; } }
+/* ---- Conta: commission calculator ---- */
+.ccb { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; margin: 12px 0; padding: 10px 14px; border-radius: 14px; background: var(--sf); text-align: left; } .ccb b { display: block; font: 600 15px/1.3 var(--sans); } .ccb small { font-size: 13px; color: var(--mu); } .ccb i { font: 400 22px/1 var(--sans); color: var(--ac2); }
+.ccl { align-self: flex-start; min-height: 44px; font: 500 14.5px/1.2 var(--sans); color: var(--ac2); text-decoration: underline; text-underline-offset: 4px; } .ccl[hidden] { display: none; }
+.cc-say { width: 100%; margin-top: 7px; min-height: 52px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 12px; background: var(--sf); color: var(--tx); font: 400 17px/1.3 var(--sans); } .cc-say:focus { outline: 2px solid var(--ac2); outline-offset: 1px; } .cc-tip { margin: 7px 0 0; font-size: 13px; color: var(--mu); }
+.cc-out:empty { display: none; } .cc-out small { font-size: 13.5px; color: var(--mu); } .cc-out em { font-style: normal; color: var(--ye); } .cc-r { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .cc-r b { font: 400 32px/1.2 var(--serif); color: var(--ti); } .cc-r.tot { border-top: 1px solid var(--ln); padding-top: 8px; } .cc-r.tot b { font-size: 22px; }
+.cc-out ul { list-style: none; margin: 12px 0 0; padding: 0; } .cc-out li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--ln); font-size: 14.5px; } .cc-out li span { flex: 1; color: var(--mu); } .cc-out li button { width: 44px; height: 44px; margin-right: -12px; color: var(--mu); }
+#ccSave:disabled { opacity: .45; }
 /* ================= opening screen: notes that part and leave the gold DT ================= */
 .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: grid; place-items: center; background: radial-gradient(75% 48% at 50% 44%, #123525, #071a11 58%, #030b07); cursor: pointer; }
 .in-notes { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .intro.ready .in-notes { opacity: 1; }
@@ -554,6 +594,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
         <div class="calc-in"><input id="acCom" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
       </div>
     </div>
+    <button type="button" class="ccl" id="acComCalc">Calcular a comissão pelo stop</button>
     <p class="aclive" id="acLive" aria-live="polite"></p>
     <div class="ac2">
       <div>
@@ -575,6 +616,24 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
       <button type="button" class="btn" id="acCancel">Cancelar</button>
       <button type="submit" class="btn primary">Guardar</button>
     </div>
+  </form>
+</div>
+
+<div class="dlg" id="ccdlg" hidden>
+  <form class="dlg-card cc" id="ccForm" role="dialog" aria-modal="true" aria-labelledby="ccT">
+    <div><div class="sub" id="ccSub"></div><h3 id="ccT">Calculadora de comissões</h3></div>
+    <div>
+      <label for="ccSay">Diz ou escreve tudo de uma vez</label>
+      <input id="ccSay" class="cc-say" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="stop 50, foi 53,20">
+      <p class="cc-tip">Para falar, toca aqui e depois no microfone do teclado.</p>
+    </div>
+    <div class="ac2">
+      <div><label for="ccA">O stop devia ser</label><div class="calc-in"><input id="ccA" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+      <div><label for="ccB">Foi na realidade</label><div class="calc-in"><input id="ccB" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div></div>
+    </div>
+    <div class="cc-out" id="ccOut" aria-live="polite"></div>
+    <button type="button" class="ccl" id="ccMore">Juntar outro trade</button>
+    <div class="dlg-actions"><button type="button" class="btn" id="ccCancel">Cancelar</button><button type="submit" class="btn primary" id="ccSave">Guardar</button></div>
   </form>
 </div>
 
@@ -2258,6 +2317,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
         '<div class="actd-r">' + fld(tid, "fim", e.fim, "Saldo final") + fld(tid, "risco", e.risco, "Risco") + '</div>' +
         (r && r.profit != null ? '<div class="actd-p"><span>Lucro</span><b class="eu ' + cls(r.profit) + '">' + eur(r.profit) + '</b><small>' + pctS(r.pct) + '</small></div>' : '') + '</div>';
     }
+    dy += '<button type="button" class="ccb" data-comcalc="' + a + '|' + tid + '"><span><b>Calculadora de comissões</b><small>Diz o stop e quanto foi, eu faço a conta</small></span><i aria-hidden="true">›</i></button>';
     // one week, one line per day; a tap opens the day with everything else
     let wp = 0, wStart = null, wn = 0, wc = 0;
     const wkCur = iso(fullWeek(lastWeekday())[0]) === mon;
@@ -3974,6 +4034,58 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
   acdlg.addEventListener("click", e => { if (e.target === acdlg) closeAc(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !acdlg.hidden) closeAc(); });
 
+  // ---------- conta: commission from the planned stop and what it really cost ----------
+  // reads numbers from dictated Portuguese ("stop cinquenta, foi 53 e 20"); tries every reading of "e" and keeps the likeliest pair
+  const NW = { zero: 0, um: 1, dois: 2, duas: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, treze: 13, catorze: 14, quatorze: 14, quinze: 15, dezasseis: 16, dezesseis: 16, dezassete: 17, dezessete: 17, dezoito: 18, dezanove: 19, dezenove: 19, vinte: 20, trinta: 30, quarenta: 40, cinquenta: 50, sessenta: 60, setenta: 70, oitenta: 80, noventa: 90, cem: 100, cento: 100, duzentos: 200, trezentos: 300, quatrocentos: 400, quinhentos: 500, seiscentos: 600, setecentos: 700, oitocentos: 800, novecentos: 900 };
+  function sayNums(s) {
+    const tk = String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/€|\$|\beuros?\b|\bdolar(es)?\b/g, " # ").replace(/\bcentimos?\b/g, " ").replace(/\b(virgula|ponto)\b/g, " , ").match(/\d[\d.]*(?:,\d+)?|[a-z]+|#|,/g) || [];
+    const dig = x => /^\d/.test(x || ""), isN = x => dig(x) || (x in NW) || x === "mil", dec = x => /,/.test(x) || (/\.\d{1,2}$/.test(x)), dv = x => { x = x.replace(/\.$/, ""); return /,/.test(x) ? parseFloat(x.replace(/\./g, "").replace(",", ".")) : /^\d{1,3}(\.\d{3})+$/.test(x) ? parseFloat(x.replace(/\./g, "")) : parseFloat(x); };
+    const whole = i => { if (dig(tk[i])) return [dv(tk[i]), i + 1, dec(tk[i])];   // digits, or words put together
+      let v = 0, part = 0, lim = 1001, any = false;
+      for (;;) { const j = any && tk[i] === "e" ? i + 1 : i, w = tk[j]; if (w === "mil" && lim) { v += (part || 1) * 1000; part = 0; lim = 1001; i = j + 1; any = true; continue; } if (!(w in NW)) break; const n = NW[w], mag = n >= 100 ? 100 : n >= 20 ? 20 : 10; if (n >= lim || (any && n === 0)) break; part += n; lim = mag === 100 ? 100 : mag === 20 ? 10 : 0; i = j + 1; any = true; if (!lim && tk[i] !== "mil") break; }
+      return [v + part, i, false]; };
+    const outs = [];
+    (function go(i, acc) {
+      while (i < tk.length && !isN(tk[i])) i++;
+      if (i >= tk.length || acc.length > 4) { outs.push(acc); return; }
+      let [v, k, d] = whole(i); if (k <= i) { go(i + 1, acc); return; }
+      const cents = j => { const z = tk[j] === "zero" || tk[j] === "0", q = z && isN(tk[j + 1]) ? j + 1 : j, [n, e, dd] = whole(q); return dd || n >= 100 ? null : [z && q > j ? n / 100 : (dig(tk[q]) ? tk[q].length === 1 : n < 10) ? n / 10 : n / 100, e]; };
+      if (!d) { let e = k; if (tk[e] === "#") e++;
+        if (tk[e] === "e" && /^mei[ao]$/.test(tk[e + 1] || "")) { go(e + 2, acc.concat(v + .5)); return; }
+        if (tk[k] === "," && isN(tk[k + 1]) && !dec(tk[k + 1])) { const c = cents(k + 1); if (c) go(c[1], acc.concat(v + c[0])); }
+        if (tk[e] === "e" && isN(tk[e + 1])) { const [n, z, dd] = whole(e + 1); if (!dd && n < 100) go(z, acc.concat(v + n / 100)); } }
+      go(k, acc.concat(v));
+    })(0, []);
+    const r = outs.map(o => o.map(x => Math.round(x * 100) / 100)), two = r.filter(o => o.length === 2 && o[0] > 0);
+    two.sort((x, y) => { const q = o => o[1] >= o[0] ? o[1] / o[0] : 1000 + o[0] / Math.max(.01, o[1]); return q(x) - q(y); });
+    return two[0] || r.sort((x, y) => x.length - y.length)[0] || [];
+  }
+  const ccdlg = $("ccdlg"); let cc = null;
+  const ccNow = () => { const a = parseNum($("ccA").value), b = parseNum($("ccB").value); if (a == null || b == null) return null; return { a: Math.abs(a), b: Math.abs(b), v: Math.round((Math.abs(b) - Math.abs(a)) * 100) / 100 }; };
+  const ccSum = () => { const n = ccNow(); return Math.round((cc.list.reduce((s, x) => s + x.v, 0) + (n && n.v > 0 ? n.v : 0)) * 100) / 100; };
+  function ccDraw() {
+    const n = ccNow(), sum = ccSum(); let h = "";
+    if (n) h += n.v > 0 ? '<div class="cc-r"><span>Comissão</span><b>' + EUR.format(n.v) + '</b></div><small>' + EUR.format(n.b) + " − " + EUR.format(n.a) + (n.b > n.a * 2 ? '. <em>É mais do dobro do stop, confirma os números.</em>' : "") + "</small>" : '<small>' + (n.v ? "Foi " + EUR.format(-n.v) + " a menos do que o stop, por isso não há comissão a contar." : "Foi igual ao stop, por isso a comissão é zero.") + "</small>";
+    if (cc.list.length) h += '<ul>' + cc.list.map((x, i) => '<li><span>' + (x.old ? "Já guardado neste dia" : EUR.format(x.a) + " → " + EUR.format(x.b)) + '</span><b>' + EUR.format(x.v) + '</b><button type="button" data-ccdel="' + i + '" aria-label="Tirar da lista">✕</button></li>').join("") + '</ul><div class="cc-r tot"><span>Total do dia</span><b>' + EUR.format(sum) + "</b></div>";
+    $("ccOut").innerHTML = h; $("ccMore").hidden = !(n && n.v > 0); $("ccSave").disabled = !(cc.dirty || (n && n.v > 0)); $("ccSave").textContent = "Guardar " + (sum ? EUR.format(sum) : "");
+  }
+  function openCc(a, id, cur, done) {
+    const [y, m, dd] = id.split("-").map(Number), d = new Date(y, m - 1, dd); cc = { list: cur > 0 ? [{ v: cur, old: true }] : [], done, dirty: false, focus: document.activeElement };
+    $("ccSub").textContent = acName(a) + ", " + DOWL[d.getDay()].toLowerCase() + ", " + dd + " de " + MONTHS[m - 1].toLowerCase(); ["ccSay", "ccA", "ccB"].forEach(i => { $(i).value = ""; }); ccDraw(); ccdlg.hidden = false; setTimeout(() => $("ccSay").focus(), 30);
+  }
+  const closeCc = () => { ccdlg.hidden = true; const f = cc && cc.focus; cc = null; if (f && document.contains(f)) f.focus({ preventScroll: true }); };
+  $("ccSay").addEventListener("input", () => { const n = sayNums($("ccSay").value); $("ccA").value = n.length ? inVal(n[0]) : ""; $("ccB").value = n.length > 1 ? inVal(n[1]) : ""; });
+  $("ccForm").addEventListener("input", ccDraw); $("ccSay").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("ccSay").blur(); } });
+  $("ccMore").addEventListener("click", () => { const n = ccNow(); if (!n || n.v <= 0) return; cc.list.push(n); cc.dirty = true; ["ccSay", "ccA", "ccB"].forEach(i => { $(i).value = ""; }); ccDraw(); $("ccSay").focus(); });
+  $("ccOut").addEventListener("click", e => { const b = e.target.closest("[data-ccdel]"); if (!b) return; cc.list.splice(+b.dataset.ccdel, 1); cc.dirty = true; ccDraw(); });
+  $("ccForm").addEventListener("submit", ev => { ev.preventDefault(); if (!cc || $("ccSave").disabled) return; const s = ccSum(), done = cc.done; closeCc(); done(s); });
+  $("ccCancel").addEventListener("click", closeCc);
+  ccdlg.addEventListener("click", e => { if (e.target === ccdlg) closeCc(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !ccdlg.hidden) { e.stopImmediatePropagation(); closeCc(); } }, true);
+  $("acComCalc").addEventListener("click", () => { if (acKey) openCc(acKey.a, acKey.id, parseNum($("acCom").value) || 0, s => { $("acCom").value = s ? inVal(s) : ""; }); });
+  $("view").addEventListener("click", e => { const b = e.target.closest("[data-comcalc]"); if (!b) return; const [a, id] = b.dataset.comcalc.split("|");
+    openCc(a, id, centry(a, id).com || 0, s => { const p0 = { ...centry(a, id) }; setC(a, id, { com: s }); pushUndo("Comissão de " + dayName(id) + " guardada", () => { setC(a, id, p0); render(); }); render(); }); });
+
   // ---------- conta: Dias / Resumo and the week arrows ----------
   $("view").addEventListener("click", e => {
     if (e.target.closest("button[data-acmore]")) { acMore = !acMore; render(); return; }
@@ -4380,5 +4492,18 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
   if (SEASON_NOW === "natal" || SEASON_NOW === "halloween" || SEASON_NOW === "pascoa") { let mo = 0; new MutationObserver(() => { if (mo) return; mo = requestAnimationFrame(() => { mo = 0; decorateCards(); }); }).observe($("view"), { childList: true, subtree: true }); }
   // news & holidays for the * marks on Estratégia
   if (window.Noticias && window.Noticias.preload) window.Noticias.preload().then(() => { if ((tab === "diario" || tab === "stats") && !document.activeElement.matches("input")) render(); }).catch(() => {});
+})();
+</script>
+<script>
+/* gold lines: 5 single lines, far apart; every few seconds a gleam runs along one of them. Period = half the drawing, so the loop has no seam */
+(() => {
+  const T = Math.PI * 2, line = (i, top, sec, late, gleam, a, b, sd) => {
+    let d = ""; for (let x = 0; x <= 120; x++) { const u = x / 60 * T; d += (x ? "L" : "M") + (x * 5) + " " + (50 + a * Math.sin(u + sd) + b * Math.sin(2 * u + sd * 1.7)).toFixed(1); }
+    const st = [[0, 0], [.28, 0], [.42, 1], [.5, 2], [.58, 1], [.72, 0], [1, 0]].map(s => '<stop offset="' + s[0] + '" style="stop-color:var(--l' + s[1] + ')"/>').join("");
+    const svg = (inner, stroke) => '<svg viewBox="0 0 600 100" preserveAspectRatio="none">' + inner + "<path" + stroke + ' d="' + d + '"/></svg>';
+    return '<div class="ln" style="top:' + top + "vh;--s:" + sec + "s;--w:-" + late + "s;--g:" + gleam + 's">' +
+      svg('<defs><linearGradient id="slk' + i + '" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="0" x2="300" y2="0">' + st + "</linearGradient></defs>", ' stroke="url(#slk' + i + ')"') +
+      '<div class="gw"><div class="gi">' + svg("", "") + "</div></div></div>"; };
+  document.body.insertAdjacentHTML("afterbegin", '<div class="silk" aria-hidden="true">' + line(0, 0, 74, 0, 11, 26, 9, .3) + line(1, 19, 92, 58, 29, 30, 7, 1.6) + line(2, 38, 80, 31, 2, 24, 11, 3.1) + line(3, 57, 98, 80, 38, 31, 6, 4.4) + line(4, 75, 86, 12, 20, 25, 9, 5.6) + "</div>");
 })();
 </script>
