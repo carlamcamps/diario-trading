@@ -74,7 +74,7 @@ html.m-claro:has(body.night) { --bg: #f1f0ea; }
 html.m-preto:has(body.night) { --bg: #060707; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { background: var(--bg); color: var(--tx); font: 400 15px/1.45 var(--sans); -webkit-text-size-adjust: 100%; scrollbar-color: var(--sf2) transparent; }
-body { background: var(--bg); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); min-height: calc(100vh + env(safe-area-inset-top, 0px)); -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 h1, h2, h3, h4, h5, p, ol, ul { margin: 0; }
@@ -409,7 +409,8 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 .view-news .nw-hero .nw-first { margin-top: 24px; } .view-news .nw-hero .nw-cur { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 14px 0 0; padding: 0; overflow: visible; } .view-news .nw-cur button { justify-content: center; min-height: 44px; padding: 0 6px; } @media (max-width: 350px) { .view-news .nw-cur button { font-size: 12.5px; } } @media (max-width: 860px) { .view-news .nw-fil { margin: -56px 0 0 auto; } } @media (min-width: 861px) { .view-news .nw-hero .nw-cur { max-width: 620px; } .nw-fil { margin-top: 12px; } }
 /* ---- Conta entrance: one still screen on the phone ---- */
 @media (max-width: 860px) and (min-height: 520px) {
-  html:has(body.ac-home) { overflow: hidden; overscroll-behavior: none; } body.ac-home { position: fixed; inset: 0; width: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+  /* the page must stay a little taller than the screen: on the iPhone a page that is fixed, or too short, pushes the bottom bar up. The finger is stopped in the script instead */
+  html:has(body.ac-home) { overscroll-behavior: none; scrollbar-width: none; } html:has(body.ac-home)::-webkit-scrollbar { display: none; } body.ac-home { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 2px); overscroll-behavior: none; } body.ac-home .page { touch-action: none; }
   body.ac-home .achome { --cw: min(300px, 82vw); gap: 20px; padding: 14px 0 18px; min-height: 0; }
 }
 /* ---- Notícias: the full calendar opens on request ---- */
@@ -3844,6 +3845,13 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
   }
   new MutationObserver(fitConta).observe($("view"), { childList: true });
   window.addEventListener("resize", fitConta);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fitConta);
+  const contaStill = () => document.body.classList.contains("ac-home") && window.matchMedia("(max-width: 860px) and (min-height: 520px)").matches;
+  document.addEventListener("touchmove", e => { if (contaStill() && e.cancelable && !e.target.closest("[role=dialog]")) e.preventDefault(); }, { passive: false });
+  // the iPhone may settle the bar a moment after the screen changes: measure again
+  const settleConta = () => { if (!contaStill()) return; if (window.scrollY) window.scrollTo(0, 0); fitConta(); };
+  new MutationObserver(() => { if (contaStill()) { settleConta(); setTimeout(settleConta, 120); setTimeout(settleConta, 500); } }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("pageshow", settleConta); document.addEventListener("visibilitychange", () => { if (!document.hidden) settleConta(); });
   function setTab(t) { tab = t; try { localStorage.setItem(LS_TAB, t); } catch (_) {} render(); }
 
   // ---------- day dialog (note + day off) ----------
