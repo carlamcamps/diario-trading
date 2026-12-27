@@ -363,7 +363,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 @media (max-width: 860px) {
   body:not(.view-diario) .ticker, body:not(.view-diario) #wkTop, body:not(.view-diario) .mast h1, body:not(.view-diario) .seg3, body:not(.view-diario) .segsub, body:not(.view-diario) .pairs, body:not(.view-diario) #today, body:not(.view-diario) .turnbar, body.ac-conta .ptitle, body.ac-home .ptitle { display: none !important; }
   body:not(.view-diario) .ptitle { display: block; font: 400 34px/44px var(--serif); color: var(--ti); margin: 18px 0 4px; }
-  body:not(.view-diario) .content { padding-top: env(safe-area-inset-top); }
+  body:not(.view-diario) .content { padding-top: 0; } /* the space for the island is already on :root */
   body.view-stats .controls, body.view-cal .controls { justify-content: space-between; flex-wrap: nowrap; margin: 8px 0 6px; gap: 0; } body.view-stats .srchbtn, body.view-cal .srchbtn { top: -50px; right: -8px; }
   body:not(.view-diario) .psel { position: relative; order: -1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 15px/1 var(--sans); color: var(--tx); min-width: 0; } .psel span { white-space: nowrap; border-bottom: 1px solid var(--ac2); padding-bottom: 4px; } .psel svg { width: 12px; height: 12px; fill: none; stroke: var(--ac2); stroke-width: 1.6; } .psel select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 16px; cursor: pointer; } .psel select option { color: #111; background: #fff; } .psel:focus-within { outline: 2px solid var(--ac2); outline-offset: 2px; border-radius: 6px; }
   body.view-stats .mlbtn, body.view-cal .mlbtn { font: 500 15px/1 var(--sans); color: var(--tx); min-height: 44px; margin: 0 0 0 auto; padding: 0; white-space: nowrap; letter-spacing: 0; } body.view-stats .circ, body.view-cal .circ { background: none; width: 34px; height: 44px; color: var(--ac2); font-size: 21px; } body.view-stats #prev, body.view-cal #prev { margin-left: auto; } body.view-stats .mlbtn, body.view-cal .mlbtn { margin-left: 0; } body.per-all .circ { visibility: hidden; width: 0 !important; }
@@ -411,7 +411,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 @media (max-width: 860px) and (min-height: 520px) {
   /* the page must stay a little taller than the screen: on the iPhone a page that is fixed, or too short, pushes the bottom bar up. The finger is stopped in the script instead */
   html:has(body.ac-home) { overscroll-behavior: none; scrollbar-width: none; } html:has(body.ac-home)::-webkit-scrollbar { display: none; } body.ac-home { min-height: calc(100vh + env(safe-area-inset-top, 0px) + 2px); overscroll-behavior: none; } body.ac-home .page { touch-action: none; }
-  body.ac-home .achome { --cw: min(300px, 82vw); gap: 20px; padding: 14px 0 18px; min-height: 0; }
+  body.ac-home .achome { --cw: max(min(300px, 82vw), min(330px, 77vw)); justify-content: flex-start; gap: 20px; padding: 14px 0 18px; min-height: 0; }
 }
 /* ---- Notícias: the full calendar opens on request ---- */
 .nw-full { margin-top: 26px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 12px); } .nw-tog { width: 100%; min-height: 64px; padding: 12px 18px; border-radius: 14px; background: var(--sf); display: flex; align-items: center; justify-content: space-between; text-align: left; } .nw-tog b { display: block; font: 400 20px/1.25 var(--serif); color: var(--ti); } .nw-tog small { font-size: 13px; color: var(--mu); } .nw-tog i { width: 10px; height: 10px; border: solid var(--ac2); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s; } .nw-tog[aria-expanded="true"] i { transform: translateY(3px) rotate(225deg); } .nw-full .nw-bar { margin: 20px 0 10px; } .nw .nw-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
@@ -4214,7 +4214,7 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
     tb.addEventListener("scroll", edge, { passive: true }); window.addEventListener("resize", edge);
     setTimeout(() => { const a = tb.querySelector('[aria-pressed="true"]'); if (a && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = a.offsetLeft - tb.clientWidth / 2 + a.offsetWidth / 2; edge(); }, 0);
   })();
-  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) { eyeOn.clear(); if (b.dataset.view === "acct") { acMode = "home"; acMore = false; } setTab(b.dataset.view); b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } });
+  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button[data-view]"); if (b) { eyeOn.clear(); if (b.dataset.view === "acct") { acMode = "home"; acMore = false; } setTab(b.dataset.view); window.scrollTo(0, 0); b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } });
   $("view").addEventListener("keydown", e => { const mo = e.target.closest(".cmood"); if (mo && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); openMood(mo, mo.dataset.mood); } }, true);
   // year calendar: show the day's result in the line above the months (hover on a computer, tap on a phone)
   const pkShow = el => {
