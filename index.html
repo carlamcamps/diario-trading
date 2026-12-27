@@ -481,18 +481,12 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   .content > .gut, #wkTop { width: 100%; max-width: 2160px; margin-inline: auto; }
   .undo { left: calc(50% + var(--side) / 2); }
   /* the menu: a bar on the left, same look as the phone's bottom bar */
-  .tabs { position: fixed; z-index: 14; left: 0; right: auto; top: 0; bottom: 0; width: var(--side); height: auto; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 26px 8px; background: linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 16px), linear-gradient(170deg, color-mix(in srgb, var(--sf2) 78%, var(--nv)), var(--nv) 58%); border: 0; border-radius: 0; overflow: hidden; }
-  .m-claro .tabs { background: linear-gradient(90deg, rgba(16, 50, 33, .07), transparent 16px), linear-gradient(170deg, var(--sf2), var(--nv) 58%); }
-  /* the gold thread on the edge, with a light going down it now and then */
-  .tabs { --th: #e6bd5c; --thl: #fff3cf; } .m-claro .tabs { --th: #b98a2a; --thl: #ffe08a; }
-  .tabs::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, color-mix(in srgb, var(--th) 40%, transparent), var(--th) 50%, color-mix(in srgb, var(--th) 40%, transparent)); }
-  .tabs::after { content: ""; position: absolute; right: 0; top: 0; width: 2px; height: 22vh; background: linear-gradient(180deg, transparent, var(--thl), transparent); transform: translate3d(0, -100%, 0); animation: threadl 9s ease-in-out infinite; }
-  .tabs button { position: relative; flex: none; flex-direction: column; justify-content: center; gap: 7px; min-height: 72px; padding: 0 4px; border-radius: 12px; font: 500 12px/1 var(--sans); color: var(--mu); transition: color .2s; }
-  /* icons in thin gold medallions */
-  .tabs svg { box-sizing: border-box; width: 42px; height: 42px; padding: 10px; border-radius: 50%; stroke-width: 1.5; color: var(--ac2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--th) 38%, transparent); transition: box-shadow .2s; }
-  .tabs button:hover { color: var(--tx); filter: none; } .tabs button:hover svg { box-shadow: inset 0 0 0 1px var(--th); }
-  .tabs button[aria-pressed="true"] { background: none; color: var(--ti); font-weight: 600; }
-  .tabs button[aria-pressed="true"] svg { background: var(--acg); color: var(--on); box-shadow: 0 0 0 3px var(--nv), 0 0 0 4px var(--th), 0 0 20px color-mix(in srgb, var(--th) 30%, transparent); }
+  .tabs { position: fixed; z-index: 14; left: 0; right: auto; top: 0; bottom: 0; width: var(--side); height: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 26px 8px; background: var(--nv); border: 0; border-right: 1px solid var(--ln); border-radius: 0; overflow: visible; }
+  .tabs button { position: relative; flex: none; flex-direction: column; justify-content: center; gap: 6px; min-height: 64px; padding: 0 4px; border-radius: 12px; font: 500 12px/1 var(--sans); color: var(--mu); }
+  .tabs svg { width: 24px; height: 24px; }
+  .tabs button:hover { background: var(--sf); color: var(--tx); filter: none; }
+  .tabs button[aria-pressed="true"] { background: none; color: var(--ac2); font-weight: 600; }
+  .tabs button[aria-pressed="true"]::before { content: ""; position: absolute; left: -8px; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; background: var(--ac2); }
   .und i { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; overflow: hidden; pointer-events: none; }
   /* top of each tab: on the phone only the Diário has the ticker and the week line; the same here */
   body:not(.view-diario) .ticker, body:not(.view-diario) #wkTop, body:not(.view-diario) .seg3, body:not(.view-diario) .segsub, body:not(.view-diario) .pairs, body:not(.view-diario) #today, body:not(.view-diario) .turnbar, body.ac-conta .ptitle, body.ac-home .ptitle { display: none !important; }
@@ -579,14 +573,12 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
 @media (min-width: 1000px) and (max-width: 1279.98px) { body:not(.view-diario) .mast h1 { display: none; } }
 @media (min-width: 1280px) {
   :root { --side: 228px; }
-  .mast h1 { position: fixed; z-index: 15; left: 28px; top: 34px; font: 400 33px/1.06 var(--serif); }
-  .und { padding-bottom: 15px; } .und em::before { content: "\A"; white-space: pre; } .und em { font-size: .7em; } .und { font-size: 33px; }
-  .tabs { gap: 8px; padding: 120px 20px 60px 26px; }
-  .tabs button { flex-direction: row; justify-content: flex-start; gap: 15px; min-height: 58px; padding: 0; font: 400 18px/1 var(--serif); letter-spacing: .01em; }
-  .tabs button[aria-pressed="true"] { font-weight: 400; }
+  .mast h1 { position: fixed; z-index: 15; left: 28px; top: 26px; font: 400 21px/36px var(--serif); }
+  .tabs { padding: 92px 14px 24px; }
+  .tabs button { flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 50px; padding: 0 14px; font-size: 15.5px; }
+  .tabs button[aria-pressed="true"]::before { left: -14px; top: 11px; bottom: 11px; }
   body.view-diario .controls { margin-top: 2px; }
 }
-@keyframes threadl { 0%, 35% { transform: translate3d(0, -100%, 0); } 90%, 100% { transform: translate3d(0, 460%, 0); } }
 @keyframes divl { to { background-position: 0 90vh; } }
 /* ================= opening screen: notes that part and leave the gold DT ================= */
 .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; display: grid; place-items: center; background: radial-gradient(75% 48% at 50% 44%, #123525, #071a11 58%, #030b07); cursor: pointer; }
