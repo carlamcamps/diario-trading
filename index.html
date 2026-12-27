@@ -464,7 +464,10 @@ body.ac-home .controls, body.ac-conta .controls, body.ac-pag .controls, body.ac-
 .cc-mic.on { border-color: var(--ac2); } .cc-mic.on i { animation: ccmic 1.6s ease-out infinite; } @keyframes ccmic { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ac2) 60%, transparent); } to { box-shadow: 0 0 0 16px transparent; } } @media (prefers-reduced-motion: reduce) { .cc-mic.on i { animation: none; } }
 .cc-tip:empty, .cc-out:empty { display: none; } .cc-out small { font-size: 13.5px; color: var(--mu); } .cc-out em { font-style: normal; color: var(--ye); } .cc-r { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .cc-r b { font: 400 32px/1.2 var(--serif); color: var(--ti); }
 .cc-out ul { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .cc-out li { display: flex; align-items: center; gap: 7px; min-height: 44px; padding-left: 13px; border-radius: 12px; background: var(--sf2); font-size: 16px; } .cc-out li span { color: var(--ac2); font-size: 14px; } .cc-out li.w { box-shadow: inset 0 0 0 1px var(--ye); } .cc-out li button { width: 40px; height: 44px; color: var(--mu); } .cc-ok { color: var(--gr); font-size: 14.5px; margin: 8px 0 0; }
-#ccSave:disabled { opacity: .45; } body:has(#ccdlg:not([hidden])) .undo { visibility: hidden; }
+#ccSave:disabled { opacity: .45; }
+/* ---- Conta: the days of the week in colour, like the Calendario ---- */
+.acwk .acd { width: calc(100% + 16px); margin: 0 -8px 5px; padding: 0 10px; border-top: 0; border-radius: 11px; box-shadow: inset 0 0 0 1px var(--ln); } .acwk .acd.k-pos, .acwk .acd.k-neg, .acwk .acd.k-zero, .acwk .acd.k-off { box-shadow: none; } .acd.k-pos { background: var(--cpos); } .acd.k-neg { background: var(--cneg); } .acd.k-zero { background: var(--czer); } .acd.k-off { background: var(--coff); }
+.acwk .acd.today { box-shadow: inset 0 0 0 1.5px var(--ac2); } .acd.k-pos small, .acd.k-neg small, .acd.k-zero small { color: var(--tx); opacity: .85; } .acd.k-pos .acd-p b, .acd.k-neg .acd-p b, .acd.k-zero .acd-p b, .acd.k-pos .acd-d, .acd.k-neg .acd-d, .acd.k-zero .acd-d { color: var(--tx); } .acoff { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; } .acoff input { width: 22px; height: 22px; accent-color: var(--ac2); } body:has(#ccdlg:not([hidden])) .undo { visibility: hidden; }
 /* ---- Estatisticas: fainter threads, so the text reads better ---- */
 body.view-stats .silk { opacity: .5; }
 /* ---- Diario: underline under the title, with a light passing along it ---- */
@@ -735,6 +738,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
       </div>
     </div>
     <p class="achelp">Saldo inicial vazio = saldo final do dia anterior. A comissão fica só registada, não é descontada do lucro. Depósitos e levantamentos não contam como lucro.</p>
+    <label class="acoff"><input type="checkbox" id="acOff"><span id="acOffT">Não operei neste dia</span></label>
     <div>
       <label for="acNote">Nota do dia</label>
       <textarea id="acNote" placeholder="Como correu o dia na conta…"></textarea>
@@ -2320,12 +2324,12 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   const AC_VIEWS = ["fusion", "prop", "tudo"];
   try { const v = localStorage.getItem(LS_AC); if (AC_VIEWS.includes(v)) acView = v; } catch (_) {}
   let cstore = accBag(() => new Map());
-  const CEMPTY = { inicio: null, fim: null, risco: null, dep: 0, lev: 0, com: 0, nota: "" };
+  const CEMPTY = { inicio: null, fim: null, risco: null, dep: 0, lev: 0, com: 0, off: false, nota: "" };
   const centry = (a, id) => cstore[a].get(id) || CEMPTY;
-  const cIsEmpty = e => e.inicio == null && e.fim == null && e.risco == null && !e.dep && !e.lev && !e.com && !e.nota;
+  const cIsEmpty = e => e.inicio == null && e.fim == null && e.risco == null && !e.dep && !e.lev && !e.com && !e.off && !e.nota;
   const numOrNull = v => (v === null || v === undefined || v === "" || !isFinite(+v)) ? null : +v;
-  const COMRE = /\s*\[comissao:([\d.]+)\]\s*$/, notaDb = e => (e.nota || "") + (e.com ? "\n[comissao:" + e.com + "]" : "");
-  const cnorm = v => ({ com: Math.max(0, +v.com || +((COMRE.exec(v.nota || "") || [])[1]) || 0), inicio: numOrNull(v.inicio), fim: numOrNull(v.fim), risco: numOrNull(v.risco), dep: Math.max(0, +v.dep || 0), lev: Math.max(0, +v.lev || 0), nota: typeof v.nota === "string" ? v.nota.replace(COMRE, "").slice(0, 4000) : "" });
+  const COMRE = /\s*\[comissao:([\d.]+)\]\s*$/, OFFRE = /\s*\[sem operar\]\s*$/, notaDb = e => (e.nota || "") + (e.com ? "\n[comissao:" + e.com + "]" : "") + (e.off ? "\n[sem operar]" : "");
+  const cnorm = v => ({ off: v.off === true || OFFRE.test(v.nota || ""), com: Math.max(0, +v.com || +((COMRE.exec(String(v.nota || "").replace(OFFRE, "")) || [])[1]) || 0), inicio: numOrNull(v.inicio), fim: numOrNull(v.fim), risco: numOrNull(v.risco), dep: Math.max(0, +v.dep || 0), lev: Math.max(0, +v.lev || 0), nota: typeof v.nota === "string" ? v.nota.replace(OFFRE, "").replace(COMRE, "").slice(0, 4000) : "" });
   function parseNum(s) {
     s = String(s || "").trim().replace(/[€\s  ]/g, ""); if (!s) return null;
     if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
@@ -2374,6 +2378,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     return { rows, ids, first, last, peak, maxDD, dep, lev, nlev };
   }
   function lastBefore(a, id, C) { let v = null; for (const k of C.ids) { if (k >= id) break; const r = C.rows.get(k); if (r.fim != null) v = r.after; else if (r.lev && v != null) v -= r.lev; } return v; }
+  const comS = v => (v > 0 ? "−" : "") + EUR.format(v);   // money the broker takes
   const eurS = v => v == null ? "—" : eur(v);
   const pctS = v => v == null ? "" : fmt1(v);
   // Conta: the days come one week at a time; charts and totals open at the end of the page
@@ -2440,7 +2445,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
       const e = centry(a, tid), r = C.rows.get(tid);
       dy += '<div class="tdc actd"><div class="tdc-h"><b>' + (tid === todayId ? "Hoje, " + DOWL[td.getDay()].toLowerCase() : DOWL[td.getDay()]) + '-feira, ' + td.getDate() + ' de ' + MONTHS[td.getMonth()].toLowerCase() + '</b><button type="button" class="nb" data-acday="' + a + '|' + tid + '" aria-label="Abrir o dia">' + PEN + '</button></div>' +
         '<div class="actd-r">' + fld(tid, "fim", e.fim, "Saldo final") + fld(tid, "risco", e.risco, "Risco") + '</div>' +
-        (r && r.profit != null ? '<div class="actd-p"><span>' + (r.profit < 0 ? "Prejuízo" : "Lucro") + '</span><b class="eu ' + cls(r.profit) + '">' + eur(r.profit) + '</b><small>' + pctS(r.pct) + '</small></div>' : '') + (r && r.com ? '<div class="actd-p"><span>Comissões</span><b class="eu">' + EUR.format(r.com) + '</b></div>' : '') + '</div>';
+        (r && r.profit != null ? '<div class="actd-p"><span>' + (r.profit < 0 ? "Prejuízo" : "Lucro") + '</span><b class="eu ' + cls(r.profit) + '">' + eur(r.profit) + '</b><small>' + pctS(r.pct) + '</small></div>' : '') + (r && r.com ? '<div class="actd-p"><span>Comissões</span><b class="eu neg">' + comS(r.com) + '</b></div>' : '') + '</div>';
     }
     dy += '<button type="button" class="ccb" data-comcalc="' + a + '|' + tid + '"><span><b>Calculadora de comissões</b><small>Diz os teus stops, eu faço a conta</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></i></button>';
     // one week, one line per day; a tap opens the day with everything else
@@ -2449,18 +2454,18 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     dy += '<div class="acwk"><div class="acwk-h"><button type="button" data-acw="-1" aria-label="Semana anterior">‹</button><div><b>Semana ' + isoWeek(wk5[0]) + '</b><span>' + weekLabel(wk5) + " " + wk5[4].getFullYear() + '</span>' +
       '</div><button type="button" data-acw="1" aria-label="Semana seguinte">›</button></div>' + (wkCur ? "" : '<button type="button" class="acnow" data-acw="0">Ir para a semana atual</button>');
     for (const d of wk5) {
-      const id = iso(d), r = C.rows.get(id), pr = r && r.profit != null;
+      const id = iso(d), r = C.rows.get(id), off = (centry(a, id).off || (entry(dk, id).off && !(r && r.com))) && !(r && r.profit != null && cls(r.profit) !== "zero"), pr = r && r.profit != null && !off, kk = off ? " k-off" : pr ? " k-" + cls(r.profit) : "";
       if (r && r.start != null && wStart == null) wStart = r.start;
       if (pr) { wp += r.profit; wn++; }
       if (r) wc += r.com;
-      const mv = r ? [r.dep ? "depósito <span class=\"eu\">" + EUR.format(r.dep) + "</span>" : "", r.lev ? "levantamento <span class=\"eu\">" + EUR.format(r.lev) + "</span>" : "", r.com ? "comissões <span class=\"eu\">" + EUR.format(r.com) + "</span>" : ""].filter(Boolean).join(", ") : "";
-      dy += '<button type="button" class="acd' + (id === todayId ? " today" : id > todayId ? " future" : "") + '" data-arow="' + a + '|' + id + '" data-acday="' + a + '|' + id + '">' +
+      const mv = r ? [off && r.fim != null ? "sem operar" : "", r.dep ? "depósito <span class=\"eu\">" + EUR.format(r.dep) + "</span>" : "", r.lev ? "levantamento <span class=\"eu\">" + EUR.format(r.lev) + "</span>" : "", r.com ? "comissões <span class=\"eu\">" + comS(r.com) + "</span>" : ""].filter(Boolean).join(", ") : "";
+      dy += '<button type="button" class="acd' + (id === todayId ? " today" : id > todayId ? " future" : "") + kk + '" data-arow="' + a + '|' + id + '" data-acday="' + a + '|' + id + '">' +
         '<span class="acd-d"><b>' + d.getDate() + '</b> ' + DOW[d.getDay()] + '</span>' +
-        '<span class="acd-s">' + (r && r.fim != null ? '<b class="eu">' + EUR.format(r.fim) + '</b>' : '<i>–</i>') + (mv ? '<small>' + mv + '</small>' : '') + '</span>' +
+        '<span class="acd-s">' + (r && r.fim != null ? '<b class="eu">' + EUR.format(r.fim) + '</b>' : off ? "" : '<i>–</i>') + (off && !(r && r.fim != null) ? '<i>Sem operar</i>' : "") + (mv ? '<small>' + mv + '</small>' : '') + '</span>' +
         '<span class="acd-p ' + (pr ? cls(r.profit) : "zero") + '">' + (pr ? '<b class="eu">' + eur(r.profit) + '</b><small>' + pctS(r.pct) + '</small>' : "") + '</span></button>';
     }
-    dy += '<div class="acwk-t"><div><b>Total da semana</b>' + (wc ? '<small>comissões <span class="eu">' + EUR.format(wc) + '</span></small>' : '') + '</div><div class="acd-p ' + (wn ? cls(wp) : "zero") + '">' + (wn ? '<b class="eu">' + eur(wp) + '</b>' + (wStart ? '<small>' + fmt1(wp / wStart * 100) + '</small>' : '') : "—") + '</div></div></div>';
-    dy += '<div class="mtotal"><div class="ml"><b>Total de ' + MONTHS[view.m] + '</b><span>' + green + (green === 1 ? ' dia verde, ' : ' dias verdes, ') + red + (red === 1 ? ' vermelho' : ' vermelhos') + (mCom ? ', comissões <span class="eu">' + EUR.format(mCom) + '</span>' : '') + '</span></div><div class="mr"><div class="mp eu ' + cls(mp) + '">' + eur(mp) + '</div>' + (mStart ? '<div class="meur ' + cls(mp) + '">' + fmt1(mp / mStart * 100) + '</div>' : '') + '</div></div>';
+    dy += '<div class="acwk-t"><div><b>Total da semana</b>' + (wc ? '<small>comissões <span class="eu">' + comS(wc) + '</span></small>' : '') + '</div><div class="acd-p ' + (wn ? cls(wp) : "zero") + '">' + (wn ? '<b class="eu">' + eur(wp) + '</b>' + (wStart ? '<small>' + fmt1(wp / wStart * 100) + '</small>' : '') : "—") + '</div></div></div>';
+    dy += '<div class="mtotal"><div class="ml"><b>Total de ' + MONTHS[view.m] + '</b><span>' + green + (green === 1 ? ' dia verde, ' : ' dias verdes, ') + red + (red === 1 ? ' vermelho' : ' vermelhos') + (mCom ? ', comissões <span class="eu">' + comS(mCom) + '</span>' : '') + '</span></div><div class="mr"><div class="mp eu ' + cls(mp) + '">' + eur(mp) + '</div>' + (mStart ? '<div class="meur ' + cls(mp) + '">' + fmt1(mp / mStart * 100) + '</div>' : '') + '</div></div>';
     // profit of each month of the year
     const pm = [];
     for (let m = 0; m < 12; m++) { let v = 0, n = 0; for (const d of weekdays(view.y, m)) { const r = C.rows.get(iso(d)); if (r && r.profit != null) { v += r.profit; n++; } } pm.push({ l: MON3[m], v, n, tip: cap(MONTHS[m]) + " " + view.y + ": " + eur(v) + (n ? " (" + n + (n === 1 ? " dia" : " dias") + ")" : "") }); }
@@ -4164,7 +4169,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     $("acTitle").textContent = DOWL[d.getDay()] + ", " + d.getDate() + " de " + MONTHS[d.getMonth()];
     { const C = acCompute(a), r = C.rows.get(id), st = r && r.auto ? r.start : e.inicio == null ? lastBefore(a, id, C) : null; acKey.auto = st; $("acIni").placeholder = st != null ? inVal(st) : "0"; }
     $("acIni").value = inVal(e.inicio); $("acFim").value = inVal(e.fim); $("acRisk").value = inVal(e.risco); $("acCom").value = e.com ? inVal(e.com) : "";
-    $("acDep").value = e.dep ? inVal(e.dep) : ""; $("acLev").value = e.lev ? inVal(e.lev) : ""; $("acNote").value = e.nota || "";
+    $("acDep").value = e.dep ? inVal(e.dep) : ""; $("acLev").value = e.lev ? inVal(e.lev) : ""; $("acNote").value = e.nota || ""; { const o = entry(acDk(a), id).off; $("acOff").checked = o || e.off; $("acOff").disabled = o; $("acOffT").textContent = o ? "Não operei (está marcado no Diário)" : "Não operei neste dia"; }
     acLive(); acdlg.hidden = false; setTimeout(() => $("acFim").focus(), 30);
   }
   // profit and risk of the day while typing
@@ -4180,7 +4185,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   $("acForm").addEventListener("submit", ev => {
     ev.preventDefault(); if (!acKey) return;
     { const a0 = acKey.a, id0 = acKey.id, p0 = { ...centry(a0, id0) }; pushUndo(acName(a0) + ", " + dayName(id0) + " guardado", () => { setC(a0, id0, p0); render(); }); }
-    setC(acKey.a, acKey.id, { inicio: parseNum($("acIni").value), fim: parseNum($("acFim").value), risco: parseNum($("acRisk").value), com: Math.max(0, parseNum($("acCom").value) || 0), dep: Math.max(0, parseNum($("acDep").value) || 0), lev: Math.max(0, parseNum($("acLev").value) || 0), nota: $("acNote").value.trim().slice(0, 4000) });
+    setC(acKey.a, acKey.id, { inicio: parseNum($("acIni").value), fim: parseNum($("acFim").value), risco: parseNum($("acRisk").value), com: Math.abs(parseNum($("acCom").value) || 0), dep: Math.max(0, parseNum($("acDep").value) || 0), lev: Math.max(0, parseNum($("acLev").value) || 0), off: $("acOff").checked && !$("acOff").disabled, nota: $("acNote").value.trim().slice(0, 4000) });
     closeAc();
   });
   $("acClear").addEventListener("click", () => { if (!acKey) return; const a0 = acKey.a, id0 = acKey.id, p0 = { ...centry(a0, id0) }; setC(a0, id0, { ...CEMPTY }); pushUndo(acName(a0) + ", " + dayName(id0) + " apagado", () => { setC(a0, id0, p0); render(); }); closeAc(); });
@@ -4234,13 +4239,13 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   const ccSum = () => ccR(cc.old + ccAll().reduce((s, v) => s + ccOver(v), 0));
   function ccDraw() {
     const S = ccStop(), all = ccAll(), sum = ccSum(); let h = "";
-    if (cc.old || all.length) h += '<ul>' + (cc.old ? '<li><b>Já guardado</b><span>' + EUR.format(cc.old) + '</span><button type="button" data-ccdel="old" aria-label="Tirar o que já estava guardado">✕</button></li>' : '') + all.map((v, i) => '<li' + (S && v > S * 2 ? ' class="w"' : '') + '><b>' + inVal(v) + '</b>' + (S ? '<span>+' + inVal(ccOver(v)) + '</span>' : '') + '<button type="button" data-ccdel="' + i + '" aria-label="Tirar o stop de ' + inVal(v) + '">✕</button></li>').join("") + '</ul>';
+    if (cc.old || all.length) h += '<ul>' + (cc.old ? '<li><b>Já guardado</b><span>' + comS(cc.old) + '</span><button type="button" data-ccdel="old" aria-label="Tirar o que já estava guardado">✕</button></li>' : '') + all.map((v, i) => '<li' + (S && v > S * 2 ? ' class="w"' : '') + '><b>' + inVal(v) + '</b>' + (S ? '<span>' + (ccOver(v) ? '−' : '') + inVal(ccOver(v)) + '</span>' : '') + '<button type="button" data-ccdel="' + i + '" aria-label="Tirar o stop de ' + inVal(v) + '">✕</button></li>').join("") + '</ul>';
     if (all.length && !S) h += '<small><em>Falta escrever quanto devia ser o stop.</em></small>';
-    else if (all.length || cc.old) h += '<div class="cc-r"><span>Comissões do dia</span><b>' + EUR.format(sum) + '</b></div>' + (all.length ? '<small>' + all.length + (all.length === 1 ? ' stop' : ' stops') + ', só o que passou dos ' + EUR.format(S) + (all.some(v => v > S * 2) ? '. <em>Há um stop com mais do dobro, confirma.</em>' : '') + '</small>' : '');
+    else if (all.length || cc.old) h += '<div class="cc-r"><span>Comissões do dia</span><b>' + comS(sum) + '</b></div>' + (all.length ? '<small>' + all.length + (all.length === 1 ? ' stop' : ' stops') + ', só o que passou dos ' + EUR.format(S) + (all.some(v => v > S * 2) ? '. <em>Há um stop com mais do dobro, confirma.</em>' : '') + '</small>' : '');
     if (cc.skip.length) h += '<p class="cc-tip"><em>Não contei ' + cc.skip.map(inVal).join(", ") + ', não parece um stop.</em></p>';
     if (cc.saved) h += '<p class="cc-ok">Já está guardado no dia.</p>';
     $("ccOut").innerHTML = h; const can = cc.dirty || (S && all.length > 0);
-    $("ccSave").disabled = !cc.saved && !can; $("ccSave").textContent = cc.saved ? "Fechar" : "Guardar " + (can && sum ? EUR.format(sum) : ""); $("ccCancel").hidden = cc.saved;
+    $("ccSave").disabled = !cc.saved && !can; $("ccSave").textContent = cc.saved ? "Fechar" : "Guardar " + (can && sum ? comS(sum) : ""); $("ccCancel").hidden = cc.saved;
   }
   function ccRead() { const r = sayAll($("ccSay").value, ccStop()); if (r.S && r.S !== ccStop()) $("ccA").value = inVal(r.S); cc.now = r.out; cc.skip = r.skip; }
   const ccKeep = () => { cc.list = ccAll(); cc.now = []; $("ccSay").value = ""; };
@@ -4281,7 +4286,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   $("ccCancel").addEventListener("click", closeCc);
   ccdlg.addEventListener("click", e => { if (e.target === ccdlg) closeCc(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !ccdlg.hidden) { e.stopImmediatePropagation(); closeCc(); } }, true);
-  $("acComCalc").addEventListener("click", () => { if (acKey) openCc(acKey.a, acKey.id, parseNum($("acCom").value) || 0, false, s => { $("acCom").value = s ? inVal(s) : ""; }); });
+  $("acComCalc").addEventListener("click", () => { if (acKey) openCc(acKey.a, acKey.id, Math.abs(parseNum($("acCom").value) || 0), false, s => { $("acCom").value = s ? inVal(s) : ""; }); });
   $("view").addEventListener("click", e => { const b = e.target.closest("[data-comcalc]"); if (!b) return; const [a, id] = b.dataset.comcalc.split("|");
     openCc(a, id, centry(a, id).com || 0, true, s => { const p0 = { ...centry(a, id) }; setC(a, id, { com: s }); pushUndo("Comissão de " + dayName(id) + " guardada", () => { setC(a, id, p0); render(); }); render(); }); });
 
