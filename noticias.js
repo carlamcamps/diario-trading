@@ -570,6 +570,13 @@
       if (!first || dayK < first.day) return null;
       return visible().filter(e => e.day === dayK && e.impact === "High").map(e => e.title);
     },
+    // the next strong USD news, whatever the day (for the strip on top of the Diário)
+    next() {
+      if (!all) return null;
+      const now = Date.now(), e = visible().find(x => x.impact === "High" && x.d.getTime() > now && !holidayInfo(x)); if (!e) return null;
+      const k = dayKey(new Date()), wd = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"][wdOf(e.day)];
+      return { title: e.title, pt: explain(e).name, d: e.d, when: (e.day === k ? "hoje" : e.day === keyAdd(k, 1) ? "amanhã" : e.day < keyAdd(k, 7) ? wd : "dia " + +e.day.slice(8) + " de " + MONTHS[+e.day.slice(5, 7) - 1]) + " às " + timeOf(e) };
+    },
     // the next strong USD news still to come today (nothing on days without news)
     nextToday() {
       if (!all) return null;

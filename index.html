@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="image" href="intro-nota1.webp"><link rel="preload" as="image" href="intro-nota2.webp"><link rel="preload" as="image" href="intro-nota3.webp">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="noticias.js?v=10"></script>
+<script src="noticias.js?v=11"></script>
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); }
 body { margin: 0; }
@@ -259,7 +259,7 @@ input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { appearance:
 .nw-list { display: flex; flex-direction: column; gap: 8px; } .nw-godi, .nw-ev { background: var(--sf); border-radius: 14px; padding: 14px; } .nw-godi { display: flex; justify-content: space-between; align-items: center; } .nw-godi small, .nw-godi span { color: var(--mu); font-size: 12.5px; font-weight: 400; } .nw-godi b { display: block; font-size: 18px; font-weight: 600; } .nw-ev .row { display: flex; gap: 12px; } .nw-ev .meta, .nw-ev .orig, .nw-ev .nums small { font-size: 12.5px; color: var(--mu); } .nw-ev h4 { font-weight: 600; font-size: 16.5px; line-height: 1.3; } .nw-ev .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; } .nw-ev .nums div { background: var(--sf2); border-radius: 10px; padding: 8px 10px; } .nw-ev .nums small { display: block; } .nw-ev .nums b { font-weight: 600; } .nw-ev .more { margin-top: 10px; width: 100%; min-height: 40px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--ln); font-weight: 600; font-size: 14px; color: var(--ac2); } .nw-ev .exp { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s; } .nw-ev .exp > div { overflow: hidden; } .nw-ev .exp.open { grid-template-rows: 1fr; } .nw-ev h5 { font-weight: 600; font-size: 14px; margin: 10px 0 2px; } .nw-ev p { font-size: 14px; color: var(--mu); } .nw-ev .res { margin-top: 10px; border-radius: 11px; padding: 11px 13px; background: var(--sf2); flex: none; text-align: left; white-space: normal; font-weight: 400; line-height: 1.45; } .nw-ev .res.good { background: var(--grb); } .nw-ev .res.bad { background: var(--rdb); } .nw-ev .rh { font-weight: 600; display: flex; flex-wrap: wrap; gap: 6px; } .nw-ev .usd { margin-left: auto; font-size: 12px; } .good .arr { color: var(--gr); } .bad .arr { color: var(--rd); } .nw-msg, .nw-empty { text-align: center; color: var(--mu); padding: 30px 10px; }
 /* ---------- end of the page ---------- */
 .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; } .tools button { flex: 1 1 150px; min-height: 44px; border-radius: 12px; background: var(--sf); display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 14px/1.2 var(--sans); } .tools svg { width: 17px; height: 17px; } .quote { text-align: center; font: 400 19px/1.4 var(--serif); color: var(--ti); margin: 34px auto 0; max-width: 32ch; } .sign { text-align: center; margin-top: 14px; color: var(--mu); font-size: 13px; } .sg-n .sg-bar { display: inline-block !important; width: 1px; height: 11px; background: var(--ln); margin: 0 10px; }
-.foot { text-align: center; } .ticker { order: 9; overflow: hidden; margin-top: 22px; font-size: 13px; color: var(--mu); white-space: nowrap; } .tk-run { display: inline-flex; animation: tk 70s linear infinite; } .tk-run > * { padding-right: 28px; } @keyframes tk { to { transform: translateX(-50%); } }
+.foot { text-align: center; } .ticker { order: 9; overflow: hidden; margin-top: 22px; font-size: 13px; color: var(--mu); white-space: nowrap; } .tk-run { display: inline-flex; font-variant-numeric: tabular-nums; animation: tk 70s linear infinite; } .tk-run > * { flex: none; padding-right: 28px; } .tk-run .icn { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } @keyframes tk { to { transform: translateX(-50%); } }
 /* ---------- dialogs and notices ---------- */
 .dlg { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .5); animation: vin .2s; } .dlg-card { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: var(--bg); border-radius: 20px 20px 0 0; padding: 22px 18px calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 16px; } .dlg .sub { font-size: 13px; color: var(--mu); } .dlg h3 { font: 400 25px/1.2 var(--serif); color: var(--ti); } .dlg h3 small { font: 400 14px var(--sans); color: var(--mu); } .dlg label { font-size: 13.5px; } .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom, 0px)); background: var(--bg); padding: 10px 0 calc(4px + env(safe-area-inset-bottom, 0px)); }
 .btn { min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--sf); font: 600 14.5px/1.2 var(--sans); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; color: var(--tx); } .btn.primary { background: var(--acg); color: var(--on); } .btn.ghost { background: none; color: var(--mu); margin-right: auto; } .btn:disabled { opacity: .5; } .btn svg { width: 16px; height: 16px; }
@@ -3068,15 +3068,31 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     if (n < e) return { txt: '⏳ Faltam <b>' + hms(e - n) + '</b> para acabar o dia de trading (21:00)', short: "Faltam " + hms(e - n) + " para as 21:00" };
     const t = nextStart(); return { txt: 'Dia de trading terminado · o próximo começa às 6:00 · faltam <b>' + hms(t - n) + '</b>', short: "Dia terminado" };
   }
+  // the strip on top: always three phrases, one after the other: the day, the next strong news, the week
+  const longLeft = ms => { const h = Math.floor(ms / 36e5); if (h < 24) return "Faltam <b>" + hms(ms) + "</b>"; const d = Math.floor(h / 24), r = h % 24; return (d === 1 ? "Falta" : "Faltam") + " <b>" + d + (d === 1 ? " dia" : " dias") + (r ? " e " + r + (r === 1 ? " hora" : " horas") : "") + "</b>"; };
+  function weekClock() {
+    const n = new Date(), wd = n.getDay(), end = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 5 - wd, DAY_END, 0, 0);
+    return wd === 0 || wd === 6 || n >= end ? "Semana de trading terminada, bom fim de semana" : longLeft(end - n) + " para acabar a semana";
+  }
+  function newsClock() {
+    const N = window.Noticias; if (!N || !N.ready()) return "";
+    const e = N.next(); if (!e) return "Sem notícias fortes marcadas por agora";
+    return longLeft(e.d - Date.now()) + " para a próxima notícia: " + esc(e.title) + (e.pt ? " (" + esc(e.pt.replace(/\s*\([^)]*\)$/, "")) + ")" : "") + ", " + e.when;
+  }
   (function () {
     const run = document.getElementById("tkRun"); if (!run) return;
+    let key = "", copies = 2;
+    const IC = '<svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H6.5A1.5 1.5 0 0 1 5 17.5z"/><path d="M16 9h3v8.5a1.5 1.5 0 0 1-3 0"/><path d="M8 9h5M8 12.5h5M8 16h3"/></svg>';
     const tick = () => {
-      const c = dayClock();
-      // the next strong news of the day, with its own countdown, runs in the same strip
-      const N = window.Noticias && window.Noticias.nextToday ? window.Noticias.nextToday() : null;
-      const nn = N ? '<span><svg class="icn" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H6.5A1.5 1.5 0 0 1 5 17.5z"/><path d="M16 9h3v8.5a1.5 1.5 0 0 1-3 0"/><path d="M8 9h5M8 12.5h5M8 16h3"/></svg>Notícia forte às <b>' + esc(N.time) + '</b>: ' + esc(N.title) + (N.pt ? ' (' + esc(N.pt) + ')' : '') + ' · faltam <b>' + hms(N.d - Date.now()) + '</b></span>' : "";
-      const one = '<span>' + c.txt + '</span>' + nn;
-      run.innerHTML = one + one;   // twice, so the strip loops without a gap
+      const c = dayClock(), nw = newsClock();
+      const one = '<span>' + c.txt + '</span>' + (nw ? '<span>' + IC + nw + '</span>' : '') + '<span>' + weekClock() + '</span>';
+      // enough copies to fill the strip (a wide screen needs more), so there is never an empty stretch
+      const box = run.parentElement.clientWidth, k = box + "|" + one.replace(/<[^>]*>/g, "").length;
+      if (box && k !== key) {
+        key = k; run.innerHTML = one + one; const w = run.offsetWidth / 2, half = Math.max(1, Math.ceil(box / w)); copies = half * 2;
+        run.style.animationDuration = Math.round(half * w / (box >= 800 ? 45 : 14)) + "s";
+      }
+      run.innerHTML = one.repeat(copies); if (box && run.offsetWidth / 2 < box) key = "";   // the letters changed size: measure again
       const sc = document.getElementById("sesClock"); if (sc) sc.textContent = c.short;
       const sn = document.getElementById("sesNews"); if (sn) { const t = sesNewsTxt(); sn.hidden = !t; if (t) sn.innerHTML = t; }
     };

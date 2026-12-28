@@ -1,8 +1,8 @@
 /* Diário de Trading: keeps a copy of the site so it opens without internet.
    Pages and scripts: always try the internet first (so updates arrive), the saved copy only when offline.
    Images, fonts and libraries: the saved copy first (faster). The data itself (Supabase) is never touched here. */
-const CACHE = "diario-trading-v31";
-const CORE = ["./", "./index.html", "./noticias.js?v=10", "./noticias-arquivo.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./intro-nota1.webp", "./intro-nota2.webp", "./intro-nota3.webp"];
+const CACHE = "diario-trading-v32";
+const CORE = ["./", "./index.html", "./noticias.js?v=11", "./noticias-arquivo.json", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./intro-nota1.webp", "./intro-nota2.webp", "./intro-nota3.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}).then(() => self.skipWaiting()));
