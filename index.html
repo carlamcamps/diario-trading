@@ -1461,20 +1461,24 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   const pad = n => String(n).padStart(2, "0");
   const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   const todayId = iso(now);
-  const pctOf = e => r2(e.tp * tpOf(e.ser) - e.sl * SL_PCT);   // each saved day knows its table (ser)
+  const pctOf = e => e.miss ? 0 : r2(e.tp * tpOf(e.ser) - e.sl * SL_PCT);   // each saved day knows its table (ser)
   const fmt = v => { v = r2(v); return (v > 0 ? "+" : v < 0 ? "−" : "") + tpTxt(Math.abs(v)) + "%"; };
   const cls = v => v > .004 ? "pos" : v < -.004 ? "neg" : "zero";
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const EMPTY = { tp: 0, sl: 0, be: 0, note: "", off: false, risk: 0, com: 0, coms: [] };
+  const EMPTY = { tp: 0, sl: 0, be: 0, note: "", off: false, risk: 0, com: 0, coms: [], miss: "" };
+  // a day half filled in: miss says which one is still to be written ("tp" or "sl"); it has no colour, no result and does not count until then.
+  // In the database it travels as a tag at the end of the note.
+  const MISSRE = /\s*\[falta (tp|sl)\]\s*$/, missOf = v => v.miss === "tp" || v.miss === "sl" ? v.miss : ((MISSRE.exec(String(v.note || "")) || [])[1] || "");
   const EUR = new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" });
   const eur = v => (v > 0 ? "+" : v < 0 ? "−" : "") + EUR.format(Math.abs(v));
   const euroOf = e => pctOf(e) * (e.risk || 0) - (e.com || 0);   // the commission (€) comes off the result
   const CALC = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="1.8" width="10" height="12.4" rx="1.8"/><rect x="5" y="3.8" width="6" height="2.6" rx=".6"/><path d="M5.6 8.8h.01M8 8.8h.01M10.4 8.8h.01M5.6 11.4h.01M8 11.4h.01M10.4 11.4h.01" stroke-width="1.8"/></svg>';
   const entry = (s, id) => store[s].get(id) || EMPTY;
-  const traded = (s, id) => { const e = store[s].get(id); return !!e && !e.off && (e.tp > 0 || e.sl > 0 || e.be > 0); };
-  const isEmpty = e => !e.tp && !e.sl && !e.be && !e.note && !e.off && !e.risk && !e.com;
-  const norm = v => ({ tp: Math.max(0, +v.tp || 0), sl: Math.max(0, +v.sl || 0), be: Math.max(0, +v.be || 0), note: typeof v.note === "string" ? v.note.slice(0, 4000) : "", off: v.off === true, risk: Math.max(0, Math.min(1e7, +v.risk || 0)), com: Math.max(0, Math.min(1e6, Math.round((+v.com || 0) * 100) / 100)), coms: Array.isArray(v.coms) ? v.coms.filter(c => c && (+c.v > 0 || c.h === "fim")).slice(0, 60).map(c => Object.assign({ v: Math.max(0, Math.round(+c.v * 100) / 100 || 0), h: String(c.h || "").slice(0, 5) }, isFinite(+c.real) && c.real !== null && c.real !== "" ? { real: Math.round(+c.real * 100) / 100 } : {})) : [] });
+  const traded = (s, id) => { const e = store[s].get(id); return !!e && !e.off && !e.miss && (e.tp > 0 || e.sl > 0 || e.be > 0); };
+  const blank = (s, id, f) => { const e = entry(s, id); return e.miss ? e.miss === f || (f === "be" && !e.be) : !traded(s, id); };   // is this box still to be written?
+  const isEmpty = e => !e.miss && !e.tp && !e.sl && !e.be && !e.note && !e.off && !e.risk && !e.com;
+  const norm = v => ({ tp: Math.max(0, +v.tp || 0), sl: Math.max(0, +v.sl || 0), be: Math.max(0, +v.be || 0), miss: missOf(v), note: typeof v.note === "string" ? v.note.replace(MISSRE, "").slice(0, 4000) : "", off: v.off === true, risk: Math.max(0, Math.min(1e7, +v.risk || 0)), com: Math.max(0, Math.min(1e6, Math.round((+v.com || 0) * 100) / 100)), coms: Array.isArray(v.coms) ? v.coms.filter(c => c && (+c.v > 0 || c.h === "fim")).slice(0, 60).map(c => Object.assign({ v: Math.max(0, Math.round(+c.v * 100) / 100 || 0), h: String(c.h || "").slice(0, 5) }, isFinite(+c.real) && c.real !== null && c.real !== "" ? { real: Math.round(+c.real * 100) / 100 } : {})) : [] });
   // the commissions one by one (old days only have the total: then it is one item without a time)
   const comList = e => e.coms && e.coms.length ? e.coms.filter(c => c.v > 0) : e.com ? [{ v: e.com, h: "" }] : [];
   const comSum = l => Math.round(l.reduce((a, c) => a + c.v, 0) * 100) / 100;
@@ -1491,7 +1495,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   }
   function sum(s, ids) {
     let tp = 0, sl = 0, be = 0;
-    for (const id of ids) { const e = entry(s, id); if (e.off) continue; tp += e.tp; sl += e.sl; be += e.be || 0; }
+    for (const id of ids) { const e = entry(s, id); if (e.off || e.miss) continue; tp += e.tp; sl += e.sl; be += e.be || 0; }
     return { tp, sl, be, to: tp + sl + be, pct: r2(tp * tpOf(s) - sl * SL_PCT) };
   }
 
@@ -1541,7 +1545,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   window.addEventListener("online", async () => { setStatus("saving", "A enviar o que ficou guardado…"); await syncPending(); try { await loadRemote(); cacheAll(); } catch (_) {} if (!pendCount()) idleStatus(); });
   window.addEventListener("offline", () => { if (mode === "db") offlineStatus(); });
   function setEntry(s, id, patch) {
-    const e = { ...entry(s, id), ...patch, ser: s };
+    const e = { ...entry(s, id), ...("tp" in patch || "sl" in patch ? { miss: "" } : {}), ...patch, ser: s };
     if (isEmpty(e)) store[s].delete(id); else store[s].set(id, e);
     const k = s + "/" + id; dirty.add(k);
     clearTimeout(timers.get(k));
@@ -1559,7 +1563,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     const e = store[s].get(id);
     let p;
     const chk = r => { if (r.error) throw r.error; };
-    if (mode === "db") { p = e ? sb.from("dias").upsert(Object.assign({ serie: s, dia: id, tp: e.tp, sl: e.sl, nota: e.note, sem_operar: e.off, risco: e.risk || 0 }, beCol ? { be: e.be || 0 } : {}, comCol ? { comissao: e.com || 0, comissoes: e.coms || [] } : {})).then(chk) : sb.from("dias").delete().eq("serie", s).eq("dia", id).then(chk); }
+    if (mode === "db") { p = e ? sb.from("dias").upsert(Object.assign({ serie: s, dia: id, tp: e.tp, sl: e.sl, nota: e.note + (e.miss ? "\n[falta " + e.miss + "]" : ""), sem_operar: e.off, risco: e.risk || 0 }, beCol ? { be: e.be || 0 } : {}, comCol ? { comissao: e.com || 0, comissoes: e.coms || [] } : {})).then(chk) : sb.from("dias").delete().eq("serie", s).eq("dia", id).then(chk); }
     else { saveLocal(); p = Promise.resolve(); }
     inflight.set(k, p);
     try {
@@ -1888,15 +1892,15 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
         // every table: the pencil only says whether this day was traded or not. The euros live elsewhere.
         const offB = '<button type="button" class="nb' + (e.off ? " has" : "") + '" data-offday="' + s.key + '|' + id + '" aria-label="' + (notes ? "Não operei" : "Não era para operar") + ' a ' + d.getDate() + ' de ' + MONTHS[d.getMonth()] + '" data-tip="empty" data-tv="' + (e.off ? "Voltar a contar este dia" : notes ? "Não operei neste dia" : "Não era para operar") + '">' + PEN + '</button>';
         if (id === cardId) card = '<div class="tdc' + (e.off ? " doff" : "") + '"><div class="tdc-h"><b>' + (id === todayId ? "Hoje, " + DOWL[d.getDay()].toLowerCase() : DOWL[d.getDay()]) + '-feira, ' + d.getDate() + ' de ' + MONTHS[d.getMonth()].toLowerCase() + '</b>' + offB + '</div><div class="lrow tdc-r' + (!e.off && traded(s.key, id) ? " d-" + cls(p) : "") + '">' +
-          (e.off ? '<span class="offlbl">' + (notes ? "Sem operar" : "Não era para operar") + '</span>' : stepper(s.key, id, "tp", e.tp, !traded(s.key, id)) + stepper(s.key, id, "sl", e.sl, !traded(s.key, id)) + (beIn(s.key) ? stepper(s.key, id, "be", e.be || 0, !traded(s.key, id)) : "") +
+          (e.off ? '<span class="offlbl">' + (notes ? "Sem operar" : "Não era para operar") + '</span>' : stepper(s.key, id, "tp", e.tp, blank(s.key, id, "tp")) + stepper(s.key, id, "sl", e.sl, blank(s.key, id, "sl")) + (beIn(s.key) ? stepper(s.key, id, "be", e.be || 0, blank(s.key, id, "be")) : "") +
             '<div class="tdc-res"><span class="lb">Resultado</span><span class="res ' + cls(p) + '">' + (traded(s.key, id) ? fmt(p) : "—") + '</span></div>') + '</div></div>';
         if (e.off) {
           h += '<div class="lrow off' + ex + base + '" data-wk="' + wkKey + '" data-row="' + s.key + '|' + id + '">' + dateHtml + '<span class="offlbl">' + (notes ? "Sem operar" : "Não era para operar") + '</span>' + offB + '</div>';
         } else {
           const star = !s.acct && traded(s.key, id) && p >= BIG_DAY;
           h += '<div class="lrow' + ex + base + (traded(s.key, id) ? " d-" + cls(p) : " vazio") + (star ? " star" : "") + '" data-wk="' + wkKey + '" data-row="' + s.key + '|' + id + '"' + (star ? ' title="Dia acima de +' + BIG_DAY + '%"' : '') + '>' + dateHtml +
-            stepper(s.key, id, "tp", e.tp, !traded(s.key, id)) + stepper(s.key, id, "sl", e.sl, !traded(s.key, id)) + (beIn(s.key) ? stepper(s.key, id, "be", e.be || 0, !traded(s.key, id)) : "") +
-            '<span class="to' + (e.tp + e.sl + (e.be || 0) ? "" : " z") + '" data-tip="plain" data-tv="Total de oportunidades (TP + SL' + (beIn(s.key) ? " + BE" : "") + ')"><span class="lb">TO</span><b>' + (e.tp + e.sl + (e.be || 0) || (traded(s.key, id) ? 0 : "—")) + '</b></span>' +
+            stepper(s.key, id, "tp", e.tp, blank(s.key, id, "tp")) + stepper(s.key, id, "sl", e.sl, blank(s.key, id, "sl")) + (beIn(s.key) ? stepper(s.key, id, "be", e.be || 0, blank(s.key, id, "be")) : "") +
+            '<span class="to' + (!e.miss && e.tp + e.sl + (e.be || 0) ? "" : " z") + '" data-tip="plain" data-tv="Total de oportunidades (TP + SL' + (beIn(s.key) ? " + BE" : "") + ')"><span class="lb">TO</span><b>' + (traded(s.key, id) ? e.tp + e.sl + (e.be || 0) : "—") + '</b></span>' +
             '<span class="res ' + cls(p) + (traded(s.key, id) && p >= 30 ? " hi" : "") + '">' + (traded(s.key, id) ? fmt(p) : "—") + (star ? '<i class="st3"></i>' : '') + '</span>' + offB + '</div>';
         }
       }
@@ -2890,7 +2894,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
   function hideUndo() { undoEl.classList.remove("on"); undoFn = null; setTimeout(() => { if (!undoEl.classList.contains("on")) undoEl.hidden = true; }, 260); }
   undoEl.addEventListener("click", e => { if (!e.target.closest("button") || !undoFn) return; const f = undoFn; hideUndo(); { const i = undoList.findIndex(x => x.fn === f); if (i >= 0) undoList.splice(i, 1); } undoing = true; try { f(); } finally { undoing = false; } });
   const snapD = (s, id) => ({ ...entry(s, id) });
-  const restoreD = (s, id, p) => setEntry(s, id, { tp: p.tp, sl: p.sl, be: p.be || 0, note: p.note, off: p.off, risk: p.risk, com: p.com || 0, coms: p.coms || [] });
+  const restoreD = (s, id, p) => setEntry(s, id, { tp: p.tp, sl: p.sl, miss: p.miss || "", be: p.be || 0, note: p.note, off: p.off, risk: p.risk, com: p.com || 0, coms: p.coms || [] });
   const dayName = id => { const [y, m, d] = id.split("-").map(Number); return d + " " + MON3[m - 1]; };
 
   const BIG_DAY = 30;
@@ -4455,20 +4459,23 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     const [s, id, field] = i.dataset.in.split("|"), e0 = entry(s, id);
     if (e0.off) return;
     const v = clean === "" ? 0 : Math.min(99, +clean);
-    if (v === e0[field]) return;
-    setEntry(s, id, { [field]: v });
+    // the other box, exactly as it is on screen: empty means still to be written (a 0 counts as written)
+    const has = k => k === field ? clean !== "" : (x => !!x && x.value !== "")(i.closest(".lrow").querySelector('input[data-in$="|' + k + '"]'));
+    const mt = !has("tp"), ms = !has("sl"), miss = mt === ms ? "" : mt ? "tp" : "sl";
+    if (v === e0[field] && miss === (e0.miss || "")) return;
+    setEntry(s, id, { [field]: v, miss });
     if (field === "tp" && v > e0.tp) sparkAt(i);
     if (v > e0[field]) plusAt(i, v - e0[field], field);
     // update just this row while typing; the totals refresh when you leave the box
     const row = i.closest(".lrow"), e1 = entry(s, id), p = pctOf(e1), res = row && row.querySelector(".res"), to = row && row.querySelector(".to");
     i.classList.toggle("z", !v);
-    if (to) { to.lastChild.textContent = e1.tp + e1.sl + (e1.be || 0); to.classList.toggle("z", !(e1.tp + e1.sl + (e1.be || 0))); }
+    if (to) { to.lastChild.textContent = traded(s, id) ? e1.tp + e1.sl + (e1.be || 0) : "—"; to.classList.toggle("z", !traded(s, id)); }
     const before = row ? (row.className.match(/\bd-(pos|neg|zero)\b/) || [""])[0] : "";
     if (row) { row.classList.remove("d-pos", "d-neg", "d-zero"); row.classList.toggle("vazio", !traded(s, id)); if (traded(s, id)) row.classList.add("d-" + cls(p)); }
     // the new colour sweeps across the row like a wave; the numbers roll in
     if (row && traded(s, id) && before !== "d-" + cls(p)) { row.classList.remove("wave"); void row.offsetWidth; row.classList.add("wave"); setTimeout(() => row.classList.remove("wave"), 900); }
     setTimeout(() => [i, to && to.querySelector("b"), row && row.querySelector(".res")].forEach(el => { if (!el) return; el.classList.remove("roll"); void el.offsetWidth; el.classList.add("roll"); }), 0);
-    if (res) { const eu = res.querySelector(".eur"); res.className = "res " + cls(p); res.firstChild.nodeValue = fmt(p); if (eu) eu.textContent = eur(euroOf(e1)); }
+    if (res) { const eu = res.querySelector(".eur"); res.className = "res " + cls(p); res.firstChild.nodeValue = traded(s, id) ? fmt(p) : "—"; if (eu) eu.textContent = eur(euroOf(e1)); }
     dirtyView = true;
   });
   // remember the day as it was before typing, so the change can be undone
@@ -4478,7 +4485,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     const i = e.target.closest("input[data-in]"); if (!i || !dirtyView) return;
     dirtyView = false;
     const [s, id] = i.dataset.in.split("|"), now1 = entry(s, id);
-    if (inSnap && inSnap.k === s + "|" + id && (inSnap.prev.tp !== now1.tp || inSnap.prev.sl !== now1.sl)) {
+    if (inSnap && inSnap.k === s + "|" + id && (inSnap.prev.tp !== now1.tp || inSnap.prev.sl !== now1.sl || (inSnap.prev.miss || "") !== (now1.miss || ""))) {
       const snap = inSnap; inSnap = { k: snap.k, s, id, prev: snapD(s, id) };
       pushUndo(byKey(s).label + ", " + dayName(id) + " alterado", () => { restoreD(snap.s, snap.id, snap.prev); inSnap = null; render(); });
     }
@@ -4488,7 +4495,6 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     const i = e.target.closest("input[data-in]"); if (!i) return;
     if (e.key === "Enter") { e.preventDefault(); const all = [...document.querySelectorAll('input[data-in]')]; const n = all[all.indexOf(i) + 1]; if (n && i.closest(".tdc") === n.closest(".tdc")) n.focus(); else i.blur(); }
   });
-  $("view").addEventListener("focusout", e => { const i = e.target.closest("input[data-in]"); if (i && i.value === "" && !i.placeholder) i.value = "0"; });
   // ---------- number pad for TP / SL (chosen in Configurações): it types into the same box, so everything else works as with the keyboard ----------
   const kpd = document.createElement("div"); kpd.className = "kpad"; kpd.hidden = true; kpd.setAttribute("role", "group"); kpd.setAttribute("aria-label", "Números"); document.body.appendChild(kpd);
   let kp = null, padT = 0;
