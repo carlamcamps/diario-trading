@@ -25,6 +25,20 @@ img { max-width: 100%; }
 /* the colour sets (Configurações → Site), saved on this phone / computer only.
    [id, name, background, second tone, light?, accent, Fusion notebook, Prop notebook] */
 window.DT_THEMES = [
+  ["o-noite", "Noite dourada", "#0A0C16", "#1A1E33", 0, "#E9BE5A", "#232A4D", "#EBDDB8"], ["o-real", "Azul-real e ouro", "#0A1748", "#182B70", 0, "#F2C75C", "#1D3A9A", "#EFE0B6"],
+  ["o-pavao", "Pavão e ouro", "#04252E", "#0C414D", 0, "#EFC463", "#0B5868", "#ECDDB6"], ["o-esmeralda", "Esmeralda real", "#03291F", "#0A4636", 0, "#F0C75E", "#0A6349", "#EFE1BA"],
+  ["o-musgo", "Musgo e ouro velho", "#171A0E", "#2A2F1A", 0, "#D8B25A", "#444C22", "#E7DAB2"], ["o-rubi", "Rubi e ouro", "#35040F", "#5C0C1E", 0, "#F4C766", "#93172F", "#F1DDB9"],
+  ["o-roma", "Romã e ouro", "#2B0713", "#4D1226", 0, "#EFBE78", "#7C1C3B", "#F2DCC2"], ["o-violeta", "Violeta e ouro", "#1C0D3F", "#332067", 0, "#EFC765", "#4B2E94", "#ECDFC0"],
+  ["o-orquidea", "Orquídea e ouro", "#2C0C33", "#4B1C56", 0, "#F1C46E", "#6F2A7E", "#F1DEC6"], ["o-figo", "Figo e ouro rosa", "#21121C", "#3A2331", 0, "#EDB98C", "#573449", "#F0DCCB"],
+  ["o-bronze", "Bronze", "#1D150B", "#352715", 0, "#E0A951", "#5C421E", "#EAD9B4"], ["o-tabaco", "Tabaco e ouro", "#28180A", "#442B14", 0, "#F0BC5B", "#6F4517", "#F0DEB8"],
+  ["o-aco", "Aço e ouro", "#161B21", "#28303A", 0, "#E8C36C", "#374453", "#E9DFC6"], ["o-onix", "Ónix e ouro", "#000000", "#1B1916", 0, "#F0C454", "#1F1C17", "#E9DBB4"],
+  ["o-branco", "Branco e ouro", "#FFFFFF", "#33291A", 1, "#86610F", "#8C6A1E", "#F2E4BC"], ["o-seda", "Seda e ouro", "#FCF9F2", "#2E2A22", 1, "#83600F", "#2F2B25", "#EFDFB4"],
+  ["o-champanhe", "Champanhe dourado", "#F7EFDC", "#46310D", 1, "#7D5A0B", "#7A5A18", "#ECD59A"], ["o-marfim-azul", "Marfim, azul e ouro", "#FBF7EC", "#142452", 1, "#1F3A82", "#1F3A82", "#EFD99A"],
+  ["o-marfim-verde", "Marfim, verde e ouro", "#FAF7EA", "#0F3B2C", 1, "#14573F", "#14573F", "#EDD796"], ["o-marfim-vinho", "Marfim, vinho e ouro", "#FBF5EC", "#4A0E1E", 1, "#7F1830", "#7F1830", "#EFD79C"],
+  ["o-rosa", "Rosa e ouro", "#FCEDEC", "#4C2229", 1, "#8F3A4C", "#A04A5C", "#F0D6A0"], ["o-blush", "Rosa-pó e ouro", "#F8E9E2", "#4A2A20", 1, "#7D5711", "#96604F", "#EFD59F"],
+  ["o-lilas", "Lilás e ouro", "#F3ECF9", "#35214F", 1, "#65409A", "#694596", "#EFD9A0"], ["o-ceu", "Céu e ouro", "#EAF2FA", "#18345A", 1, "#25558F", "#2C5B93", "#F0DA9E"],
+  ["o-agua", "Água e ouro", "#E5F3F1", "#113D3D", 1, "#17635F", "#1C6863", "#EEDA9C"], ["o-salva", "Salva e ouro", "#EDF1E6", "#2A3822", 1, "#48642F", "#4C6636", "#ECD694"],
+  ["o-perola", "Pérola e ouro", "#F2F0EC", "#2B2B2E", 1, "#38393E", "#3C3D43", "#EBD698"], ["o-pessego", "Pêssego e ouro", "#FDEEE0", "#4B2814", 1, "#94471A", "#9C5227", "#F2D592"],
   ["esmeralda", "Esmeralda", "#08261F", "#14392F", 0, "#E6B745", "#0F5A45", "#E9DFC4"], ["verde-garrafa", "Verde-garrafa", "#0E1E19", "#1A3229", 0, "#E3CF9F", "#24493B", "#E4DCC8"],
   ["floresta", "Floresta e cobre", "#101C14", "#1E3325", 0, "#E9A878", "#2C4A33", "#EBD9C6"], ["oliva", "Verde-oliva", "#1C1F12", "#2E3220", 0, "#D9C46A", "#4B5228", "#E8E0C0"],
   ["menta-noite", "Menta noite", "#0A1F1E", "#163835", 0, "#8FE0C4", "#1D5F56", "#D5E9DF"], ["turquesa", "Turquesa", "#062428", "#0F3F45", 0, "#6FD6D6", "#0F5C63", "#D3E7E6"],
@@ -78,12 +92,20 @@ window.DT_setTheme = function (id) {
         "--coff": mix("#c9c9c9", bg, .3), "--wt": mix(bg, ac, .11), "--tg1": ac, "--tg2": mix(ac, W, .35), "--tg3": mix(ac, W, .65) }
     : { "--bg": bg, "--bgn": bg, "--sf": mix(bg, p, .62), "--sf2": mix(p, W, .09), "--nv": mix(bg, p, .35), "--ti": mix(ac, W, .35), "--ac": ac, "--ac2": mix(ac, W, .35), "--acg": "linear-gradient(135deg, " + mix(ac, W, .5) + ", " + ac + " 42%, " + mix(ac, K, .14) + ")", "--on": mix(ac, K, .86), "--tx": mix("#f4f2ef", ac, .06), "--mu": mix(p, W, .62),
         "--coff": mix("#383838", p, .35), "--wt": mix(bg, ac, .15), "--tg1": ac, "--tg2": mix(ac, W, .55), "--tg3": mix(ac, W, .88) };
+  // every set carries gold: titles and month total (dark), month total and fine lines (light)
+  var gd = function (c) { var r = parseInt(c.substr(1, 2), 16), g = parseInt(c.substr(3, 2), 16), b = parseInt(c.substr(5, 2), 16); return r > 205 && r > g && g > b && r - b > 90 && (g - b) / (r - b) > .5; };
+  var D = T[4] ? "#b98a2a" : gd(ac) ? ac : "#e6b745";
+  if (T[0] !== "m-verde") {
+    v["--dor"] = D;
+    if (!T[4]) { v["--ti"] = mix(D, W, .35); v["--tg1"] = D; v["--tg2"] = mix(D, W, .55); v["--tg3"] = mix(D, W, .88); }
+    else { v["--tg1"] = "#87600d"; v["--tg2"] = "#cf9f35"; v["--tg3"] = "#ffdf8c"; }
+  }
   // the two notebooks of the Conta wear the colours of the set (the green ones stay as they were)
   if (T[0] !== "m-verde" && T[0] !== "m-claro") {
     v["--fa"] = A; v["--fb"] = mix(A, K, .26); v["--fc"] = mix(A, K, .42); v["--fe"] = mix(A, K, .6); v["--ff"] = mix(A, K, .2); v["--ft"] = mix("#fbe7b4", W, .25);
     v["--pa"] = mix(B, W, .4); v["--pb"] = B; v["--pc"] = mix(B, K, .09); v["--pe"] = mix(B, K, .42); v["--pf"] = mix(B, K, .15); v["--px"] = mix(A, K, .62); v["--pt"] = mix(A, K, .38); v["--ps"] = mix(B, K, .7) + "26"; v["--pl"] = mix(B, K, .7) + "50";
   }
-  ["--bg", "--bgn", "--sf", "--sf2", "--nv", "--ti", "--ac", "--ac2", "--acg", "--on", "--tx", "--mu", "--gr", "--rd", "--ln", "--sh", "--coff", "--wt", "--tg1", "--tg2", "--tg3", "--fa", "--fb", "--fc", "--fe", "--ff", "--ft", "--pa", "--pb", "--pc", "--pe", "--pf", "--px", "--pt", "--ps", "--pl"].forEach(function (k) { if (v[k]) s.setProperty(k, v[k]); else s.removeProperty(k); });
+  ["--dor", "--bg", "--bgn", "--sf", "--sf2", "--nv", "--ti", "--ac", "--ac2", "--acg", "--on", "--tx", "--mu", "--gr", "--rd", "--ln", "--sh", "--coff", "--wt", "--tg1", "--tg2", "--tg3", "--fa", "--fb", "--fc", "--fe", "--ff", "--ft", "--pa", "--pb", "--pc", "--pe", "--pf", "--px", "--pt", "--ps", "--pl"].forEach(function (k) { if (v[k]) s.setProperty(k, v[k]); else s.removeProperty(k); });
   var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", T[2]);
   return T;
 };
@@ -673,6 +695,18 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
 @keyframes inUp { to { opacity: 1; transform: none; } }
 .intro.still *, .intro.still *::before { animation-duration: .01s !important; animation-delay: 0s !important; }
 .intro.out { opacity: 0; pointer-events: none; transition: opacity .6s ease .05s; } .intro.out .in-mid { transform: scale(1.12); transition: transform .7s cubic-bezier(.4, 0, .6, 1); }
+/* the touch of gold (--dor) that every colour set carries */
+.onde::after { background: linear-gradient(90deg, transparent, var(--dor, var(--ac)) 18%, var(--dor, var(--ac)) 82%, transparent); opacity: .6; }
+.und i::before { background: linear-gradient(90deg, var(--dor, var(--ac)), color-mix(in srgb, var(--dor, var(--ac)) 45%, transparent)); }
+.wkline .wkl-f { background: linear-gradient(90deg, color-mix(in srgb, var(--dor, var(--ac)) 45%, transparent), var(--dor, var(--ac))); }
+html:not([data-bg="m-verde"]) .wkline .wkl-d.now { background: radial-gradient(circle at 50% 45%, #fff6d8 0 18%, var(--dor) 62%); box-shadow: 0 0 5px 1px var(--dor), 0 0 16px 4px color-mix(in srgb, var(--dor) 55%, transparent); }
+.spark svg circle { fill: var(--dor, var(--ac2)); } .spark svg path[fill="none"] { stroke: var(--dor, var(--ac2)); } .spark svg stop { stop-color: var(--dor, var(--ac2)); }
+.psel span, .stnav button[aria-pressed="true"] { border-bottom-color: var(--dor, var(--ac2)); }
+html:not([data-bg="m-verde"]) .tabs { border-color: color-mix(in srgb, var(--dor) 42%, transparent); }
+.m-claro .seg3 button[aria-pressed="true"], .m-claro .per button[aria-pressed="true"], .m-claro .cfg-chips [aria-pressed="true"], .m-claro .btn.primary { box-shadow: inset 0 0 0 1.5px #d9b05a; }
+.cfg-bg i { border-bottom: 3px solid #dcae48; }
+/* the chart of a month with no days written yet */
+.spark .spk0 { stroke: var(--dor, var(--ac2)); stroke-width: 2; stroke-linecap: round; opacity: .55; } .spark .spkg { stroke: var(--mu); stroke-opacity: .28; stroke-dasharray: 3 4; }
 </style>
 
 <!-- opening screen: a screen full of notes that parts and leaves the gold DT, the title and the quote of the day (once per visit) -->
@@ -1753,10 +1787,18 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
     return '<label class="stp ' + field + '"><span class="lb">' + L + '</span>' +
       '<input type="text" inputmode="' + (padOn ? "none" : "numeric") + '" pattern="[0-9]*" maxlength="2" autocomplete="off" class="' + (val ? "" : "z") + '" value="' + (emp ? "" : val) + '"' + (emp ? ' placeholder="—"' : '') + ' data-in="' + s + '|' + id + '|' + field + '" aria-label="' + L + ' do dia ' + id.slice(8) + '"' + (ro ? " readonly" : "") + '></label>';
   }
+  // the same chart before anything is written: its axis, dates and a quiet gold line at 0%
+  function sparkEmpty(days, w) {
+    const W = Math.max(220, Math.round(w)), H = 70, x0 = 30, x1 = W - 8, y = 54, n = days.length, tx = (x, yy, a, s) => '<text class="ax" x="' + x + '" y="' + yy + '" text-anchor="' + a + '">' + s + '</text>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Resultado acumulado no mês: ainda sem registos">' +
+      [8, 31].map(g => '<line class="spkg" x1="' + x0 + '" x2="' + x1 + '" y1="' + g + '" y2="' + g + '"/>').join("") +
+      '<line class="spk0" x1="' + x0 + '" x2="' + x1 + '" y1="' + y + '" y2="' + y + '"/><circle cx="' + x0 + '" cy="' + y + '" r="3.5"/>' +
+      tx(x0 - 5, y + 3.5, "end", "0%") + tx((x0 + (x1 - x0) / n).toFixed(1), H - 3, "start", days[0].getDate() + " " + MON3[view.m]) + tx(x1, H - 3, "end", days[n - 1].getDate() + " " + MON3[view.m]) + '</svg>';
+  }
   function spark(s, days, w) {
     const ids = days.map(iso);
     let last = -1; ids.forEach((id, i) => { if (traded(s, id)) last = i; });
-    if (last < 0) return '<div class="empty">Sem registos neste mês.</div>';
+    if (last < 0) return sparkEmpty(days, w);
     const pts = [0]; let c = 0; for (let i = 0; i <= last; i++) { const e = entry(s, ids[i]); if (!e.off) c += pctOf(e); pts.push(c); }
     let lo = Math.min(0, ...pts), hi = Math.max(0, ...pts); if (hi === lo) hi = lo + 2;
     const W = Math.max(220, Math.round(w)), H = 70, pl = 30, pr = 8, pt = 8, pb = 16, n = days.length;
@@ -3111,7 +3153,7 @@ body.view-diario .und i { display: block; position: absolute; left: 0; right: 0;
       const box = run.parentElement.clientWidth, k = box + "|" + one.replace(/<[^>]*>/g, "").length;
       if (box && k !== key) {
         key = k; run.innerHTML = one + one; const w = run.offsetWidth / 2, half = Math.max(1, Math.ceil(box / w)); copies = half * 2;
-        run.style.animationDuration = Math.round(half * w / (box >= 800 ? 45 : 14)) + "s";
+        run.style.animationDuration = Math.round(half * w / (box >= 800 ? 66 : 23)) + "s";
       }
       run.innerHTML = one.repeat(copies); if (box && run.offsetWidth / 2 < box) key = "";   // the letters changed size: measure again
       const sc = document.getElementById("sesClock"); if (sc) sc.textContent = c.short;
